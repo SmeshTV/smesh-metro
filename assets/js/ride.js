@@ -393,7 +393,11 @@ async function start() {
   document.getElementById('rideBtn').addEventListener('click', () => setView('ride'));
 
   document.addEventListener('keydown', (e) => {
-    if (e.target.matches('input, textarea, select')) return;
+    /* The target is not always an element: a key pressed while the document has
+       the focus arrives with document as its target, and document has no
+       matches(). */
+    const t = e.target;
+    if (t && typeof t.matches === 'function' && t.matches('input, textarea, select')) return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
       goTo(idx + 1);
@@ -441,4 +445,10 @@ async function start() {
   document.body.classList.add('ready');
 }
 
-start();
+/* A page that loads this module without naming a line is a mistake somewhere in
+   the markup. Warn and stop instead of throwing inside the boot sequence. */
+if (LINE) {
+  start();
+} else {
+  console.warn('ride.js loaded on a page without a data-line attribute');
+}
