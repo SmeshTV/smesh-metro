@@ -5,7 +5,10 @@
  *
  *   1. start Chrome with a throwaway profile and an open debugging port:
  *      chrome.exe --headless=new --remote-debugging-port=9222 --user-data-dir=%TEMP%/smetro-test
- *   2. serve this folder:  python -m http.server 8123
+ *   2. serve this folder:  node tools/serve.cjs
+ *      (not a stock dev server: tools/serve.cjs answers a missing path with
+ *      404.html at status 404 the way .htaccess ErrorDocument does, which is
+ *      what TC-32 asserts)
  *   3. run the suite:      node tools/verify.cjs [--base=http://localhost:8123] [--port=9222] [--only=TC-08]
  *
  * It prints one line per case and writes the raw values to docs/evidence/verify.json,
@@ -95,7 +98,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-06', req: 'FR-01 NFR-02', page: '/projects.html', name: 'a line page opens at the first station with the way back disabled',
+    id: 'TC-06', req: 'FR-01 FR-02', page: '/projects.html', name: 'a line page opens at the first station with the way back disabled',
     probe: `return {
       ready: document.body.classList.contains('ready'),
       no: document.querySelector('#card .nameplate__no').textContent,
@@ -106,11 +109,11 @@ const CASES = [
       dots: document.querySelectorAll('#strip .hit').length,
       viewBox: document.querySelector('#strip svg').getAttribute('viewBox')
     };`,
-    pass: (v) => v.ready && v.no === '1' && v.name.length > 2 && v.dots === 8 && /^0 0 \d{3,4} 78$/.test(v.viewBox),
+    pass: (v) => v.ready && v.no === '1' && v.name.length > 2 && v.dots === 8 && v.prevDisabled === true && /^0 0 \d{3,4} 78$/.test(v.viewBox),
     clean: true
   },
   {
-    id: 'TC-07', req: 'FR-07 NFR-05', page: '/projects.html', name: 'the right arrow runs the doors and lands on the next station',
+    id: 'TC-07', req: 'FR-07 NFR-05 NFR-07', page: '/projects.html', name: 'the right arrow runs the doors and lands on the next station',
     probe: `const t0 = Date.now();
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       await new Promise(r => setTimeout(r, 400));
@@ -143,7 +146,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-10', req: 'FR-10', page: '/projects.html', name: 'the terminus hands the visitor to the next line',
+    id: 'TC-10', req: 'FR-10 NFR-07', page: '/projects.html', name: 'the terminus hands the visitor to the next line',
     /* the button navigates, which destroys the page the probe is running in, so
        the measurement is taken in a second evaluation after the arrival */
     probe: `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
@@ -181,7 +184,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-12', req: 'FR-06 NFR-07', page: '/index.html', name: 'ridden stations survive a reload and appear on the ticket',
+    id: 'TC-12', req: 'FR-06', page: '/index.html', name: 'ridden stations survive a reload and appear on the ticket',
     probe: `localStorage.setItem('smetro.ridden', JSON.stringify(['L1-01','L1-02','L3-04']));
       location.reload();
       return true;`,
@@ -199,7 +202,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-14', req: 'NFR-05', page: '/education.html', name: 'with reduced motion the trip jumps instead of animating',
+    id: 'TC-14', req: 'FR-07 NFR-05', page: '/education.html', name: 'with reduced motion the trip jumps instead of animating',
     media: 'reduce',
     probe: `const t0 = Date.now();
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
@@ -221,20 +224,41 @@ const CASES = [
   {
     id: 'TC-16', req: 'FR-12', page: '/contact.html', name: 'a valid message is composed, a bot field is swallowed silently',
     probe: `const set = (id, val) => { const el = document.getElementById(id); el.value = val; el.dispatchEvent(new Event('input', { bubbles: true })); };
-      set('f-name', 'Test Visitor'); set('f-mail', 'visitor@example.com'); set('f-msg', 'I rode line three and liked station four.');
-      document.getElementById('copyBtn').click();
-      await new Promise(r => setTimeout(r, 400));
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const submit = () => document.getElementById('cform').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       const okBox = document.getElementById('formOk');
-      const shown = !okBox.hidden && okBox.textContent.length > 5;
+      const link = document.getElementById('mailtoLink');
+      const row = document.getElementById('mailtoRow');
+      set('f-name', 'Test Visitor'); set('f-mail', 'visitor@example.com'); set('f-msg', 'I rode line three and liked station four.');
+      /* the hidden field is filled first, while no cooldown has run yet. If the
+         honeypot test is ever removed, this submit composes a real message and
+         the case goes red; doing it the other way round, the cooldown hid the
+         bug behind an unchanged link. */
       set('f-org', 'spam bot');
-      document.getElementById('cform').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-      await new Promise(r => setTimeout(r, 300));
-      return { shown, text: okBox.textContent.slice(0, 40), honeypot: !okBox.hidden, url: location.href.startsWith('http') };`,
-    pass: (v) => v.shown && v.honeypot && v.url,
-    clean: true
+      submit(); await wait(350);
+      const bot = { href: link.getAttribute('href'), shown: !row.hidden };
+      set('f-org', '');
+      submit(); await wait(450);
+      const href = link.getAttribute('href') || '';
+      const all = decodeURIComponent(href);
+      const body = (href.split('&body=')[1] || '').replace(/\\+/g, ' ');
+      return {
+        botSwallowed: bot.href === '#' && !bot.shown,
+        composed: {
+          to: href.startsWith('mailto:smeshtrend@gmail.com?subject='),
+          shown: !row.hidden,
+          quoted: decodeURIComponent(body).includes('I rode line three'),
+          leaked: /spam bot/i.test(all)
+        },
+        okShown: !okBox.hidden && okBox.textContent.length > 5,
+        page: location.href.startsWith('http')
+      };`,
+    pass: (v) => v.botSwallowed && v.composed.to && v.composed.shown && v.composed.quoted &&
+      !v.composed.leaked && v.okShown && v.page,
+    clean: false
   },
   {
-    id: 'TC-17', req: 'NFR-06 FR-05', page: '/privacy.html', name: 'the privacy page renders its list and leaks no key names',
+    id: 'TC-17', req: 'FR-15 NFR-06', page: '/privacy.html', name: 'the privacy page renders its list and leaks no key names',
     probe: `const bullets = [...document.querySelectorAll('#plist li')].map(li => li.textContent.trim());
       const body = document.body.innerText;
       const leaked = (body.match(/\\b(ui|station|page|home|meta|nav|contact|privacy)\\.[a-zA-Z0-9.]+/g) || []);
@@ -249,7 +273,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-19', req: 'FR-14', page: '/education.html', name: 'every icon button and image carries a name in the current language',
+    id: 'TC-19', req: 'NFR-09 NFR-07', page: '/education.html', name: 'every icon button and image carries a name in the current language',
     probe: `const bare = [...document.querySelectorAll('button')].filter(b => {
         const t = (b.textContent || '').replace(/[\\u2600-\\u27BF]|\\s/g, '').trim();
         return !t && !b.getAttribute('aria-label') && !b.title;
@@ -314,7 +338,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-24', req: 'NFR-08', page: '/projects.html', name: 'a tiny swipe is ignored so scrolling still works',
+    id: 'TC-24', req: 'FR-14', page: '/projects.html', name: 'a tiny swipe is ignored so scrolling still works',
     probe: `const stage = document.getElementById('stage');
       const touch = (x) => new Touch({ identifier: 2, target: stage, clientX: x, clientY: 400 });
       stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, changedTouches: [touch(300)] }));
@@ -325,7 +349,7 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-25', req: 'NFR-06', page: '/courses.html', name: 'the carriage landmark is named in the language being read',
+    id: 'TC-25', req: 'NFR-09 FR-05', page: '/courses.html', name: 'the carriage landmark is named in the language being read',
     probe: `const stage = document.getElementById('stage');
       const before = stage.getAttribute('aria-label');
       document.querySelector('#langs button[data-lang="en"]').click();
@@ -353,13 +377,136 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-27', req: 'FR-15', page: '/privacy.html', name: 'the privacy page titles its two sections apart',
-    probe: `return {
-        h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent.trim()),
-        raw: /privacy\\.|ui\\.mapAria/.test(document.querySelector('main').textContent)
+    id: 'TC-27', req: 'FR-15', page: '/privacy.html', name: 'the privacy page titles its two sections apart and says an AI assistant was used',
+    probe: `const main = document.querySelector('main');
+      return {
+        h2: [...main.querySelectorAll('h2')].map((h) => h.textContent.trim()),
+        raw: /privacy\\.|ui\\.mapAria/.test(main.textContent),
+        paras: main.querySelectorAll('article p').length,
+        ai: /ЖИ|ИИ|AI/.test(main.innerText)
       };`,
-    pass: (v) => v.h2.length === 2 && new Set(v.h2).size === 2 && v.h2.every((t) => t.length > 2) && !v.raw,
+    pass: (v) => v.h2.length === 2 && new Set(v.h2).size === 2 && v.h2.every((t) => t.length > 2) &&
+      !v.raw && v.paras === 4 && v.ai,
     clean: true
+  },
+  {
+    id: 'TC-28', req: 'FR-16', page: '/index.html', name: 'the chime is off by default and switches on with a name that changes',
+    probe: `const btn = document.getElementById('soundBtn');
+      const before = { pressed: btn.getAttribute('aria-pressed'), saved: localStorage.getItem('smetro.sound') };
+      btn.click();
+      await new Promise(r => setTimeout(r, 500));
+      const on = { pressed: btn.getAttribute('aria-pressed'), saved: localStorage.getItem('smetro.sound'), label: btn.getAttribute('aria-label'), title: btn.title };
+      btn.click();
+      await new Promise(r => setTimeout(r, 400));
+      const off = { pressed: btn.getAttribute('aria-pressed'), saved: localStorage.getItem('smetro.sound'), label: btn.getAttribute('aria-label') };
+      return { before, on, off };`,
+    pass: (v) => v.before.pressed === 'false' && v.on.pressed === 'true' && !!v.on.saved &&
+      v.on.label.length > 8 && !/^ui\\./.test(v.on.label) && v.on.label === v.on.title &&
+      v.off.pressed === 'false' && v.off.label !== v.on.label,
+    clean: true,
+    finally: `localStorage.removeItem('smetro.sound');`
+  },
+  {
+    id: 'TC-29', req: 'FR-08 NFR-07', page: '/projects.html', name: 'a station reached from the keyboard travels like the one clicked',
+    probe: `const g = [...document.querySelectorAll('#strip .hit')][4];
+      const attrs = { role: g.getAttribute('role'), tab: g.getAttribute('tabindex'), label: g.getAttribute('aria-label') };
+      g.focus();
+      const focused = document.activeElement === g;
+      g.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await new Promise(r => setTimeout(r, 2600));
+      return { attrs, focused, no: document.querySelector('#card .nameplate__no').textContent, hash: location.hash };`,
+    pass: (v) => v.attrs.role === 'button' && v.attrs.tab === '0' && v.attrs.label.length > 2 &&
+      v.focused && v.no === '5' && v.hash === '#L3-05',
+    clean: true
+  },
+  {
+    id: 'TC-30', req: 'FR-05', page: '/index.html', name: 'all three languages switch in turn and the board follows',
+    probe: `const read = () => ({
+        lang: document.documentElement.lang,
+        nav: document.querySelector('.nav a[data-nav="L3"]').textContent.trim(),
+        board: document.querySelector('#board .board__line').textContent.trim(),
+        title: document.title
+      });
+      const seen = {};
+      for (const code of ['kk', 'ru', 'en', 'kk']) {
+        document.querySelector('#langs button[data-lang="' + code + '"]').click();
+        await new Promise(r => setTimeout(r, 1100));
+        seen[code] = read();
+      }
+      const cyr = /[\\u0410-\\u044f]/.test(seen.ru.nav) && /[\\u0410-\\u044f]/.test(seen.ru.board);
+      const kaz = /[\\u0400-\\u04FF]/.test(seen.kk.nav) && /Қ|ұ|ә|о/.test(seen.kk.nav);
+      const lat = /^[A-Za-z]/.test(seen.en.nav);
+      const distinct = new Set([seen.kk.nav, seen.ru.nav, seen.en.nav]).size;
+      const leaked = Object.values(seen).some((s) => /\\b(nav|ui|home|station)\\.[a-z]/i.test(s.nav + s.board + s.title));
+      return { cyr, kaz, lat, distinct, leaked, ru: seen.ru.nav, kk: seen.kk.nav, en: seen.en.nav };`,
+    pass: (v) => v.cyr && v.kaz && v.lat && v.distinct === 3 && !v.leaked,
+    clean: true,
+    finally: `localStorage.setItem('smetro.lang','kk');`
+  },
+  {
+    id: 'TC-31', req: 'NFR-11', page: '/index.html', block: ['*locales/ru.json*'],
+    name: 'a locale that cannot be read degrades instead of printing key names',
+    probe: `document.querySelector('#langs button[data-lang="ru"]').click();
+      await new Promise(r => setTimeout(r, 1400));
+      const body = document.body.innerText;
+      const row = document.querySelector('#board .board__line');
+      return {
+        ready: document.body.classList.contains('ready'),
+        lang: document.documentElement.lang,
+        nodict: document.documentElement.hasAttribute('data-nodict'),
+        boardShown: !!row && row.getBoundingClientRect().height > 0,
+        nav: document.querySelector('.nav a[data-nav="L3"]').textContent.trim(),
+        keys: (body.match(/\\b(nav|ui|home|station|meta)\\.[a-zA-Z0-9.]+/g) || []).slice(0, 3),
+        title: document.title
+      };`,
+    /* ru.json is blocked at the network, so the switch cannot fetch it. One
+       missing language is not a broken release: the page keeps the Kazakh it
+       already shows, keeps its generated parts visible, says so once in the
+       console, and never shows a dictionary key to the visitor. */
+    pass: (v) => v.ready === true && v.keys.length === 0 && v.nav.length > 2 &&
+      v.lang === 'kk' && v.nodict === false && v.boardShown && /Smesh Metro/.test(v.title),
+    clean: false
+  },
+  {
+    id: 'TC-33', req: 'NFR-11 NFR-10', page: '/index.html', block: ['*locales/*.json*'],
+    name: 'with no dictionary at all the page still boots on the text in its markup',
+    probe: `const body = document.body.innerText;
+      return {
+        ready: document.body.classList.contains('ready'),
+        lang: document.documentElement.lang,
+        nodict: document.documentElement.hasAttribute('data-nodict'),
+        notice: !!document.getElementById('nodictNote'),
+        nav: document.querySelector('.nav a[data-nav="L3"]').textContent.trim(),
+        keys: (body.match(/\\b(nav|ui|home|station|meta)\\.[a-zA-Z0-9.]+/g) || []).slice(0, 4),
+        title: document.title
+      };`,
+    /* the half-uploaded release: the locales folder never made it to the host.
+       Nothing can be fetched, so the only words available are the ones written
+       into the HTML. The page has to boot, stay in Kazakh, say what happened,
+       and never print a key name where a label should be. */
+    pass: (v) => v.ready === true && v.lang === 'kk' && v.nav === 'Жобалар' &&
+      v.nodict === true && v.notice === true && v.keys.length === 0 &&
+      /Smesh Metro/.test(v.title),
+    clean: false
+  },
+  {
+    id: 'TC-32', req: 'FR-13', page: '/index.html',
+    name: 'an address that does not exist is answered by my own 404 page',
+    probe: `const r = await fetch('/no-such-station-' + Date.now() + '.html', { cache: 'no-store' });
+      const text = await r.text();
+      return {
+        status: r.status,
+        mine: /SMESH METRO/.test(text) && /404/.test(text),
+        back: /href="index\\.html"/.test(text),
+        notTheirs: !/<title>.*(Index of|Error|Not Found)<\\/title>/i.test(text)
+      };`,
+    /* the server has to answer with the release's 404.html, which is what
+       tools/serve.cjs reproduces locally and .htaccess ErrorDocument does on
+       the host. A stock dev server would return its own text and prove nothing */
+    pass: (v) => v.status === 404 && v.mine && v.back && v.notTheirs,
+    /* the browser logs the failed resource by design: this case asks for a
+       missing address, so a clean console would mean the test proved nothing */
+    clean: false
   }
 ];
 
@@ -401,6 +548,7 @@ async function main() {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Log.enable');
+  await send('Network.enable');
 
   const results = [];
   const chosen = ONLY ? CASES.filter((c) => ONLY.some((o) => c.id.toLowerCase().includes(o.toLowerCase()))) : CASES;
@@ -413,6 +561,9 @@ async function main() {
     await send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-motion', value: c.media === 'reduce' ? 'reduce' : 'no-preference' }]
     });
+    /* a case may name URL patterns to deny at the network, which is how the
+       graceful-failure requirement is tested without breaking the release */
+    if (c.block) await send('Network.setBlockedURLs', { urls: c.block });
     await send('Page.navigate', { url: BASE + c.page });
     await sleep(c.reload ? 500 : 2600);
     if (c.reload) await sleep(2200);
@@ -433,6 +584,7 @@ async function main() {
     } catch (e) {
       why = e.message;
     }
+    if (c.block) await send('Network.setBlockedURLs', { urls: [] });
     if (c.finally) await evalIn(c.finally).catch(() => {});
     results.push({ id: c.id, req: c.req, name: c.name, page: c.page, ok, value, why, errors: errors.slice(0, 3) });
     console.log((ok ? 'PASS ' : 'FAIL ') + c.id.padEnd(7) + c.name + (ok ? '' : '\n       reason: ' + (why || JSON.stringify(value)).slice(0, 220)));

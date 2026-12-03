@@ -1,9 +1,9 @@
 {
-  "ran": "2026-12-03T06:29:10.346Z",
+  "ran": "2026-12-03T09:38:01.034Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
-  "passed": 27,
-  "total": 27,
+  "passed": 33,
+  "total": 33,
   "results": [
     {
       "id": "TC-01",
@@ -99,7 +99,7 @@
     },
     {
       "id": "TC-06",
-      "req": "FR-01 NFR-02",
+      "req": "FR-01 FR-02",
       "name": "a line page opens at the first station with the way back disabled",
       "page": "/projects.html",
       "ok": true,
@@ -118,12 +118,12 @@
     },
     {
       "id": "TC-07",
-      "req": "FR-07 NFR-05",
+      "req": "FR-07 NFR-05 NFR-07",
       "name": "the right arrow runs the doors and lands on the next station",
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3009,
+        "elapsed": 3012,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -162,7 +162,7 @@
     },
     {
       "id": "TC-10",
-      "req": "FR-10",
+      "req": "FR-10 NFR-07",
       "name": "the terminus hands the visitor to the next line",
       "page": "/projects.html",
       "ok": true,
@@ -194,7 +194,7 @@
     },
     {
       "id": "TC-12",
-      "req": "FR-06 NFR-07",
+      "req": "FR-06",
       "name": "ridden stations survive a reload and appear on the ticket",
       "page": "/index.html",
       "ok": true,
@@ -223,12 +223,12 @@
     },
     {
       "id": "TC-14",
-      "req": "NFR-05",
+      "req": "FR-07 NFR-05",
       "name": "with reduced motion the trip jumps instead of animating",
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 252,
+        "elapsed": 264,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -261,17 +261,24 @@
       "page": "/contact.html",
       "ok": true,
       "value": {
-        "shown": true,
-        "text": "Көшірілді",
-        "honeypot": true,
-        "url": true
+        "botSwallowed": true,
+        "composed": {
+          "to": true,
+          "shown": true,
+          "quoted": true,
+          "leaked": false
+        },
+        "okShown": true,
+        "page": true
       },
       "why": "",
-      "errors": []
+      "errors": [
+        "console: Not allowed to launch 'mailto:smeshtrend@gmail.com?subject=%D0%A2%D0%B0%D2%9B%D1%8B%D1%80%D1%8B%D0%BF%3A%20Test%20Visitor%20(kk)&body=I%20ro"
+      ]
     },
     {
       "id": "TC-17",
-      "req": "NFR-06 FR-05",
+      "req": "FR-15 NFR-06",
       "name": "the privacy page renders its list and leaks no key names",
       "page": "/privacy.html",
       "ok": true,
@@ -299,7 +306,7 @@
     },
     {
       "id": "TC-19",
-      "req": "FR-14",
+      "req": "NFR-09 NFR-07",
       "name": "every icon button and image carries a name in the current language",
       "page": "/education.html",
       "ok": true,
@@ -374,7 +381,7 @@
     },
     {
       "id": "TC-24",
-      "req": "NFR-08",
+      "req": "FR-14",
       "name": "a tiny swipe is ignored so scrolling still works",
       "page": "/projects.html",
       "ok": true,
@@ -387,7 +394,7 @@
     },
     {
       "id": "TC-25",
-      "req": "NFR-06",
+      "req": "NFR-09 FR-05",
       "name": "the carriage landmark is named in the language being read",
       "page": "/courses.html",
       "ok": true,
@@ -422,7 +429,7 @@
     {
       "id": "TC-27",
       "req": "FR-15",
-      "name": "the privacy page titles its two sections apart",
+      "name": "the privacy page titles its two sections apart and says an AI assistant was used",
       "page": "/privacy.html",
       "ok": true,
       "value": {
@@ -430,10 +437,129 @@
           "Не жиналмайды",
           "Қысқаша"
         ],
-        "raw": false
+        "raw": false,
+        "paras": 4,
+        "ai": true
       },
       "why": "",
       "errors": []
+    },
+    {
+      "id": "TC-28",
+      "req": "FR-16",
+      "name": "the chime is off by default and switches on with a name that changes",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "before": {
+          "pressed": "false",
+          "saved": null
+        },
+        "on": {
+          "pressed": "true",
+          "saved": "on",
+          "label": "Станция гонгі қосулы",
+          "title": "Станция гонгі қосулы"
+        },
+        "off": {
+          "pressed": "false",
+          "saved": "off",
+          "label": "Станция гонгі өшірулі"
+        }
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-29",
+      "req": "FR-08 NFR-07",
+      "name": "a station reached from the keyboard travels like the one clicked",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "attrs": {
+          "role": "button",
+          "tab": "0",
+          "label": "Smart Campus сериясы"
+        },
+        "focused": true,
+        "no": "5",
+        "hash": "#L3-05"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-30",
+      "req": "FR-05",
+      "name": "all three languages switch in turn and the board follows",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "cyr": true,
+        "kaz": true,
+        "lat": true,
+        "distinct": 3,
+        "leaked": false,
+        "ru": "Проекты",
+        "kk": "Жобалар",
+        "en": "Projects"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-31",
+      "req": "NFR-11",
+      "name": "a locale that cannot be read degrades instead of printing key names",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "lang": "kk",
+        "nodict": false,
+        "boardShown": true,
+        "nav": "Жобалар",
+        "keys": [],
+        "title": "Smesh Metro | Арман Нұрмаханбетов"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-33",
+      "req": "NFR-11 NFR-10",
+      "name": "with no dictionary at all the page still boots on the text in its markup",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "lang": "kk",
+        "nodict": true,
+        "notice": true,
+        "nav": "Жобалар",
+        "keys": [],
+        "title": "Smesh Metro | Арман Нұрмаханбетов"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-32",
+      "req": "FR-13",
+      "name": "an address that does not exist is answered by my own 404 page",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "status": 404,
+        "mine": true,
+        "back": true,
+        "notTheirs": true
+      },
+      "why": "",
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
     }
   ]
 }
