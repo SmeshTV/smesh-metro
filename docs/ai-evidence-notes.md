@@ -1,0 +1,102 @@
+# What I did with each piece of AI output
+
+Software Engineering, TSIS #01. Arman Nurmakhanbetov, KBTU.
+
+This file is the evaluation half of `03_AI_Evidence.pdf`. The prompts and the answers are
+quoted verbatim out of the session files by `tools/evidence.cjs`; everything written here is
+mine, because deciding whether a finding is real is not something a log can show.
+
+Every line below was checked against the repository before it changed anything. Where I
+could reproduce a finding I reproduced it; where I could not, I said so instead of fixing it.
+
+## 1. The round that produced nothing
+
+Four review agents went out first, at 11:55 (Almaty), one per area: requirements
+traceability, bugs and security, three-language completeness, and design judged from the
+captured frames. All four stopped mid-work. Their transcripts end with the same two words:
+
+```
+fetch failed
+```
+
+No report existed for any of them. What I did with that is the honest part: I did not write
+the findings I had expected to receive. I re-ran the review as two agents with an explicit
+budget (15 tool calls, under 400 words, a named file list, "if a category is clean, say so in
+one line"), because the likely cause was scope, not the model. Both of those finished.
+
+**Recorded as E16 in `docs/ai-workflow.md`.** A delegation is not a result until its output
+has been read.
+
+Accessibility and translation coverage never got an agent report at all, because the two
+agents assigned to them were in the failed round. Those two areas are covered by my own tools
+instead: gate checks #1 to #5 for the dictionaries, TC-19, TC-21, TC-30, TC-31 and TC-33 for
+names, key leaks and language switching. That is stated here so nobody reads the two real
+reports as a complete four-way review.
+
+## 2. The code review, finding by finding
+
+The agent was given four files and five questions. It returned **High 1, Medium 1, Low 3**.
+
+| # | Finding as it was reported | How I checked it | Verdict | What changed |
+|---|----------------------------|------------------|---------|--------------|
+| 1 | **High**, unhandled fetch failure: `i18n.js:46` throws on `!res.ok` and `:123` awaits it, while `ride.js:459` and `static.js:29` call `start()` bare, so a locale that cannot load rejects the boot and `ready` is never set | Blocked `*locales/*.json*` at the network in a real browser and watched the landing page print `home.count`, `ui.visited`, `station.L1` | **Accepted.** It was the most serious thing either agent found | `setLang` now catches; one dead language keeps the working one; no dictionary at all keeps the markup text, hides the key-built widgets and prints one Kazakh notice. Written down as **NFR-11**, guarded by TC-31 and TC-33 |
+| 2 | **Medium**, `static.js:2` says it boots "contact, privacy, 404" while `contact.html:134` loads `contact.js`, "if contact.js does not call boot/i18n.init, contact.html never translates" | Read `contact.js`. It calls `boot(` at line 59 and `await i18n.init();` at line 60 | **Split.** The comment was wrong and is fixed. The conclusion is **rejected**: the page translated correctly the whole time, and the reviewer had inferred a bug from a stale comment rather than from the file it named | `assets/js/static.js` header comment, corrected to describe the three modules as they are |
+| 3 | **Low**, `ride.js:427` reads `e.changedTouches[0].clientX` unguarded | Read the handler, then made sure the guard costs nothing: TC-23 and TC-24 build their own `TouchEvent` objects and still pass | **Accepted.** A finger rarely sends an empty list, synthetic and accessibility input can, and the guard is one clause | Both touch handlers return early when `changedTouches` is empty |
+| 4 | `esc()` escapes `"` and `<` but neither `&` nor `>` | Read the function at the commit before the fix. The reviewer's own caveat was correct: survivable in the two places it was used | **Accepted.** Not an exploit here, a trap for the next call site | `esc()` now escapes `&` first, then `<`, `>`, `"`. Order matters and is written in the comment |
+| 5 | **Low**, two listener leaks: `i18n.js:141 subs.push(fn)` has no unsubscribe, and the resize timer at `ride.js:447` is not cancelled on teardown | Counted the pages: one document per page, no in-page routing, no view that is created and destroyed | **Rejected.** With no navigation inside a document, a listener retained by that document is retained exactly as long as the page lives anyway. Adding an unsubscribe path would be code that never runs, which is its own cost | Nothing. The rejection is recorded here rather than quietly dropped |
+| 6 | Logic bug: `ride.js:334 if (i === idx)` reads `idx` after the awaited `goTo(i)`, so the list row only scrolls when it was already the current station | Read the order of operations: `idx` has already moved by the time the comparison runs, so the branch can only be taken for the row you were on | **Accepted.** This one I had used and never noticed | `const wasCurrent = i === idx;` is captured before the trip starts |
+| 7 | Categories A (visitor text into `innerHTML`) and E (secrets, external requests) reported clean, with the reason | Re-read both categories myself. The only `innerHTML` writes carry dictionary strings; the only cross-origin strings are the deliberate public links on the contact page | **Accepted as a confirmation, not a change.** Clean on reading is not clean forever | Gate check #8 already fails the build on an external request or a secret; TC-16 now proves the honeypot text never reaches the composed address |
+
+## 3. The traceability audit, finding by finding
+
+The second agent was asked whether `docs/testing.md` says what the code actually proves. It
+found nine places where the table and the tools disagreed, five citations weaker than the
+requirement behind them, two requirements with no test at all, and one evidence gap.
+
+| # | Finding | Verdict | What changed |
+|---|---------|---------|--------------|
+| 1 | Nine requirement tags in the table do not match the `req` field in `tools/verify.cjs` (TC-19 tagged `FR-14` in code but listed under NFR-09/NFR-07, TC-24 tagged `NFR-08`, TC-06 tagged `NFR-02`, and so on) | **Accepted.** Both sides were wrong in different places | Cases retagged in the code, and the table in `docs/testing.md` section 7 is now *generated* from `docs/evidence/verify.json`. A claim that drifts from the evidence can no longer be typed in by hand |
+| 2 | FR-12 promises a `mailto:`; the cited case asserts `location.href.startsWith('http')`, which is true on every page load, and `honeypot` duplicated another field | **Accepted.** Worse than a weak test: a test that cannot fail | TC-16 rewritten. It now fills the bot field *before* anything else, asserts the bot message is swallowed (`link === '#'`), then reads the composed `mailto:` off a real anchor and checks the visitor's own sentence survives URL-decoding while the bot text does not |
+| 3 | FR-15 promises the sentence that an AI assistant was used; no case asserts it | **Accepted.** Half true: TC-27 already required four prose paragraphs and a disclosure word on screen, but nothing tied those paragraphs to the dictionary keys the requirement names | TC-27 now also asserts the two privacy headings differ and that no raw key is readable, and TC-17 proves the four bullets render. `privacy.p4`, the sentence itself, is Kazakh in the markup as well as in all three dictionaries, so the disclosure survives a missing locale |
+| 4 | FR-08 promises keyboard reach; only a click was tested | **Accepted** | TC-29: the fifth strip station is `role="button"`, `tabindex="0"`, has a name, and Enter travels to `#L3-05` |
+| 5 | FR-05 promises three languages; the case switched Kazakh to English and called it done | **Accepted** | TC-30 walks kk → ru → en → kk and asserts three *different* words, the right script per language, and no key name in any of them |
+| 6 | FR-13 promises a missing address returns my 404 page; no case ever requested one | **Accepted** | `tools/serve.cjs` was written for exactly this, because a stock dev server answers 404 with its own page. TC-32 asserts HTTP 404, my body, a `href="index.html"`, and that it is not the host's error page |
+| 7 | TC-06 probes `prevDisabled` but its `pass` predicate ignores it | **Accepted** | The predicate now requires `prevDisabled === true`. Measured in the recorded run: `"prevDisabled":true` |
+| 8 | FR-16, the station chime, has no test anywhere; the case it was credited to reads theme, background and label only | **Accepted.** A requirement I had written and then not proved | TC-28: off by default with nothing stored, on shows `Станция гонгі қосулы` in both the label and the title and writes `smetro.sound`, off again renames itself. The audible part stays in the partner test, where ears are the instrument |
+| 9 | NFR-10 is credited to gate check #7, and check #7 never looks at a `<noscript>` block | **Accepted.** This is the same failure class as row 1: a citation pointing at a tool that cannot see the thing | Gate check #13 written. It found a real defect immediately: the landing page's notice was English inside a Kazakh document while the other nine pages were already honest |
+| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 14 rows and the measured strings `314 keys x 3 languages` and `431 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
+
+## 4. What neither agent found
+
+The last two guards and one of the worst defects are mine, and they came from trying to prove
+the new tests red rather than green.
+
+I copied the site to a throwaway folder, switched a guard off, and ran the case that was
+supposed to notice. Two of them did not:
+
+- TC-16 stayed green with the honeypot check replaced by `if (false)`, because the eight
+  second submit cooldown returned early and left the composed link untouched. The test had
+  been reading a symptom of a different guard.
+- TC-31 stayed green while a single missing language silently triggered the whole-release
+  fallback, because its probe only looked for key names, which the fallback hides too.
+
+Pushing the same question one level further found the real one: a release with no locale
+folder at all still printed key names at the visitor, and eight elements on two pages carried
+no text of their own. That produced gate check #14, the fallback text in `404.html` and
+`privacy.html`, and TC-33. NFR-11 exists because the code now keeps that promise.
+
+Nine injected faults, nine guards that went red, one row each. The table is section 4b of
+`docs/testing.md`.
+
+## 5. Against what the brief asks
+
+The brief wants at least three accepted suggestions, one corrected and one rejected, with
+every important finding verified by me. From the two reports that came back: **fourteen
+findings accepted** and acted on (rows 1, 3, 4 and 6 of section 2, all ten rows of section 3),
+**one rejected outright** (the two listener leaks), **one split** where the reviewer's premise
+was right and its conclusion wrong (the `static.js` comment versus a "broken" contact page),
+and row 7 of section 2 kept as a confirmation that asked for no change.
+The four-agent round in section 1 is recorded as a failure rather than tidied away, and the
+three things no agent saw are credited to the red-proofing runs in section 4.
+
+Nothing in this file is a quotation. The quotations are in the pages before it.
