@@ -3,9 +3,9 @@
 Every frame in this folder was taken from the site itself, served locally at
 `http://localhost:8123` and captured through the Chrome DevTools protocol with a
 throwaway browser profile, so nothing of mine is in the background of any image.
-The tool is `tools/shots.cjs`, part of the repository, so any frame can be re-taken
-with the command written in its caption row; each frame is one viewport, one scroll
-position, one navigation.
+The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
+the repository: one line per frame, one viewport, one scroll position, one
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix.
 
 The numbering has one gap: there is no frame 06. The number was skipped when the descent was
 re-shot in the day palette, and no image was deleted. Every row below is a file that exists
@@ -13,11 +13,11 @@ in this folder, and every file in this folder has a row.
 
 | Frame | Page | Viewport | Theme | What it shows |
 |-------|------|----------|-------|---------------|
-| `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the entrance sign, the skyline. |
-| `02_entrance.png` | index.html | 1500×950 | night | The pavilion at −1 m, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
-| `03_well.png` | index.html | 1500×950 | night | −8 m: the shaft closes over the entrance plate. |
-| `04_escalator.png` | index.html | 1500×950 | night | −15 m: steps, glass balustrades, handrails, `ТӨМЕН ТҮСЕМІЗ`. |
-| `05_concourse.png` | index.html | 1500×950 | night | −24 m: the concourse hall, lamps and frieze, `Вестибюль`. |
+| `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the entrance sign, four clouds in the sky, the skyline, the scroll plate. |
+| `02_entrance.png` | index.html | 1500×950 | night | The pavilion at −1 m, its nameplate standing to one side of the stair mouth, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
+| `03_well.png` | index.html | 1500×950 | night | −8 m: the shaft closes over the entrance plate, the first lamps not yet lit. |
+| `04_escalator.png` | index.html | 1500×950 | night | −15 m: steps with yellow safety edges, inclined glass balustrades, the direction board on the wall. |
+| `05_concourse.png` | index.html | 1500×950 | night | −24 m: the concourse hall, lamp row, the six-colour mosaic band, `Вестибюль` on the page grid. |
 | `07_board.png` | index.html | 1500×950 | night | Departures board: six lines, station counts, terminus tiles. |
 | `08_cards.png` | index.html | 1500×950 | night | Six line cards with their strip previews, plus the two rooms off the network: contact and privacy. |
 | `09_ride_open.png` | education.html | 1500×950 | day | Doors open after a trip: the strip reads `СІЗ ОСЫ ЖЕРДЕСІЗ ЕУРАЗИЯ ЛИЦЕЙІ`, the card shows station 2. |
@@ -32,13 +32,80 @@ in this folder, and every file in this folder has a row.
 | `18_404.png` | 404.html | 1500×950 | day | The site's own missing-page board, `Станция қате`, with one way back. |
 | `19_en_line.png` | education.html | 1500×950 | day | The same line after one click on `EN`: heading, nav, card and controls all in English. |
 | `20_ride_moving.png` | education.html | 1500×950 | day | Mid-travel: doors shut, tunnel ribs past the windows, strip announcing the next station. |
-| `21_entrance_day.png` | index.html | 1500×950 | day | −3 m: the pavilion on the day palette, `Станция кіреберісі`. |
+| `21_entrance_day.png` | index.html | 1500×950 | day | −3 m: the pavilion on the day palette, nameplate and stair mouth both readable. |
 | `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: stairs down, the entrance plate fading behind it. |
-| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator on the day palette. |
+| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator on the day palette, gauge labels light enough to read on the black wall. |
 | `24_concourse_day.png` | index.html | 1500×950 | day | −24 m: the concourse on the day palette, the network section beginning under it. |
 | `25_map_day.png` | index.html | 1500×950 | day | The network schema on the day palette with the ridden counter `Жүрілген: 5 / 26`. |
 | `26_nodict_release.png` | index.html | 1500×950 | day | The same page with every locale file blocked at the network: the notice in Kazakh, the markup text intact, no dictionary key anywhere. TC-33. |
 | `27_nodict_line.png` | projects.html | 1500×950 | day | A line page in the same state: heading, lead and controls from the markup, the parts that are built from keys switched off rather than left empty. |
+
+## How each frame is taken
+
+The whole appendix is one command: `sh tools/frames.sh`, with the site served on
+`http://localhost:8123` and a throwaway Chrome listening on port 9222. It expands to one
+line per frame, and those lines are the reason the captions above can be specific about
+depth and about what was clicked.
+
+```sh
+node tools/shots.cjs --out=01_street.png --theme=night --scroll=0
+node tools/shots.cjs --out=02_entrance.png --theme=night --scroll=1063
+node tools/shots.cjs --out=03_well.png --theme=night --scroll=2059
+node tools/shots.cjs --out=04_escalator.png --theme=night --scroll=3058
+node tools/shots.cjs --out=05_concourse.png --theme=night --scroll=4340
+node tools/shots.cjs --out=07_board.png --theme=night --script='document.querySelector("#board").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+node tools/shots.cjs --out=08_cards.png --theme=night --script='document.querySelector("#lines").closest("section").scrollIntoView({block:"start",behavior:"instant"})' --after=700
+node tools/shots.cjs --page=education.html --out=09_ride_open.png --theme=day --script='document.getElementById("nextBtn").click()' --after=4600
+node tools/shots.cjs --page=projects.html --out=10_ride_card.png --theme=night
+node tools/shots.cjs --page='projects.html#L3-04' --out=11_ride_deep_link.png --theme=night
+node tools/shots.cjs --out=12_night_map.png --theme=night --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+node tools/shots.cjs --page=projects.html --out=13_list_view.png --theme=day --script='document.getElementById("listBtn").click()' --after=700
+node tools/shots.cjs --out=14_phone_hero.png --w=390 --h=844 --theme=day
+node tools/shots.cjs --out=15_phone_nav.png --w=390 --h=844 --theme=day --script='document.getElementById("menuBtn").click()' --after=500
+node tools/shots.cjs --page=contact.html --out=16_contact_errors.png --theme=day --script='document.querySelector("#cform button[type=submit]").click()' --after=600
+node tools/shots.cjs --page=privacy.html --out=17_privacy.png --theme=day
+node tools/shots.cjs --page=404.html --out=18_404.png --theme=day
+node tools/shots.cjs --page=education.html --out=19_en_line.png --theme=day --lang=en --script='document.querySelector("#langs [data-lang=en]").click()' --after=900
+node tools/shots.cjs --page=education.html --out=20_ride_moving.png --theme=day --script='document.getElementById("nextBtn").click()' --after=1400
+node tools/shots.cjs --out=21_entrance_day.png --theme=day --scroll=1348
+node tools/shots.cjs --out=22_stairs_day.png --theme=day --scroll=2346
+node tools/shots.cjs --out=23_escalator_day.png --theme=day --scroll=3342
+node tools/shots.cjs --out=24_concourse_day.png --theme=day --scroll=4340
+node tools/shots.cjs --out=25_map_day.png --theme=day --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+node tools/shots.cjs --out=26_nodict_release.png --theme=day --block='*/locales/*'
+node tools/shots.cjs --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'
+```
+
+Three things in those lines are not decoration.
+
+The scroll numbers are arithmetic, not trial and error. The descent is 3420 px of travel
+at a 950 px viewport and begins 922 px down the page, so a depth of `m` metres is
+`922 + (m / 24) * 3420`. That is how −1 m, −8 m, −15 m and −24 m became 1063, 2059, 3058
+and 4340, and why the caption can name a depth it did not choose by eye.
+
+The arithmetic was right and the frames were not, which took a probe to find out. Two
+things stand between a number and the shutter. The page is taller after it has been looked
+at than when it is first asked: the descent reveals its stages and the network section is
+built once the dictionary arrives, so at 2.6 s the document cannot yet be scrolled to 4340.
+And `html { scroll-behavior: smooth }` in `base.css` turns a programmatic scroll into an
+animation, so `scrollTo(0, 4340)` is a request that takes time to arrive rather than a
+position. Put together, a frame captioned −24 m was being written at scrollY 4090, where
+the gauge reads −22 m, and nothing in the pipeline noticed, because the caption came from
+the command line and not from the page. `tools/shots.cjs` now walks the page to the bottom
+and back before it asks for a shutter position, asks for `behavior: "instant"`, refuses to
+write a frame whose pixels it did not reach, and prints the depth the page itself reports:
+`at 4340 px, p 100, -24 m`. The depths in the captions above are those readings.
+
+`--lang` exists because a frame once came out in English. The throwaway profile remembers
+the last language clicked, so the run that took the English test left every later frame in
+English. The tool now writes `smetro.lang` before the page boots, with Kazakh as its own
+default rather than the profile's.
+
+`--theme` took a bug to get right. `Page.addScriptToEvaluateOnNewDocument` is refused
+until the Page domain is enabled, and the command wrapper used to resolve with `undefined`
+when Chrome answered with an error, so the refusal was swallowed and the night frames were
+written from a page that never got the instruction. The wrapper rejects now, and the tool
+enables the domain first.
 
 ## What these frames are not
 

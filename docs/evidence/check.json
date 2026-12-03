@@ -1,11 +1,13 @@
 {
-  "ran": "2026-12-03T09:21:56.823Z",
+  "ran": "2026-12-03T17:37:21.947Z",
   "node": "v24.15.0",
-  "passed": 14,
-  "total": 14,
+  "passed": 17,
+  "total": 17,
   "measured": {
     "locale key parity": "314 keys x 3 languages",
-    "release size under 2 MB": "431 KB to upload"
+    "release size under 2 MB": "437 KB to upload",
+    "no AI design defaults": "3 radius steps, display face Unbounded",
+    "measured motion obeys its budget": "perf descent 240 fps, p95 4.4ms, 0/959 over 20ms | perf-cpu4 descent 124.8 fps, p95 12.5ms, 1/499 over 20ms"
   },
   "rows": [
     {
@@ -66,7 +68,7 @@
       "check": "release size under 2 MB",
       "result": "PASS",
       "count": 0,
-      "detail": "431 KB to upload"
+      "detail": "437 KB to upload"
     },
     {
       "check": "one document per page",
@@ -91,6 +93,24 @@
       "result": "PASS",
       "count": 0,
       "detail": ""
+    },
+    {
+      "check": "no AI design defaults",
+      "result": "PASS",
+      "count": 0,
+      "detail": "3 radius steps, display face Unbounded"
+    },
+    {
+      "check": "motion stays on the compositor",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "measured motion obeys its budget",
+      "result": "PASS",
+      "count": 0,
+      "detail": "perf descent 240 fps, p95 4.4ms, 0/959 over 20ms | perf-cpu4 descent 124.8 fps, p95 12.5ms, 1/499 over 20ms"
     }
   ]
 }
