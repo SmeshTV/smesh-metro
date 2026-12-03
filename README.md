@@ -16,7 +16,7 @@ happened at that station.
 There is no build step. The repository *is* the site.
 
 ```
-node tools/check.cjs        # the quality gate, 12 checks, exits 1 on failure
+node tools/check.cjs        # the quality gate, 14 checks, exits 1 on failure
 ```
 
 To look at it in a browser, serve the folder over http. Opening `index.html` by
@@ -24,8 +24,12 @@ double-clicking does not work fully: the interface text is loaded from
 `locales/*.json`, and a browser refuses that fetch on the `file://` protocol.
 
 ```
-python -m http.server 8000  # then open http://localhost:8000
+node tools/serve.cjs        # then open http://localhost:8123
 ```
+
+`tools/serve.cjs` is the repository's own server rather than a stock one because the
+release answers a missing address with `404.html` at status 404, and a test of that
+behaviour needs a server that does the same.
 
 ## Layout
 
@@ -48,8 +52,14 @@ assets/js/            data.js topology, i18n.js dictionaries and switching,
                       ride.js the ride engine, contact.js, static.js
 assets/fonts/         self-hosted woff2 subsets, see THIRD_PARTY_LICENSES.md
 locales/              kk.json, ru.json, en.json, flat keys, same key set in all
-tools/check.cjs       the automated gate, 12 static checks
-tools/verify.cjs      27 browser cases over Chrome DevTools Protocol
+tools/check.cjs       the automated gate, 14 static checks
+tools/verify.cjs      33 browser cases over Chrome DevTools Protocol
+tools/serve.cjs       a local server that behaves like the host, including the 404
+tools/shots.cjs       takes the evidence frames in docs/evidence/shots
+tools/trace.cjs       prints the traceability table out of the recorded evidence
+tools/report.cjs      the submission report, docs -> HTML
+tools/pdf.cjs         prints that HTML to A4 through the same protocol
+tools/evidence.cjs    assembles the AI-exchange evidence for the same brief
 docs/                 requirements, stories, design, diagrams, tests, AI log
 ```
 

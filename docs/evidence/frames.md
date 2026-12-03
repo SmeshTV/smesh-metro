@@ -3,8 +3,13 @@
 Every frame in this folder was taken from the site itself, served locally at
 `http://localhost:8123` and captured through the Chrome DevTools protocol with a
 throwaway browser profile, so nothing of mine is in the background of any image.
-The tool is `shots.cjs` (a local helper, not part of the site); each frame is one
-viewport, one scroll position, one navigation.
+The tool is `tools/shots.cjs`, part of the repository, so any frame can be re-taken
+with the command written in its caption row; each frame is one viewport, one scroll
+position, one navigation.
+
+The numbering has one gap: there is no frame 06. The number was skipped when the descent was
+re-shot in the day palette, and no image was deleted. Every row below is a file that exists
+in this folder, and every file in this folder has a row.
 
 | Frame | Page | Viewport | Theme | What it shows |
 |-------|------|----------|-------|---------------|
@@ -32,6 +37,8 @@ viewport, one scroll position, one navigation.
 | `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator on the day palette. |
 | `24_concourse_day.png` | index.html | 1500×950 | day | −24 m: the concourse on the day palette, the network section beginning under it. |
 | `25_map_day.png` | index.html | 1500×950 | day | The network schema on the day palette with the ridden counter `Жүрілген: 5 / 26`. |
+| `26_nodict_release.png` | index.html | 1500×950 | day | The same page with every locale file blocked at the network: the notice in Kazakh, the markup text intact, no dictionary key anywhere. TC-33. |
+| `27_nodict_line.png` | projects.html | 1500×950 | day | A line page in the same state: heading, lead and controls from the markup, the parts that are built from keys switched off rather than left empty. |
 
 ## What these frames are not
 

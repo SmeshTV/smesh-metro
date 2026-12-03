@@ -178,9 +178,12 @@ consistent, and it is why `updateStrip()` and `buildStrip()` are separate functi
 **Why:** free hosting blocks outbound mail, and a third-party endpoint would contradict
 the privacy page. A form that says "sent" while nothing is sent is a lie in an interface.
 **What it cost:** the visitor needs a configured mail client for the first path to work,
-so the clipboard copy exists as the second one. There is an 8 second cooldown but no real
-rate limiting, which is written plainly on the page instead of being claimed as spam
-protection.
+so the clipboard copy exists as the second one and a visible link as the third. There is
+an 8 second cooldown but no real rate limiting, which is written plainly on the page
+instead of being claimed as spam protection. The third path arrived late, when TC-16 had
+to read back the composed address instead of watching a navigation the browser swallows:
+the address now goes into a real `<a>` which the page clicks, so if the hand-off is
+blocked the link simply stays on the page.
 
 ### D5. Visitor state in localStorage, no accounts
 
@@ -190,6 +193,25 @@ protection.
 and it would make the privacy page untrue.
 **What it cost:** the ridden-stations record cannot cross devices. That is acceptable and
 documented.
+
+### D6. A missing dictionary degrades instead of taking the page down
+
+**Chosen:** one language that fails keeps the language already on screen; all three fail
+keeps the Kazakh text that is written in the markup, hides the widgets built from
+dictionary keys, and prints one Kazakh notice.
+**Rejected alternatives:** letting the fetch reject, which was the original behaviour and
+left the page without its `ready` state and with raw keys such as `home.count` at the
+visitor; or a bundled English fallback, which contradicts the landing page being Kazakh by
+default and doubles what every upload has to carry.
+**Why:** the site is served from free hosting where a request can fail for reasons I do
+control nothing about. A portfolio page that shows its internal key names looks broken even
+when the whole network is readable, and a half-translated page is worse than a page that
+says, in one language, what just happened.
+**What it cost:** every dictionary-derived string now needs text in the markup as well as a
+dictionary value, which the gate enforces as check 14, and `t()` has to answer something
+other than the key when nothing loaded. It also added a hidden state that tests have to
+reach deliberately, which is why TC-31 and TC-33 block URLs at the network rather than
+pretending a failed request is easy to trigger. This is NFR-11.
 
 ## 6. Open questions
 

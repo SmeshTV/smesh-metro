@@ -39,6 +39,9 @@ metro idea first; the metaphor either works or it does not.
 | 6 | Turn the station chime on, then travel | Do they find the switch? Is the chime pleasant or annoying? | | |
 | 7 | A transfer at the hub | Do they understand that KBTU is where the lines meet, or do they click the dots at random? | | |
 | 8 | Open a station address in a fresh tab | Paste the URL from the address bar into a new tab: does the same station open? | | |
+| 9 | Ride a line on a phone with a thumb: swipe to the next station, then back | Does the swipe feel like the control? Does a short flick stay where it was, so the page can still be scrolled? | | |
+| 10 | Turn on "reduce motion" in the operating system and travel again | Does the station change without the trip, and does anything feel broken because the animation is gone? | | |
+| 11 | Turn JavaScript off in the browser and open the landing page and one line page | Do they notice the notice? Can they still read where I studied and what I built? | | |
 
 ## What they said in their own words
 

@@ -68,15 +68,23 @@ plan, and the shape of each document: one `</body>`, one `</html>`, no duplicate
 `id`, one `<main>`, one `<h1>`. It also checks headings: no `data-i18n` key used by
 two headings on one page, and the Kazakh text written into the HTML must equal the
 dictionary value for that key, because that text is what shows before the
-dictionary loads. It must print `ALL CHECKS PASSED`.
+dictionary loads. The last two checks look at that fallback text itself: every page
+must carry a `<noscript>` sentence in the language of its markup, and no element
+tagged `data-i18n` may be empty in the HTML, because an empty one has no words until
+a locale file is fetched. It must print `ALL CHECKS PASSED`.
 
 Then run the browser suite against a local server and keep the recorded output,
 because the gate cannot see what only happens at runtime:
 
 ```
-node tools/verify.cjs            # 27 cases, writes docs/evidence/verify.json
+node tools/serve.cjs --port=8123 &   # the repository's own server, 404 behaviour included
+node tools/verify.cjs            # 33 cases, writes docs/evidence/verify.json
 node tools/verify.cjs --only=TC-08
 ```
+
+A case is only evidence if it can go red. `docs/testing.md` section 4b records nine
+injected faults, each one turning exactly one guard red; when you add a case, do the
+same before you believe it.
 
 Then look at the pages in a real browser at desktop width and at 390 px, in both
 themes, and check the browser console for errors. A passing gate is not a visual

@@ -1,9 +1,11 @@
 # Requirements
 
 Software Engineering, TSIS #01. Arman Nurmakhanbetov, KBTU.
-Written before the code was finished, then corrected twice when the build proved
-some of them wrong. Every requirement carries a priority and the test case in
-`docs/testing.md` that proves it, so nothing here is a wish without a check.
+Written before the code was finished, then corrected three times: twice when the
+build proved some of them wrong, and once when two review agents read the finished
+source and found requirements the code had grown but the list had not. Every
+requirement carries a priority and the test case in `docs/testing.md` that proves
+it, so nothing here is a wish without a check.
 
 Priority scale: **M** must, **S** should, **C** could.
 
@@ -15,33 +17,34 @@ Priority scale: **M** must, **S** should, **C** could.
 | FR-02 | M | Each line opens as its own page holding a strip map, a station card and an announcement strip. | TC-06, TC-20 |
 | FR-03 | M | The landing page moves the visitor from street level down to the concourse while scrolling, with a depth gauge that names the current stage. | TC-02 |
 | FR-04 | S | A departures board on the landing page lists every line with its station count and its terminus. | TC-03 |
-| FR-05 | M | The interface language can be switched between Kazakh, Russian and English at any moment, and the whole interface, including generated widgets, changes. | TC-04, TC-25 |
+| FR-05 | M | The interface language can be switched between Kazakh, Russian and English at any moment, and the whole interface, including generated widgets, changes. | TC-04, TC-25, TC-30 |
 | FR-06 | M | The site remembers the visitor's own state locally: language, theme, ridden stations, sound switch. Nothing is sent to a server. | TC-05, TC-12, TC-22 |
-| FR-07 | M | Travelling between two stations plays a sequence: doors close, the tunnel moves, the card is replaced, doors open. | TC-07 |
-| FR-08 | S | Every station on the strip map is clickable and reachable from the keyboard as a button. | TC-08 |
+| FR-07 | M | Travelling between two stations plays a sequence: doors close, the tunnel moves, the card is replaced, doors open. | TC-07, TC-14 |
+| FR-08 | S | Every station on the strip map is clickable and reachable from the keyboard as a button. | TC-08, TC-29 |
 | FR-09 | M | Each station has a stable address of the form `page.html#L3-04` that opens that station for the next visitor. | TC-09 |
 | FR-10 | S | At the terminus the forward control carries the visitor to the next line instead of ending disabled. | TC-10 |
 | FR-11 | M | A list view shows all stations of a line with their full text, so the content is reachable without the animation. | TC-11 |
 | FR-12 | M | The contact form validates name, e-mail and message in the current language, refuses a hidden bot field, and produces a `mailto:` plus a clipboard copy instead of a fake success. | TC-15, TC-16 |
-| FR-13 | M | A missing address returns the site's own 404 page, which offers the way back into the network. | TC-18, TC-26 |
+| FR-13 | M | A missing address returns the site's own 404 page, which offers the way back into the network. | TC-18, TC-26, TC-32 |
 | FR-14 | S | On a touch device a horizontal swipe of more than 46 px moves exactly one station; a smaller gesture is ignored so vertical scrolling stays normal. | TC-23, TC-24 |
 | FR-15 | M | A privacy page states what the site stores, what it never publishes, and that an AI assistant was used. | TC-17, TC-27 |
-| FR-16 | C | An optional station chime can be switched on; it is off by default. | TC-05 (switch behaviour), manual |
+| FR-16 | C | An optional station chime can be switched on; it is off by default. | TC-28 |
 
 ## Non-functional requirements
 
 | ID | Priority | Requirement | Proof |
 |----|----------|-------------|-------|
 | NFR-01 | M | No dependency, no build step and no runtime request leaves the host: fonts are self-hosted subsets, all artwork is inline SVG. | check.cjs #1 and #8, TC-01 |
-| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 423 KB. | check.cjs #10 |
+| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 431 KB. | check.cjs #10 |
 | NFR-03 | M | Usable from 320 px up: the header never overflows and the page never scrolls sideways. | TC-13 |
 | NFR-04 | S | Both themes are readable, and colour alone never carries the only meaning of a control. | TC-05, manual review |
 | NFR-05 | M | `prefers-reduced-motion` is honoured: the descent and the ride deliver the same content without travelling. | TC-02 (control), TC-14 |
-| NFR-06 | M | All three dictionaries are complete and equal. No key name, empty string or leftover English sentence may appear on screen. | check.cjs #2-#5, TC-17, TC-21, TC-25 |
-| NFR-07 | M | Everything a mouse can do, a keyboard can do: Tab between controls, arrows to travel, Home and End for the ends of a line, Escape to close the menu. | TC-07, TC-10, TC-19, manual |
-| NFR-08 | M | No third-party personal data and no private data of mine is published: no student ID, no grades, no phone number, no chat screenshots. | check.cjs #9 |
+| NFR-06 | M | All three dictionaries are complete and equal. No key name, empty string or leftover English sentence may appear on screen. | check.cjs #2-#5, TC-04, TC-17, TC-21, TC-22 |
+| NFR-07 | M | Everything a mouse can do, a keyboard can do: Tab between controls, arrows to travel, Home and End for the ends of a line, Escape to close the menu. | TC-07, TC-10, TC-12, TC-19, TC-29 |
+| NFR-08 | M | No third-party personal data and no private data of mine is published: no student ID, no grades, no phone number, no chat screenshots. | check.cjs #9, TC-20 |
 | NFR-09 | S | Accessible names exist for every control and landmark, and change with the language. | TC-19, TC-25 |
-| NFR-10 | C | Without JavaScript the pages still identify themselves and say what is missing; the interactive map is not available. | noscript notice, manual |
+| NFR-10 | C | Without JavaScript the pages still identify themselves and say what is missing; the interactive map is not available. | check.cjs #13, #14, TC-33 |
+| NFR-11 | M | A dictionary that cannot be read never puts a key name in front of a visitor: one missing language keeps the language already on screen, and a release with no readable language file at all keeps the words written into its own markup and says what is unavailable. | TC-31, TC-33 |
 
 ## Requirements I removed while building
 

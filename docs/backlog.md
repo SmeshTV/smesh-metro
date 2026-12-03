@@ -100,13 +100,51 @@ What this iteration has produced so far, in order:
   `id="ticket"`. Commit `10b506c` removed them, gave the exit page its own title and
   description in three languages, added gate check 11 for that class of bug and TC-26 for
   the page itself. The suite went from 25 cases to 26 and still reports 26/26.
-- The screenshot pass produced 24 frames in `docs/evidence/shots/`, listed with captions
+- The screenshot pass produced 26 frames in `docs/evidence/shots/`, listed with captions
   in `docs/evidence/frames.md`. Reading them found three more defects the suite was blind
   to: the ticket progress bar filled with the text colour, which looked like an unfinished
   box on the night palette; the depth number in the gauge sitting on the rail mark; and
   both columns of the privacy page titled `Қысқаша` because they shared one dictionary
   key. The first two are CSS fixes, the third got its own key plus gate check 12 and
   TC-27, so the suite is now 27 cases and the gate 12 checks.
+- Two review agents read the finished source. One reviewed it for bugs and security
+  against the four surfaces I asked about (untrusted text into `innerHTML`, missing
+  element dereference, uncleaned listeners, unhandled fetch failure, secrets); the other
+  audited whether the traceability table in `docs/testing.md` said what the code actually
+  proves. My evaluation of every finding, accepted or rejected, is in
+  `docs/ai-workflow.md`; what they were worth is measured here.
+- Five defects from the first review were real and are fixed: a locale file that cannot
+  be fetched rejected the boot and left the page without its `ready` state; `esc()`
+  escaped `"` and `<` but neither `&` nor `>`, which is survivable in the two places it
+  was used and a trap in the next one; the list view only ever scrolled on the row you
+  were already on, because it compared `i` with `idx` before the awaited travel
+  committed; a touch gesture arriving without `changedTouches` threw; and a comment in
+  `static.js` described a boot sequence that no longer exists. That last one is also the
+  finding I rejected: the reviewer inferred from it that `contact.html` might never
+  translate, and reading `contact.js` showed it calls `boot()` at line 59 and
+  `i18n.init()` at line 60 itself. The comment was wrong, the page was not.
+  The other rejection is the two listener leaks it reported: `i18n.onLang()` has no
+  unsubscribe and the resize timer is not cancelled on teardown, which on a site with one
+  document per page and no in-page routing retains references exactly as long as the page
+  lives anyway.
+- The traceability audit found nine places where the table and the code disagreed, and
+  five citations weaker than the requirement they claimed to prove: `FR-12` promised a
+  `mailto:` that no case ever read, `FR-15` promised the AI-assistant sentence that no
+  case asserted, `FR-08` promised keyboard access that only a click tested, `FR-05`
+  promised three languages while only two were switched, and `FR-13` promised a missing
+  address while no case ever requested one. Six cases came out of that list (TC-28 to
+  TC-32 and a rewritten TC-16), `tools/serve.cjs` came out of the last one because a
+  stock dev server cannot answer 404 with my own page, and the table is now generated
+  from `docs/evidence/verify.json` instead of retyped.
+- TC-33 and gate checks 13 and 14 were not the reviewers' findings. They came from trying
+  to prove the new cases red: the injected pre-fix fault still left TC-31 green, which
+  showed the case was reading a symptom rather than the branch, and pushing the same
+  question one level further showed that a release with no locale folder at all still
+  printed key names at the visitor and that eight elements carried no fallback text of
+  their own. NFR-11 was written because the code now keeps that promise, and the trace
+  of it is section 4b of `docs/testing.md`.
+- The suite went from 27 cases to 33 and the gate from 12 checks to 14. Both are recorded
+  green in `docs/evidence/`, and every new guard is shown going red on an injected fault.
 
 ## Items cut and why
 
