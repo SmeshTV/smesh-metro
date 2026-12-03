@@ -42,7 +42,7 @@ Environment of the recorded run:
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
 | Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124` |
-| Recorded | suite 2026-12-03T17:35:05.804Z, gate 2026-12-03T17:37:21.947Z |
+| Recorded | suite 2026-12-03T17:35:05.804Z, gate 2026-12-03T17:43:44.491Z |
 | Result | **35/35 cases passed**, 17/17 static checks passed |
 | Content size at that commit | 314 keys in each of 3 dictionaries, 437 KB to upload |
 
