@@ -58,7 +58,7 @@ and every line passes through x=620 where the two transfer walkways are drawn.
 |            tunnel: lights rushing past, -16 m                 |
 +--------------------------------------------------------------+
 +--------------------------------------------------------------+
-|   concourse: tiled wall, lamp row, coloured frieze  -24 m     |
+|   concourse: tiled wall, lamp row, six-colour mosaic  -24 m   |
 |  +--------------------------------------------------------+   |
 |  |            THE NETWORK MAP  (26 stations, 6 lines)     |   |
 |  +--------------------------------------------------------+   |
@@ -127,8 +127,9 @@ back to a system font mid-word.
 
 Motion: doors 620 ms, travel 1000 ms, opening 620 ms, the strip fill 700 ms, all easing
 from one `--ease` variable. The descent is driven by a single `--p` number written once
-per frame, so every layer in it is a CSS expression of the same progress instead of four
-scroll listeners.
+per frame onto the ten nodes that read it, so every layer in it is a CSS expression of the
+same progress instead of four scroll listeners. The lamps overhead run on one painted tile
+translated by exactly one tile; the escalator treads and handrails on the same trick.
 
 ## 5. Decisions and what they cost
 
@@ -212,6 +213,57 @@ dictionary value, which the gate enforces as check 14, and `t()` has to answer s
 other than the key when nothing loaded. It also added a hidden state that tests have to
 reach deliberately, which is why TC-31 and TC-33 block URLs at the network rather than
 pretending a failed request is easy to trigger. This is NFR-11.
+
+### D7. Every moving thing in the descent is a transform, and the cost is measured
+
+**Chosen:** one `--p` number per frame written onto the ten nodes that read it, motion
+only through `transform` and `opacity`, loops paused while off screen, and
+`tools/perf.cjs` recording what each scenario actually costs before and after.
+**Rejected alternatives:** animating `background-position` for the tunnel lamps, which
+repainted the whole screen sixty times a second; a second `mask-image` with
+`mask-composite: intersect` to segment the lamp run, which turns its parent into a render
+surface that is re-rasterised every frame the tile moves; `mix-blend-mode: screen` for the
+same lamps, which makes the browser read back everything behind the layer; writing `--p`
+once on the sticky view and letting it inherit, which restyles a few hundred elements per
+frame; and a scroll listener that asks for `getBoundingClientRect()` on every event, which
+forces a layout the browser was about to skip.
+**Why:** the site is a scroll-driven tour, so the tour is the performance budget. Nothing
+else on the page is heavy enough to matter.
+**What it cost:** the geometry has to be measured once and kept, so a resize can make the
+depth mapping wrong until `measure()` runs again, and the code has to say so. It also cost
+an honest correction: an earlier note in this repository claimed 86 fps for the descent,
+taken from a browser instance whose `requestAnimationFrame` was not capped. The cap is not a
+property of the machine, it is a property of the instance: one instance on this laptop runs
+at 60, another at 240, so the figure was not comparable to anything and a raw fps number
+cannot be a claim on its own. The current figures are in `docs/testing.md` section 3b,
+measured twice in the same instance, once against the pre-optimization commit checked out
+into a worktree, and read through the columns that do not saturate: missed frames, p95,
+layout calls. The budget itself is now gate 17: `tools/check.cjs` reads the two recordings
+and fails if a scenario goes over 16.7 ms at the 95th percentile, over two frames past
+20 ms, or over 300 ms of layout, which is what keeps D7 from being a story about a week in
+December. Running the same gate against the pre-optimization recording turns it red, so the
+rule has teeth on real code. This is NFR-12.
+
+### D8. The page was checked against the list of things that mark a generated site
+
+**Chosen:** the visual decisions in the descent and in the hero were re-taken against the
+published tells for AI-generated pages, and each one that applied was replaced with
+something that only this subject would have.
+**Rejected alternative:** leaving it, because the layout was already mine and the story was
+already specific.
+**Why:** the tells are not taste, they are statistics. A brand name repeated in
+letterspaced capitals on a coloured bar, three centred plates stacked in one column, a
+grid of soft glowing circles standing in for lighting, a subtitle in wide-tracked capitals
+under a centred heading, an all-caps micro-label under a nameplate: each of them is
+something a model reaches for when it has to fill a slot, and each of them told the visitor
+the page had been generated rather than built.
+**What it cost:** the frieze became a mosaic in the six line colours instead of one red
+bar, the entrance nameplate moved off the centre line so the stair mouth stays visible, the
+escalator direction sign became a board on the wall rather than a caption under the steps,
+the tunnel lamps became fittings with a wash under them spaced three times further apart,
+the street sign stacks its two lines, and the depth gauge had to learn the depth so its
+labels stay readable on a black wall in the day palette. Gate 15 in `tools/check.cjs` keeps
+the list from creeping back, but it can only catch the patterns it knows.
 
 ## 6. Open questions
 

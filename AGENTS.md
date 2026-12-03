@@ -68,27 +68,72 @@ plan, and the shape of each document: one `</body>`, one `</html>`, no duplicate
 `id`, one `<main>`, one `<h1>`. It also checks headings: no `data-i18n` key used by
 two headings on one page, and the Kazakh text written into the HTML must equal the
 dictionary value for that key, because that text is what shows before the
-dictionary loads. The last two checks look at that fallback text itself: every page
-must carry a `<noscript>` sentence in the language of its markup, and no element
-tagged `data-i18n` may be empty in the HTML, because an empty one has no words until
-a locale file is fetched. It must print `ALL CHECKS PASSED`.
+dictionary loads. Two more look at that fallback text itself: every page must carry
+a `<noscript>` sentence in the language of its markup, and no element tagged
+`data-i18n` may be empty in the HTML, because an empty one has no words until a
+locale file is fetched. The next two are about how the page looks and moves: one
+rejects the defaults a generated page falls into, one rejects an animation of
+anything but `transform`, `opacity` or a registered custom property. The last one
+reads `docs/evidence/perf.json` and `perf-cpu4.json` and fails if any scenario broke
+its frame budget, so a performance claim in `docs/testing.md` cannot stay true after
+someone edits the CSS. It must print `ALL CHECKS PASSED`.
 
 Then run the browser suite against a local server and keep the recorded output,
 because the gate cannot see what only happens at runtime:
 
 ```
 node tools/serve.cjs --port=8123 &   # the repository's own server, 404 behaviour included
-node tools/verify.cjs            # 33 cases, writes docs/evidence/verify.json
+node tools/verify.cjs            # 35 cases, writes docs/evidence/verify.json
 node tools/verify.cjs --only=TC-08
 ```
 
-A case is only evidence if it can go red. `docs/testing.md` section 4b records nine
-injected faults, each one turning exactly one guard red; when you add a case, do the
-same before you believe it.
+A case is only evidence if it can go red. `docs/testing.md` sections 4, 4b and 4c record
+seventeen injected faults, each one turning a named guard red; when you add a case, do the
+same before you believe it. Two of those faults were not invented: the brand band and the
+throttled recording of the previous commit, which is the strongest form the test has.
+
+If you changed anything that moves, measure it instead of arguing about it:
+
+```
+node tools/perf.cjs                          # writes docs/evidence/perf.json
+node tools/perf.cjs --cpu=4                  # writes perf-cpu4.json, a slow machine
+```
+
+Compare only numbers taken in the same browser instance. `requestAnimationFrame` is
+capped at the display refresh here, so 60 fps is a ceiling and not a measurement of
+headroom; a figure of 86 fps taken from an uncapped instance of the same code meant
+nothing. The honest way to get a before number is a worktree of the previous commit
+served on another port:
+
+```
+git worktree add ../smesh-metro-base HEAD
+node tools/serve.cjs --port=8124 --root=../smesh-metro-base &
+node tools/perf.cjs --base=http://localhost:8124 --out=perf-head.json
+git worktree remove --force ../smesh-metro-base
+```
 
 Then look at the pages in a real browser at desktop width and at 390 px, in both
 themes, and check the browser console for errors. A passing gate is not a visual
 verification.
+
+When the visual change is real, re-take the appendix rather than describing it:
+
+```
+sh tools/frames.sh      # all 26 frames, one command, docs/evidence/frames.md lists them
+```
+
+`tools/shots.cjs` takes `--page`, `--w/--h`, `--theme`, `--lang`, `--scroll`,
+`--script` and `--block`. Pass `--lang` explicitly for anything that is not Kazakh:
+the throwaway profile remembers the last language clicked, which is how one frame of
+the English test made the following nine come out in English. `--script` runs in the
+page after load, so a frame that needs a click carries that click in its command.
+`--scroll` is not taken on trust: the tool walks the page to the bottom and back before it
+asks for a position, scrolls with `behavior: "instant"`, and exits non-zero if the pixels it
+asked for were not reached. The line it prints ends with the depth the page itself reports
+(`at 4340 px, p 100, -24 m`), which is where the numbers in `docs/evidence/frames.md` come
+from. Without that read-back two frames captioned −24 m were being written at −22 m, because
+`html { scroll-behavior: smooth }` turns a programmatic scroll into an animation and the
+document is still growing when the tool first asks.
 
 ## Deployment notes
 

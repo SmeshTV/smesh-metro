@@ -129,3 +129,16 @@ Verified: TC-12, TC-22.
 work I have not done.
 
 Verified: TC-20.
+
+---
+
+### US-12 - a visitor on a slower machine (NFR-12)
+
+**Given** the tour is the point of the site and a frame that arrives late is a hole in it
+**When** the descent runs on a CPU throttled to a quarter of this one
+**Then** the trip still delivers its content inside one frame's worth of slack, nothing
+that moves repaints the layout, and nobody has to take my word for it.
+
+Verified: check 16 and check 17 against `docs/evidence/perf.json` and
+`docs/evidence/perf-cpu4.json`, measured again on the previous commit in
+`docs/testing.md` section 3b, and step 12 of the partner test on someone else's hardware.

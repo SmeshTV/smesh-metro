@@ -16,7 +16,7 @@ happened at that station.
 There is no build step. The repository *is* the site.
 
 ```
-node tools/check.cjs        # the quality gate, 14 checks, exits 1 on failure
+node tools/check.cjs        # the quality gate, 17 checks, exits 1 on failure
 ```
 
 To look at it in a browser, serve the folder over http. Opening `index.html` by
@@ -52,17 +52,40 @@ assets/js/            data.js topology, i18n.js dictionaries and switching,
                       ride.js the ride engine, contact.js, static.js
 assets/fonts/         self-hosted woff2 subsets, see THIRD_PARTY_LICENSES.md
 locales/              kk.json, ru.json, en.json, flat keys, same key set in all
-tools/check.cjs       the automated gate, 14 static checks
-tools/verify.cjs      33 browser cases over Chrome DevTools Protocol
+tools/check.cjs       the automated gate, 17 static checks
+tools/verify.cjs      35 browser cases over Chrome DevTools Protocol
+tools/perf.cjs        measures what the animations cost, writes docs/evidence/perf*.json
 tools/serve.cjs       a local server that behaves like the host, including the 404
-tools/shots.cjs       takes the evidence frames in docs/evidence/shots
+tools/shots.cjs       takes one evidence frame: page, viewport, depth, click
+tools/frames.sh       re-takes the whole appendix in docs/evidence/shots in one pass
 tools/trace.cjs       prints the traceability table out of the recorded evidence
 tools/report.cjs      the submission report, docs -> HTML
+tools/shrink.cjs      PDF-sized copies of the evidence frames
 tools/pdf.cjs         prints that HTML to A4 through the same protocol
+tools/pdf2.cjs        the same print with an explicit A4 box and a deadline
 tools/evidence.cjs    assembles the AI-exchange evidence for the same brief
-tools/package.cjs       builds and verifies the upload archive
+tools/transcript.cjs  indexes a real session transcript, read-only
+tools/agentlog.cjs    extracts one delegated agent exchange from that transcript
+tools/patch-fonts.cjs the one-time font-loading fix, kept so the change is reviewable
+tools/package.cjs     builds and verifies the upload archive
 docs/                 requirements, stories, design, diagrams, tests, AI log
 ```
+
+The two PDF tools print through a running Chrome. `tools/pdf.cjs` asks the browser to
+prefer the document's own `@page` rule, and on the 56-page report that call never
+returns: it was given 240, 420 and 600 seconds and answered none of them, while the page
+itself reported `complete` with all 26 frames decoded. The same document printed by the
+headless command line takes about twenty seconds, so the report is printed that way:
+
+```
+chrome --headless=new --no-pdf-header-footer \
+  --print-to-pdf=build/01_Report.pdf http://localhost:8123/build/report.html
+```
+
+It costs the page footer. The page numbers in the earlier draft came from the protocol
+call that now hangs, and Chrome prints no `@page` margin boxes, so the report has no
+numbering, while the evidence document, which is 48 pages and does answer the protocol,
+keeps its own.
 
 ## What the code does
 

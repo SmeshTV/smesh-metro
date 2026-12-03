@@ -42,6 +42,7 @@ metro idea first; the metaphor either works or it does not.
 | 9 | Ride a line on a phone with a thumb: swipe to the next station, then back | Does the swipe feel like the control? Does a short flick stay where it was, so the page can still be scrolled? | | |
 | 10 | Turn on "reduce motion" in the operating system and travel again | Does the station change without the trip, and does anything feel broken because the animation is gone? | | |
 | 11 | Turn JavaScript off in the browser and open the landing page and one line page | Do they notice the notice? Can they still read where I studied and what I built? | | |
+| 12 | Scroll from the street to the concourse twice, on their own device, and say what they felt | Does any part of the descent look like it stutters, on a screen I am not measuring? This is the only check of smoothness that is not my laptop, because a frame budget recorded here says nothing about their GPU, their browser or their touchpad | | |
 
 ## What they said in their own words
 

@@ -36,6 +36,17 @@ I injected five known faults into the repository and checked the gate went red o
 one, then ran the suite with the translation files emptied so I could watch it fail
 rather than assume it could.
 
+Two later rounds taught the same lesson twice more. When I said the site lagged, the
+first answer was a set of rewrites and a comment stating a frame rate nobody had
+measured, so I made it build the measurement tool instead; that tool then caught the
+assistant's own fix for a readability bug running four times slower than the code it
+replaced. When I asked for the page to stop looking generated, it wrote a guard against
+the defect as it remembered it: the rule matched a literal dot, the file used an HTML
+entity, and the guard was blind to the exact case it existed for. Neither of those shows
+up as a red test, because both were green. They showed up when I ran the same command
+against the previous commit and against the line as it had actually been written, which
+is now the way I check any claim the assistant makes about its own work.
+
 What I did myself: the concept and the six-line map of my own life, the factual content
 in `bolt_prompts.md`, every decision about what not to build, the rejection of the
 account system and the visitor counter because both would have made the privacy page a

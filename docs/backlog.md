@@ -6,7 +6,9 @@ The first rule was: nothing that makes a promise the site cannot keep. Content c
 before decoration, and the quality gate came before the last visual pass, because a
 broken translation in a beautiful interface is still a broken translation.
 
-Time is quoted from `git log`, not remembered. The repository was created
+Time is quoted from `git log`, not remembered, except in iteration four, whose window is
+the modification times of the files that round touched before it was committed. The
+repository was created
 2026-12-03 09:46 (Almaty) and the last commit of iteration two is 10:50. The concept,
 the station list and the factual content were written beforehand by me in a prompt
 file, which is described in `docs/ai-workflow.md`.
@@ -145,6 +147,53 @@ What this iteration has produced so far, in order:
   of it is section 4b of `docs/testing.md`.
 - The suite went from 27 cases to 33 and the gate from 12 checks to 14. Both are recorded
   green in `docs/evidence/`, and every new guard is shown going red on an injected fault.
+
+## Iteration 4, 2026-12-03 18:30 to 22:20
+
+The input was one sentence with three complaints in it: the site lags a bit, it looks
+generated, and the clouds are crooked.
+
+- The clouds were the easy one. Four of them were timed so that the sky was partly empty
+  when the page first painted; they are now all four in the sky at once, re-spaced and
+  re-shaped, and the street view reads as weather rather than as decoration.
+- "It looks generated" was answered by reading the published lists of what gives those
+  pages away and then treating my own screen as the patient: the red band repeating the
+  brand became a mosaic in the six line colours, the nameplate moved off the centre line so
+  the stair mouth stays visible, the caption under the escalator became a board fixed to the
+  wall, the grid of soft glowing circles became lamp fittings with a wash under them, the
+  concourse text moved onto the page grid instead of standing centred in the middle of the
+  frame, and the street sign stopped putting its two lines on one baseline. Gate check 15
+  now forbids the patterns it knows about, including the brand band, in the markup form the
+  band actually used (`&#183;` separators, not literal dots).
+- "It lags" could not be answered by opinion, so `tools/perf.cjs` was written to record
+  frames, layout calls and long tasks per scenario. Measured against the previous commit in
+  a worktree, in one browser instance: the descent went from 84.9 to 124.8 fps at four
+  times CPU throttle, its worst frame from 37.6 ms to 20.9 ms, and the frames a visitor
+  would feel from seven to one. The other three scenarios did not move, which is the
+  evidence that the work went where the complaint was.
+- Two numbers in this repository turned out to be the problem rather than the proof. One
+  claimed frame rate had never been measured on anything, and one fix for a readability bug
+  was itself a regression: writing the depth value onto the fixed gauge every frame cost
+  more than the rest of the descent put together, 124 fps down to 41 to 64. Both are recorded
+  as E21, E23 and E24 in `docs/ai-workflow.md`, and the gauge now changes once, at twelve
+  metres.
+- The budget became a requirement. NFR-12 states the frame limits, gate check 16 forbids
+  animating a layout property, gate check 17 reads the two perf recordings and fails if a
+  scenario goes over, and partner test step 12 asks a person on their own hardware what they
+  felt. Running gate 17 against the pre-optimization recording is red, so the guard was
+  tested on real code rather than on a made-up defect.
+- Re-taking the appendix against the optimized CSS found a defect in the evidence rather
+  than in the site: two frames captioned −24 m had been written at scrollY 4090, where the
+  gauge reads −22 m, because the document is still growing when the tool asks for a position
+  and `scroll-behavior: smooth` turns that ask into an animation. `tools/shots.cjs` now walks
+  the page before it scrolls, scrolls instantly, refuses pixels it cannot reach and prints the
+  depth the page reports, so every depth in `docs/evidence/frames.md` is a reading. Exchange
+  E27 in `docs/ai-workflow.md`.
+- The suite went from 33 cases to 35 (TC-34 proves the shaft reveals one stage at a time,
+  TC-35 proves the tunnel rushes and slows for the direction of travel) and the gate from 14
+  checks to 17. The size gate was also corrected: it had been counting six repository files
+  that never get uploaded, so it disagreed with `tools/package.cjs` by 18 KB. Both now
+  report 437 KB for the same 41 files.
 
 ## Items cut and why
 
