@@ -262,14 +262,18 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
   report('no private data published', [...new Set(problems)]);
 })();
 
-/* 10. size budget for free hosting */
+/* 10. size budget for free hosting. The number has to mean what the visitor
+       downloads, so it walks the site only: not the documents, not the tools,
+       and not the folders .gitignore keeps out of the release, which is where
+       the report build and its JPEG copies live. */
 (function budget() {
   let total = 0;
+  const skip = ['.git', 'node_modules', 'docs', 'tools', 'build', 'shots', 'tmp'];
   const walk = (dir) => {
     fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) {
-        if (['.git', 'node_modules', 'docs', 'tools'].includes(e.name)) return;
+        if (skip.includes(e.name)) return;
         walk(p);
         return;
       }
