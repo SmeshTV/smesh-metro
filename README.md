@@ -60,6 +60,7 @@ tools/trace.cjs       prints the traceability table out of the recorded evidence
 tools/report.cjs      the submission report, docs -> HTML
 tools/pdf.cjs         prints that HTML to A4 through the same protocol
 tools/evidence.cjs    assembles the AI-exchange evidence for the same brief
+tools/package.cjs       builds and verifies the upload archive
 docs/                 requirements, stories, design, diagrams, tests, AI log
 ```
 

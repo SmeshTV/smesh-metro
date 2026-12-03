@@ -95,6 +95,22 @@ is repeated against the live domain with `--base=https://<address>` once the sit
 
 ## 5. Tag and archive
 
+The upload artifact is built by a tool, not by hand, so the bytes the host receives are a
+function of the repository:
+
+```
+node tools/package.cjs           # build/htdocs/ + build/smesh-metro-htdocs.zip
+node tools/package.cjs --check   # re-reads the archive and compares every byte
+```
+
+`tools/package.cjs` copies exactly the 41 release files in the upload order of section 2,
+writes them into a zip whose entry names use forward slashes, and refuses to run if a file
+listed in section 1 is missing. The reason it is hand-written: PowerShell's `Compress-Archive`
+puts backslashes into the entry names on this machine, and the hosting extractor then creates a
+file called `assets\css\base.css` instead of a folder called `assets`. Verified two ways after
+building: the packager's own reader, and a fresh extraction with `Expand-Archive`, which
+returned 41 files whose bytes match the repository, `.htaccess` included.
+
 After the site is verified live:
 
 ```
