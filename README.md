@@ -1,0 +1,102 @@
+# SMESH METRO
+
+My student life drawn as a metro system, and built so that you can actually ride
+it. Six lines, twenty-six stations, three languages, no framework.
+
+Live site: <https://REPLACE-FREE-HOST/htdocs/> — published 2026.
+
+This is a coursework project for *Software Engineering* at KBTU, but it is not a
+PDF portfolio with extra steps. The home page lowers you from street level down
+an escalator into the network, and every line page is a ride: the doors close,
+the tunnel moves, the announcement changes, and the platform card tells you what
+happened at that station.
+
+## Run it
+
+There is no build step. The repository *is* the site.
+
+```
+node tools/check.cjs        # the quality gate, 10 checks, exits 1 on failure
+```
+
+To look at it in a browser, serve the folder over http. Opening `index.html` by
+double-clicking does not work fully: the interface text is loaded from
+`locales/*.json`, and a browser refuses that fetch on the `file://` protocol.
+
+```
+python -m http.server 8000  # then open http://localhost:8000
+```
+
+## Layout
+
+```
+index.html            the descent from the street into the network
+education.html        L1 - schools and university
+courses.html          L2 - what I studied
+projects.html         L3 - what I built
+experience.html       L4 - work and practice
+life.html             L5 - community and life
+future.html           L6 - what is under construction
+contact.html          three ways to reach me, validated in the browser
+privacy.html          what the site stores (nothing) and how AI was used
+404.html              the closed exit
+assets/css/           base.css tokens and chrome, home.css the descent,
+                      ride.css the carriage, pages.css the two rooms
+assets/js/            data.js topology, i18n.js dictionaries and switching,
+                      chrome.js shared header/ticket/theme, home.js, map.js,
+                      ride.js the ride engine, contact.js, static.js
+assets/fonts/         self-hosted woff2 subsets, see THIRD_PARTY_LICENSES.md
+locales/              kk.json, ru.json, en.json, flat keys, same key set in all
+tools/check.cjs       the automated gate
+docs/                 requirements, stories, design, diagrams, tests, AI log
+```
+
+## What the code does
+
+`data.js` knows only structure: which station is on which line, its colour, its
+drawing coordinate, whether it links to a public repository. It holds no prose.
+Every visible string is a key resolved through `i18n.js`, which loads one JSON
+file per language and re-renders the widgets that build their own labels.
+
+`ride.js` drives the line pages. Doors shut for 620 ms, the carriage travels for
+1000 ms, the content swaps while you cannot see it, the doors open for 620 ms.
+If `prefers-reduced-motion` is set, the whole sequence collapses into an instant
+switch. Navigation works by arrow keys, Home and End, by swiping more than 46 px
+on touch, by clicking a station on the strip map, and by the URL fragment, so
+`projects.html#L3-04` is a shareable address for one station.
+
+The strip map is drawn in real pixels instead of a fixed viewBox. A fixed
+coordinate space looked correct on a laptop and turned the station numbers into
+unreadable specks on a phone; measuring the container and redrawing on resize
+costs a few lines and keeps the map legible at 320 px.
+
+Nothing is sent anywhere. The contact form validates in three languages and then
+composes a `mailto:` and copies the message to the clipboard, because a form that
+silently disappears into a free hosting plan is worse than an honest email link.
+No cookies, no analytics, no tracking. The only things stored in the browser are
+the chosen language, the chosen theme, the stations you have ridden and whether
+the chime is on.
+
+## Decisions worth knowing
+
+- **Plain files instead of a React/Vite build.** Free hosting serves static files,
+  a build step would have to be reproduced by whoever grades this, and I wanted to
+  be able to explain every line. Trade-off in `docs/design.md`.
+- **Three complete languages, not one plus a stub.** Kazakh is the default and is
+  marked in `<html lang>`. Trade-off in `docs/design.md`.
+- **Fonts self-hosted.** A Google Fonts `<link>` would leak every visitor's IP to
+  a third party, which contradicts the privacy page.
+
+## Known limits
+
+The hosting plan runs a JavaScript challenge on a cold first visit and rewrites
+the URL, which drops the `#station` fragment, so a deep link opened by someone
+who has never visited the site lands on the page instead of the station. HTTPS
+works, custom error pages work, mail() does not. Details in `docs/deployment.md`.
+
+## Credits
+
+Built by Nurmakhanbetov Arman with the AI coding assistant Qoder Desktop. The
+prompts, the accepted findings, the corrected ones and the rejected ones are in
+`docs/ai-workflow.md`. Code is MIT licensed, the personal content is not; see
+`LICENSE` and `THIRD_PARTY_LICENSES.md`.
