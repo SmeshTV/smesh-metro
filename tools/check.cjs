@@ -281,6 +281,26 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
   report('release size under 2 MB', kb > 2048 ? ['site is ' + kb.toFixed(0) + ' KB'] : [], kb.toFixed(0) + ' KB to upload');
 })();
 
+/* 11. one document per page. A duplicated tail is text the browser silently
+       folds back into <body>, which leaves the page with two #ticket elements
+       and two noscript blocks while still looking like valid HTML. */
+(function structure() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const count = (re) => (src.match(re) || []).length;
+    if (count(/<\/html>/g) !== 1) problems.push(file + ': ' + count(/<\/html>/g) + ' closing </html>');
+    if (count(/<\/body>/g) !== 1) problems.push(file + ': ' + count(/<\/body>/g) + ' closing </body>');
+    if ((src.split('</html>')[1] || '').replace(/\s/g, '')) problems.push(file + ': markup after </html>');
+    const ids = [...src.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    const dup = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+    if (dup.length) problems.push(file + ': duplicate id ' + dup.join(', '));
+    if (count(/<main\b/g) !== 1) problems.push(file + ': ' + count(/<main\b/g) + ' <main> elements');
+    if (!/<h1[\s>]/.test(src)) problems.push(file + ': no <h1>');
+  });
+  report('one document per page', problems);
+})();
+
 console.log('');
 console.log('CHECK'.padEnd(34) + 'RESULT'.padEnd(9) + 'ITEMS');
 rows.forEach((r) => console.log(r.check.padEnd(34) + r.result.padEnd(9) + r.count));

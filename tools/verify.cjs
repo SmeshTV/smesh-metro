@@ -336,6 +336,21 @@ const CASES = [
     pass: (v) => v.changed && !v.raw && v.after.indexOf('2') >= 0 && v.ctl.length > 4,
     clean: true,
     finally: `localStorage.setItem('smetro.lang','kk');`
+  },
+  {
+    id: 'TC-26', req: 'FR-13', page: '/404.html', name: 'the closed exit is one document with its own title',
+    probe: `return {
+        tickets: document.querySelectorAll('#ticket').length,
+        noscript: document.querySelectorAll('noscript').length,
+        bodies: document.querySelectorAll('body').length,
+        mains: document.querySelectorAll('main').length,
+        stray: !!document.querySelector('html > div'),
+        title: document.title,
+        h1: (document.querySelector('h1') || {}).textContent || ''
+      };`,
+    pass: (v) => v.tickets === 1 && v.noscript === 1 && v.bodies === 1 && v.mains === 1 &&
+      !v.stray && v.title.indexOf('Smesh Metro') > 0 && !/Privacy|Приватность|Құпиялық/.test(v.title) && v.h1.length > 3,
+    clean: true
   }
 ];
 

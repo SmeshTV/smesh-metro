@@ -76,6 +76,8 @@
   "meta.contact.desc": "How to reach Arman Nurmakhanbetov.",
   "meta.privacy.title": "Privacy | Smesh Metro",
   "meta.privacy.desc": "What this site stores, what it never shows, and how AI was used to build it.",
+"meta.404.title": "Wrong station | Smesh Metro",
+"meta.404.desc": "This page is not on the network. Here is the way back to the map.",
 
   "home.kicker": "Arman Nurmakhanbetov",
   "home.name": "Smesh Metro",

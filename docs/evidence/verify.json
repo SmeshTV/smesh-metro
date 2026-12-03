@@ -1,9 +1,9 @@
 {
-  "ran": "2026-12-03T05:49:45.645Z",
+  "ran": "2026-12-03T05:58:09.568Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
-  "passed": 25,
-  "total": 25,
+  "passed": 26,
+  "total": 26,
   "results": [
     {
       "id": "TC-01",
@@ -87,12 +87,12 @@
       "page": "/index.html",
       "ok": true,
       "value": {
-        "startTheme": "night",
-        "startBg": "rgb(6, 8, 13)",
-        "theme": "day",
-        "bg": "rgb(243, 240, 233)",
-        "saved": "day",
-        "label": "Түнгі нақышқа ауысу"
+        "startTheme": "day",
+        "startBg": "rgb(243, 240, 233)",
+        "theme": "night",
+        "bg": "rgb(6, 8, 13)",
+        "saved": "night",
+        "label": "Күндізгі нақышқа ауысу"
       },
       "why": "",
       "errors": []
@@ -123,7 +123,7 @@
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3015,
+        "elapsed": 3002,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -228,7 +228,7 @@
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 265,
+        "elapsed": 263,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -292,7 +292,7 @@
       "ok": true,
       "value": {
         "links": 12,
-        "text": 466
+        "text": 456
       },
       "why": "",
       "errors": []
@@ -397,6 +397,24 @@
         "ctl": "Ride controls",
         "changed": true,
         "raw": false
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-26",
+      "req": "FR-13",
+      "name": "the closed exit is one document with its own title",
+      "page": "/404.html",
+      "ok": true,
+      "value": {
+        "tickets": 1,
+        "noscript": 1,
+        "bodies": 1,
+        "mains": 1,
+        "stray": false,
+        "title": "Станция қате | Smesh Metro",
+        "h1": "Станция қате"
       },
       "why": "",
       "errors": []
