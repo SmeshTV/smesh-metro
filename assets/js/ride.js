@@ -277,7 +277,11 @@ async function goTo(target) {
   void ledV.offsetWidth;
   ledV.classList.add('flip');
   stage.dataset.move = 'yes';
-  stage.style.setProperty('--speed', forward ? '0.5' : '0.3');
+  /* --speed is a registered property that does not inherit, so it has to be
+     written onto the one element that reads it. Writing it on the stage, as the
+     first version did, reached nothing once the property was declared. */
+  const rings = stage.querySelector('.tunnel__rings');
+  if (rings) rings.style.setProperty('--speed', forward ? '0.5' : '0.3');
   await wait(D.travel);
   stage.dataset.move = 'no';
   idx = target;

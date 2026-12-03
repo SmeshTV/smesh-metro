@@ -21,30 +21,78 @@
 :root { --sky-1: #cfe4f7; --sky-2: #eae6da; --sky-3: #f3f0e9; }
 [data-theme='night'] { --sky-1: #071026; --sky-2: #0a0f1a; --sky-3: #06080d; }
 
+/* The sun is a disc with a halo, drawn as one gradient. The first version ended
+   the gradient at 72% with a hard stop, which made it look like a sticker pasted
+   over the sky. */
 .hero__sun {
-  position: absolute; z-index: -2; left: 76%; top: 12%;
-  width: 118px; height: 118px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, #fff, #ffd9a1 55%, #ffb64d 70%, transparent 72%);
-  filter: blur(0.5px);
+  position: absolute; z-index: -2; left: 79%; top: 5%;
+  width: 158px; height: 158px; border-radius: 50%;
+  background: radial-gradient(circle at 46% 44%,
+    #fff 0 17%, #ffe3b3 29%, #ffbf6a 42%,
+    rgba(255, 182, 92, 0.34) 60%, rgba(255, 182, 92, 0.10) 76%, transparent 88%);
   animation: sunpulse 9s var(--ease) infinite alternate;
 }
 [data-theme='night'] .hero__sun {
-  background: radial-gradient(circle at 62% 38%, #fff, #dfe8ff 52%, #8fa6d8 70%, transparent 72%);
+  background: radial-gradient(circle at 44% 40%,
+    #fff 0 19%, #e6eeff 32%, #b9c8ea 45%,
+    rgba(178, 198, 240, 0.26) 62%, rgba(178, 198, 240, 0.08) 78%, transparent 90%);
   animation: none;
 }
-@keyframes sunpulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes sunpulse { from { transform: scale(1); } to { transform: scale(1.05); } }
 
-.cloud { position: absolute; z-index: -2; opacity: 0.75; filter: blur(0.2px); }
-.cloud svg { width: 100%; height: auto; }
-.cloud--a { left: -18%; top: 14%; width: 220px; animation: drift 74s linear infinite; }
-.cloud--b { left: -30%; top: 30%; width: 150px; animation: drift 104s linear infinite; animation-delay: -20s; opacity: 0.5; }
-.cloud--c { left: -12%; top: 6%; width: 100px; animation: drift 58s linear infinite; animation-delay: -34s; opacity: 0.6; }
-@keyframes drift { to { transform: translateX(150vw); } }
+/* Clouds. They are drawn, not blurred: each one is a cumulus silhouette with a
+   flat base and a cooler underside, and no two share a path. The old version put
+   the same path in three places, tinted with currentColor, which is the body text
+   colour, so on the light palette the sky carried three dark smudges instead of
+   clouds. Movement is one translate per cloud, so it stays on the compositor. */
+:root { --cloud: #ffffff; --cloud-2: #d7e2f0; --cloud-ink: #ffffff; }
+[data-theme='night'] { --cloud: #1a2432; --cloud-2: #121a26; --cloud-ink: #232f42; }
 
-.city { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; line-height: 0; }
+.cloud { position: absolute; z-index: -2; color: var(--cloud); will-change: transform; }
+.cloud svg { display: block; width: 100%; height: auto; }
+.cloud .under { fill: var(--cloud-2); }
+/* Where each one sits when the page is first painted. The travel is 165 vw and
+   every cloud starts off screen at left, so the negative delay is what places it:
+   x = left + (delay / duration) * 1.65, in viewport widths. The four values below
+   put all four clouds in the sky band above the headline and to its right, which
+   is the only empty area a 132 px display font leaves. The previous set started at
+   delay 0, so at load one cloud was half out of frame on the left and the other
+   three had already drifted past the right edge: the street looked bare and the
+   single cloud on screen sat on top of the name. */
+.cloud--a { left: -20%; top: 3%;  width: 236px; opacity: 0.95; animation: drift 110s linear infinite; animation-delay: -15s; }
+.cloud--b { left: -14%; top: 9%;  width: 168px; opacity: 0.72; animation: drift 150s linear infinite; animation-delay: -44s; }
+.cloud--c { left: -10%; top: 4%;  width: 118px; opacity: 0.85; animation: drift 92s linear infinite;  animation-delay: -36s; }
+.cloud--d { left: -18%; top: 38%; width: 200px; opacity: 0.5;  animation: drift 175s linear infinite; animation-delay: -107s; }
+[data-theme='night'] .cloud { opacity: 0.55; }
+@keyframes drift { to { transform: translate3d(165vw, 0, 0); } }
+/* Cloud widths are fixed pixels, so on a phone they would cover the whole sky.
+   The same four silhouettes, scaled to the screen. */
+@media (max-width: 640px) {
+  .cloud--a { width: 132px; top: 6%; }
+  .cloud--b { width: 96px; top: 17%; }
+  .cloud--c { width: 74px; top: 3%; }
+  .cloud--d { width: 108px; top: 26%; }
+}
+
+/* Nothing in the sky needs to be painted while the visitor is already in the
+   tunnel or on the map, so an off-screen section pauses its loops. The class is
+   set by an IntersectionObserver in home.js; without JavaScript the animations
+   simply run, which is the same as before. */
+.paused .cloud, .paused .hero__sun, .paused .descent__lights i, .paused .esc__steps i,
+.paused .esc__rail::after, .paused .arrows, .paused .scrollhint span { animation-play-state: paused; }
+
+/* The skyline is drawn with currentColor, and until now it inherited the text
+   colour, so on the night palette the buildings came out the colour of white
+   lettering. They get their own tokens: dark blocks with warm windows by day,
+   near-black blocks with brighter windows after dark. */
+:root { --city-near: #1a2230; --city-far: #6f8096; --city-win: rgba(255, 206, 120, 0.5); }
+[data-theme='night'] { --city-near: #080d16; --city-far: #1c2738; --city-win: rgba(255, 214, 150, 0.85); }
+.city { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; line-height: 0; color: var(--city-near); }
 .city svg { width: 100%; height: auto; }
-.city--far { opacity: 0.35; bottom: 92px; }
-[data-theme='night'] .city--far { opacity: 0.6; }
+.city--far { opacity: 0.35; bottom: 92px; color: var(--city-far); }
+[data-theme='night'] .city--far { opacity: 0.55; }
+.city--near .wins rect { opacity: 0.35; }
+[data-theme='night'] .city--near .wins rect { opacity: 0.7; }
 
 .hero__in { position: relative; padding-block: clamp(24px, 6vh, 70px) clamp(150px, 26vh, 240px); }
 .hero__name {
@@ -65,12 +113,28 @@
   box-shadow: var(--shadow-lg);
 }
 .sign__round { width: 40px; height: 40px; border-radius: 50%; border: 5px solid var(--lc); display: grid; place-items: center; font-family: var(--font-display); font-size: 15px; }
+/* The name and the level read as two lines, the way a real exit sign does. They
+   used to be two inline spans, so on a wide screen "SMESH METRO" and "Көше
+   деңгейі" sat on one baseline and the small grey caps ran into the name. */
+.sign > span:not(.sign__round) { display: flex; flex-direction: column; gap: 3px; }
 .sign__t { font-family: var(--font-display); font-size: 17px; line-height: 1.1; }
-.sign__s { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.sign__s { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
-.scrollhint { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
-.scrollhint span { display: block; margin-top: 8px; font-size: 20px; animation: bob 2.2s var(--ease) infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(6px); } }
+/* The one instruction on the street. It used to be uppercase, letter-spaced grey
+   sitting directly on the skyline, which is unreadable over the buildings and is
+   the shape of a template heading. Now it is a small plate: sentence case, a
+   background taken from the bottom of the sky, and the chevron in the line colour
+   so the only saturated thing down there is the part that moves. */
+.scrollhint {
+  position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 8px 15px; border-radius: var(--r-l);
+  background: color-mix(in srgb, var(--sky-3) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  color: var(--ink-2); font-size: 14px; letter-spacing: 0; text-transform: none;
+}
+.scrollhint span:last-child { font-size: 15px; line-height: 1; color: var(--lc); animation: bob 2.2s var(--ease) infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
 
 /* ---------- the descent ---------- */
 .descent { position: relative; height: 460vh; }
@@ -78,17 +142,25 @@
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 46%, #05080e 100%);
   isolation: isolate;
-  --p: 0;
+  /* The shaft is a closed box: nothing inside it may move the page around it.
+     Saying so lets the browser keep layout and painting work in this subtree
+     while the visitor scrolls through 460 vh of it. */
+  contain: paint layout style;
 }
-/* the pavement we stand on before going under it */
-.descent__view::before {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
-  z-index: 3;
+/* The pavement we stand on before going under it. It is a real element rather
+   than a ::before because the depth number is written onto each layer from a
+   script, and a script cannot reach a pseudo-element. */
+.descent__pave {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 3;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.25));
   border-top: 2px solid var(--hair-strong);
   opacity: clamp(0, calc((0.26 - var(--p)) * 6), 1);
 }
-.descent__layer { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity; padding-bottom: 84px; }
+.descent__layer { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 84px; }
+/* A layer only asks to be promoted while the shaft is actually on screen. Six
+   full-screen layers held in memory permanently is a real cost on a phone, and
+   the class comes and goes with an IntersectionObserver in home.js. */
+.descent.live .descent__layer, .descent.live .descent__pave { will-change: transform, opacity; }
 
 /* the shaft we sink into: concentric rings that recede */
 .descent__well {
@@ -101,31 +173,64 @@
   transform: scale(calc(1 + var(--p) * 0.5));
 }
 .descent__well::after {
-  content: ''; position: absolute; left: 50%; top: 52%; width: 34vw; height: 26vw;
+  content: ''; position: absolute; left: 50%; top: 52%; width: 40vw; height: 30vw;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 196, 120, 0.30), transparent 78%);
-  filter: blur(6px);
+  /* The gradient is soft enough on its own. A blur filter inside a layer that is
+     scaled every frame re-runs the filter on every one of those frames. */
+  background: radial-gradient(closest-side, rgba(255, 196, 120, 0.26), rgba(255, 196, 120, 0.07) 58%, transparent 82%);
 }
 
 /* tunnel walls that appear as we sink */
 .descent__tunnel {
   z-index: 1;
   background:
-    radial-gradient(60% 40% at 50% calc(58% + var(--p) * 12%), color-mix(in srgb, var(--lc) 26%, transparent), transparent 70%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 2px, transparent 2px 92px),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 58px),
     linear-gradient(180deg, #0b111c 0%, #131c2b 46%, #06090f 100%);
   opacity: calc(max(0, (var(--p) - 0.14)) * 1.7);
 }
-.descent__lights {
-  z-index: 2; opacity: min(clamp(0, calc((var(--p) - 0.26) * 2.2), 1), 0.85);
-  background:
-    repeating-linear-gradient(180deg, transparent 0 96px, rgba(255, 214, 150, 0.55) 96px 104px, transparent 104px 192px);
-  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
-  animation: rush 1.4s linear infinite;
-  mix-blend-mode: screen;
+/* The colour the line throws onto the wall. It used to be part of the layer's
+   own background, positioned with calc(var(--p)), which meant the browser had to
+   paint a full screen of wall again on every frame. As a separate box that only
+   moves, the wall is painted once and the tint is a transform. */
+.descent__tunnel::after {
+  content: ''; position: absolute; left: -10%; right: -10%; top: 18%; height: 74%;
+  background: radial-gradient(58% 44% at 50% 50%, color-mix(in srgb, var(--lc) 26%, transparent), transparent 72%);
+  transform: translateY(calc(var(--p) * 16%));
 }
-@keyframes rush { from { background-position: 0 0; } to { background-position: 0 192px; } }
+.descent__lights {
+  z-index: 2; overflow: hidden;
+  opacity: min(clamp(0, calc((var(--p) - 0.30) * 2.4), 1), 0.6);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+/* The lamps overhead are a tile twice as tall as the screen sliding by exactly
+   one tile, so the loop runs on the compositor. Two things were changed here:
+   animating background-position repainted the whole screen sixty times a second,
+   and mix-blend-mode: screen made the browser read back everything behind the
+   layer before it could blend it. The strips are light on a dark wall, so plain
+   alpha already reads as light.
+   The fittings are separate because the tile is 250 px wide, not because a second
+   mask cuts the run into pieces. A second mask layer with mask-composite:
+   intersect makes the parent a render surface that has to be re-rasterised every
+   frame the tile moves, which is the same mistake as animating the gradient. One
+   gradient painted into one tile costs nothing per frame.
+   What the first version of that tile still got wrong was the shape of it: a
+   250x192 blob repeated in every direction is a grid of soft circles over the
+   whole frame, which is the thing people point at when they say a page looks
+   generated. Real tunnel light is a fitting on the ceiling with a wash under it,
+   so the tile is now 250x460, carries one short bright bar and one wide dim pool,
+   and repeats three times as far apart vertically. The loop runs upward, the same
+   way the escalator treads do, because the camera is the thing going down. */
+.descent__lights i {
+  position: absolute; left: 0; right: 0; top: 0; height: 200%; display: block;
+  background-image:
+    radial-gradient(24% 7% at 50% 11%, rgba(255, 246, 222, 0.9), rgba(255, 214, 150, 0.34) 58%, transparent 86%),
+    radial-gradient(38% 24% at 50% 20%, rgba(255, 222, 166, 0.3), transparent 78%);
+  background-size: 250px 460px, 250px 460px;
+  background-repeat: repeat, repeat;
+  animation: rush 3.2s linear infinite;
+}
+@keyframes rush { to { transform: translate3d(0, -460px, 0); } }
 
 .descent__street {
   z-index: 4;
@@ -151,7 +256,7 @@
    escalator appears, otherwise it ghosts over the steps, so it fades on its own
    clock while the pavilion around it is still visible. */
 .descent__facade .plaque {
-  transform: translateY(calc(var(--p) * -26%)) scale(calc(0.96 + var(--p) * 0.24));
+  transform: translate(-50%, calc(var(--p) * -26%)) scale(calc(0.96 + var(--p) * 0.24));
   opacity: clamp(0, calc((0.34 - var(--p)) * 8), 1);
 }
 
@@ -163,83 +268,136 @@
 .esc__glow {
   position: absolute; left: 50%; bottom: -4%; width: 78%; height: 44%;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(255, 205, 140, 0.5), rgba(255, 205, 140, 0.12) 56%, transparent 80%);
-  filter: blur(4px);
+  background: radial-gradient(closest-side, rgba(255, 205, 140, 0.42), rgba(255, 205, 140, 0.10) 58%, transparent 84%);
 }
 .esc__steps {
   position: absolute; left: 13%; right: 13%; top: 2%; bottom: 4%;
   transform-origin: 50% 100%;
   transform: rotateX(62deg);
-  background:
-    repeating-linear-gradient(180deg,
-      #d9e0e9 0 3px,
-      #93a0b0 3px 7px,
-      #2b333f 7px 24px,
-      #171d27 24px 28px),
-    linear-gradient(90deg, rgba(255, 206, 60, 0.85) 0 5px, transparent 5px calc(100% - 5px), rgba(255, 206, 60, 0.85) calc(100% - 5px) 100%);
+  background: linear-gradient(90deg,
+    rgba(255, 206, 60, 0.85) 0 5px,
+    transparent 5px calc(100% - 5px),
+    rgba(255, 206, 60, 0.85) calc(100% - 5px) 100%);
   border-radius: 3px;
+  overflow: hidden;
   mask-image: linear-gradient(180deg, transparent, #000 20%, #000 94%, transparent);
+}
+/* The treads are a separate box, one tile taller than the shaft, so their
+   motion is a translate. It stops 5 px short of each side: that is where the
+   yellow safety edge painted on the parent shows through. Covering the full
+   width, as the first version did, hid the edges completely. */
+.esc__steps i {
+  position: absolute; left: 5px; right: 5px; top: 0; height: calc(100% + 28px); display: block;
+  background: repeating-linear-gradient(180deg,
+    #d9e0e9 0 3px,
+    #93a0b0 3px 7px,
+    #2b333f 7px 24px,
+    #171d27 24px 28px);
   animation: escalator 1.5s linear infinite;
 }
-@keyframes escalator { to { background-position: 0 -28px, 0 0; } }
+@keyframes escalator { to { transform: translate3d(0, -28px, 0); } }
+/* Balustrades: a glass plane that leans away with the steps, not a flat card.
+   rotateX matches the tread foreshortening, rotateY turns the plane toward the
+   shaft, and the highlight runs along the top edge where the light from the
+   ceiling fittings catches the glass. */
 .esc__panel {
   position: absolute; top: -1%; bottom: 3%; width: 14%;
-  background: linear-gradient(180deg, rgba(158, 178, 205, 0.10), rgba(158, 178, 205, 0.26));
-  border: 1px solid rgba(196, 212, 232, 0.26);
+  background: linear-gradient(180deg, rgba(196, 212, 232, 0.30), rgba(158, 178, 205, 0.10) 34%, rgba(158, 178, 205, 0.22));
+  border: 1px solid rgba(196, 212, 232, 0.18);
   border-radius: 8px;
+  transform-origin: 50% 100%;
 }
-.esc__panel--l { left: 0; transform: rotateY(26deg); transform-origin: 100% 50%; }
-.esc__panel--r { right: 0; transform: rotateY(-26deg); transform-origin: 0 50%; }
+.esc__panel--l { left: 0; transform: rotateX(22deg) rotateY(26deg); }
+.esc__panel--r { right: 0; transform: rotateX(22deg) rotateY(-26deg); }
 .esc__rail {
-  position: absolute; top: -3%; height: 11%; width: 13%;
+  position: absolute; top: 1%; height: 11%; width: 13%;
   background: linear-gradient(180deg, #454e5b, #93a1b2 45%, #1d242e);
   border-radius: 999px;
+  overflow: hidden;
+  transform-origin: 50% 100%;
   box-shadow: 0 12px 26px -14px #000, inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
+/* the handrail's moving dashes, one tile wide extra so the loop has no seam */
 .esc__rail::after {
-  content: ''; position: absolute; inset: 3px 8px;
-  border-radius: 999px;
+  content: ''; position: absolute; top: 3px; bottom: 3px; left: 8px; width: calc(100% + 26px);
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 10px, transparent 10px 26px);
   animation: handrail 1.2s linear infinite;
 }
-@keyframes handrail { to { background-position: -26px 0; } }
-.esc__rail--l { left: 0.5%; }
-.esc__rail--r { right: 0.5%; }
+@keyframes handrail { to { transform: translate3d(-26px, 0, 0); } }
+.esc__rail--l { left: 0.5%; transform: rotateX(22deg) rotateY(26deg); }
+.esc__rail--r { right: 0.5%; transform: rotateX(22deg) rotateY(-26deg); }
+/* The direction sign at the head of the escalator. It used to be centred letters
+   under the steps, which is both a duplicate of the gauge on the right and the
+   shape of a template subtitle. Now it is a small board fixed to the wall to the
+   side of the shaft, sentence case, with the arrow in the line colour. */
 .esc__caption {
-  position: absolute; left: 0; right: 0; bottom: -34px; text-align: center;
-  font-family: var(--font-display); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(233, 240, 250, 0.78);
+  position: absolute; left: -4%; top: -9%;
+  padding: 7px 13px; border-radius: 9px;
+  background: rgba(11, 17, 26, 0.72);
+  border: 1px solid rgba(233, 240, 250, 0.14);
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 0; text-transform: none;
+  color: rgba(238, 244, 252, 0.94);
 }
+.esc__caption::after { content: ' \2193'; color: var(--lc); }
 
-/* the entrance pavilion we sink through */
-.pavilion { width: min(680px, 92vw); }
-.pavilion svg { width: 100%; height: auto; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35)); }
+/* the entrance pavilion we sink through. The old drop-shadow filter on the SVG
+   was recomputed while the layer travelled; the drawing already carries its own
+   ground shadow, so the filter only cost. */
+.pavilion { position: relative; width: min(680px, 92vw); }
+.pavilion svg { width: 100%; height: auto; }
 
 /* depth gauge */
+/* The gauge is fixed, so it floats over whatever the visitor has reached: cream
+   sky at the top, near-black wall at the bottom, in both themes. Below about
+   twelve metres it gets the class `deep` and its ink turns light. It is a class
+   and not the depth number because writing `--p` onto this element every frame,
+   which is the shorter CSS, measured an order of magnitude more expensive: see
+   the comment in home.js where the class is set. */
 .gauge {
   position: fixed; right: max(10px, 2vw); top: 50%; transform: translateY(-50%);
   z-index: 25; display: none; align-items: center; gap: 18px;
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  transition: color 0.4s var(--ease);
 }
 .gauge.on { display: flex; }
-.gauge__rail { position: relative; width: 3px; height: 190px; background: var(--hair-strong); border-radius: 3px; }
+.gauge__rail {
+  position: relative; width: 3px; height: 190px; border-radius: 3px;
+  background: var(--hair-strong);
+  transition: background-color 0.4s var(--ease);
+}
 .gauge__mark {
   position: absolute; left: 50%; top: 0; width: 15px; height: 15px; margin-left: -7.5px; margin-top: -7.5px;
   border-radius: 50%; background: var(--lc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lc) 22%, transparent);
-  transition: top 0.1s linear;
+  transition: transform 0.1s linear;
 }
-.gauge__num { font-family: var(--font-display); font-size: 13px; color: var(--ink); min-width: 62px; text-align: right; }
+.gauge__num {
+  font-family: var(--font-display); font-size: 13px; min-width: 62px; text-align: right;
+  color: var(--ink);
+  transition: color 0.4s var(--ease);
+}
+.gauge.deep { color: #b9c6d8; }
+.gauge.deep .gauge__rail { background: rgba(233, 240, 250, 0.32); }
+.gauge.deep .gauge__num { color: #fff; }
 
-/* the entrance sign you pass on the way down */
+/* the entrance sign you pass on the way down. It is placed against the
+   pavilion drawing rather than in the grid below it, so it reads as a board
+   standing at the entrance instead of a card floating in the shaft. It stands to
+   one side of the stair mouth: a nameplate dead in the middle of the drawing
+   covered the stairs, which are the one thing down there the visitor is supposed
+   to want to enter, and three centred plates stacked in a column is the shape
+   every generated page falls into. */
+:root { --plaque-sh: 0 10px 22px -14px rgba(18, 22, 29, 0.55); }
+[data-theme='night'] { --plaque-sh: 0 12px 26px -16px rgba(0, 0, 0, 0.9); }
 .plaque {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 18px 34px; border-radius: 16px;
+  position: absolute; left: 19%; bottom: -30px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 11px 22px; border-radius: 10px;
   background: var(--tile); color: var(--tile-ink);
-  border: 4px solid var(--lc); box-shadow: var(--shadow-lg);
+  border: 3px solid var(--lc); box-shadow: var(--plaque-sh);
   text-align: center;
 }
-.plaque b { font-family: var(--font-display); font-size: clamp(22px, 4vw, 40px); letter-spacing: -0.02em; }
-.plaque span { font-size: 11px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.plaque b { font-family: var(--font-display); font-size: clamp(15px, 1.9vw, 22px); letter-spacing: -0.02em; white-space: nowrap; }
+.plaque span { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* what the concourse layer shows before the real map section */
 .descent__concourse {
@@ -253,26 +411,53 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
   border-top: 2px solid rgba(255, 255, 255, 0.16);
 }
-/* a row of lamps over the concourse */
-.hall__lamps { position: absolute; top: 8%; left: 0; right: 0; display: flex; justify-content: space-evenly; }
+/* a row of lamps over the concourse. One wash of light across the ceiling
+   replaces five coloured box-shadow blooms: several glowing elements of the same
+   saturated colour is a look the free AI layouts reach for, and each of them made
+   the browser paint a soft disc whenever the layer above it moved. */
+.hall__lamps { position: absolute; top: 13%; left: 0; right: 0; display: flex; justify-content: space-evenly; }
+.hall__lamps::before {
+  content: ''; position: absolute; left: 2%; right: 2%; top: -34px; height: 160px;
+  /* one wash for the whole row. Five radial glows, one per lamp, each cost a
+     separate paint; the ceiling light is broad and soft, so a single ellipse
+     under the fittings is the same picture for less. It is radial rather than
+     linear because a linear wash has visible left and right edges on the wall. */
+  background: radial-gradient(58% 100% at 50% 4%, rgba(255, 205, 140, 0.20), transparent 72%);
+}
 .hall__lamps i {
-  width: 76px; height: 13px; border-radius: 0 0 40px 40px;
+  position: relative; width: 76px; height: 13px; border-radius: 0 0 40px 40px;
   background: linear-gradient(180deg, #efe9dc, #ffd68f);
-  box-shadow: 0 0 60px 22px rgba(255, 196, 120, 0.34);
 }
-/* the coloured frieze every real concourse has */
+/* the coloured band on the concourse wall. The first version was the brand name
+   repeated four times in letterspaced capitals on a red bar, which is a marquee,
+   not architecture, and is one of the tells people list for generated pages. A
+   real concourse has a mosaic, and this one has six colours because the system
+   has six lines: each block is one line colour sunk into the wall, with grout
+   every 26 px and a sheen that comes from the lamps above it. */
 .hall__frieze {
-  position: absolute; left: 0; right: 0; top: 64%;
-  padding: 11px 0; overflow: hidden; white-space: nowrap; text-align: center;
-  font-family: var(--font-display); font-size: 13px; letter-spacing: 0.42em;
-  color: rgba(255, 255, 255, 0.8);
-  background: color-mix(in srgb, var(--lc) 72%, #0b131f);
-  border-block: 2px solid rgba(255, 255, 255, 0.22);
+  position: absolute; left: 0; right: 0; top: 66%; height: 44px; overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(6, 10, 16, 0.5) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.3)),
+    repeating-linear-gradient(90deg,
+      color-mix(in srgb, #e2453c 46%, #0d1420) 0 156px,
+      color-mix(in srgb, #1f6feb 46%, #0d1420) 156px 312px,
+      color-mix(in srgb, #12a05a 46%, #0d1420) 312px 468px,
+      color-mix(in srgb, #e08a1e 46%, #0d1420) 468px 624px,
+      color-mix(in srgb, #7b52d8 46%, #0d1420) 624px 780px,
+      color-mix(in srgb, #6b7684 46%, #0d1420) 780px 936px);
+  border-block: 2px solid rgba(255, 255, 255, 0.13);
 }
-.descent__concourse .in { position: relative; z-index: 1; text-align: center; color: #e9eef6; padding-inline: 20px; transform: translateY(-14%); }
+/* The concourse words sit on the page grid, left, the same as every other
+   heading in the site. Centred title, centred sentence, centred arrow was the
+   one place in the descent that looked like a landing page rather than a room. */
+.descent__concourse .in {
+  position: relative; z-index: 1; color: #e9eef6; transform: translateY(-14%);
+  width: min(1180px, 92vw); margin: 0 auto; text-align: left;
+}
 .descent__concourse .in h2 { color: #fff; font-size: clamp(24px, 4vw, 42px); margin-bottom: 8px; }
-.descent__concourse .in p { color: #9fadc2; max-width: 46ch; margin: 0 auto 18px; }
-.descent__concourse .arrows { font-size: 30px; color: var(--lc); animation: bob 1.8s var(--ease) infinite; }
+.descent__concourse .in p { color: #9fadc2; max-width: 46ch; margin: 0 0 14px; }
+.descent__concourse .arrows { font-size: 26px; color: var(--lc); animation: bob 1.8s var(--ease) infinite; }
 
 /* ---------- concourse: the map ---------- */
 .concourse { position: relative; background: linear-gradient(180deg, var(--bg), var(--bg-2)); }
@@ -292,7 +477,7 @@
 .map-shell__top {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 12px 16px; border-bottom: 1px solid var(--hair);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--lc) 8%, transparent), transparent);
+  background: var(--surface-2);
 }
 .map-shell__top h2 { margin: 0; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
 .map-shell__hint { margin-left: auto; font-size: 12.5px; color: var(--muted); }
@@ -355,15 +540,21 @@
 
 /* ---------- line cards ---------- */
 .lines { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+/* Education is the line most visitors want, so its bay is wider than the rest and
+   the last row is deliberately short. A perfectly even grid of identical cards is
+   what a template leaves behind. */
+@media (min-width: 900px) { .lines > :first-child { grid-column: span 2; } }
 .linecard {
-  position: relative; overflow: hidden; text-decoration: none; color: var(--ink);
+  position: relative; text-decoration: none; color: var(--ink);
   border: 1px solid var(--hair); border-radius: var(--r-l); background: var(--surface);
   padding: 18px 18px 16px; box-shadow: var(--shadow);
-  transition: transform 0.22s var(--ease), box-shadow 0.22s;
+  transition: border-color 0.18s, background 0.18s;
 }
-.linecard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.linecard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--lc); }
-.linecard__no { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.18em; color: var(--lc); }
+.linecard:hover { border-color: color-mix(in srgb, var(--lc) 60%, var(--hair-strong)); background: var(--surface-2); }
+/* No coloured bar down the side of the card: a saturated edge stripe is one of the
+   patterns the AI-slop audits count, and the line already names and colours itself
+   in the number and the rail below. */
+.linecard__no { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.02em; color: var(--lc); }
 .linecard h3 { margin: 6px 0 6px; font-size: 20px; }
 .linecard p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-2); }
 .linecard__rail { display: flex; align-items: center; gap: 6px; }
@@ -392,8 +583,8 @@
   /* the hint has to stay under everything the hero pushes down on a short screen */
   .scrollhint { bottom: 12px; font-size: 10px; letter-spacing: 0.12em; width: 90%; }
   .scrollhint span { margin-top: 4px; font-size: 17px; }
-  .esc__caption { bottom: -26px; font-size: 11px; }
-  .hall__frieze { font-size: 10px; letter-spacing: 0.3em; }
+  .esc__caption { font-size: 12px; padding: 6px 10px; }
+  .hall__frieze { height: 30px; }
   .hall__lamps i { width: 46px; height: 10px; }
   /* the entrance board stacks its two lines instead of wrapping mid-word */
   .sign { gap: 10px; padding: 12px 16px; }

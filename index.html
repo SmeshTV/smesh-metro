@@ -11,6 +11,9 @@
 <meta property="og:description" content="A metro system of one student's life that you can ride.">
 <meta property="og:locale" content="kk">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/home.css">
 <script>
@@ -75,14 +78,49 @@
   <section class="hero">
     <div class="hero__sky anim" aria-hidden="true"></div>
     <div class="hero__sun anim" aria-hidden="true"></div>
+    <!-- Four clouds, four silhouettes. Each one is built the way a sign painter
+         builds a cumulus: round puffs sitting on a flat base, with a cooler strip
+         along the underside. The first version copied one path three times and
+         tinted it with currentColor, which is the colour of body text, so the sky
+         carried three dark smudges. -->
     <div class="cloud cloud--a anim" aria-hidden="true">
-      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".85" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+      <svg viewBox="0 0 220 86">
+        <g fill="currentColor">
+          <rect x="28" y="58" width="168" height="24" rx="12"/>
+          <circle cx="60" cy="54" r="24"/><circle cx="96" cy="36" r="32"/>
+          <circle cx="138" cy="44" r="26"/><circle cx="172" cy="56" r="20"/>
+          <circle cx="46" cy="62" r="16"/>
+        </g>
+        <rect class="under" x="34" y="70" width="156" height="11" rx="5.5"/>
+      </svg>
     </div>
     <div class="cloud cloud--b anim" aria-hidden="true">
-      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".7" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+      <svg viewBox="0 0 200 78">
+        <g fill="currentColor">
+          <rect x="30" y="52" width="142" height="20" rx="10"/>
+          <circle cx="66" cy="48" r="22"/><circle cx="104" cy="38" r="28"/><circle cx="141" cy="50" r="18"/>
+        </g>
+        <rect class="under" x="36" y="62" width="130" height="9" rx="4.5"/>
+      </svg>
     </div>
     <div class="cloud cloud--c anim" aria-hidden="true">
-      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".6" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+      <svg viewBox="0 0 140 62">
+        <g fill="currentColor">
+          <rect x="22" y="42" width="98" height="16" rx="8"/>
+          <circle cx="48" cy="38" r="18"/><circle cx="80" cy="32" r="22"/><circle cx="106" cy="42" r="14"/>
+        </g>
+        <rect class="under" x="28" y="50" width="86" height="7" rx="3.5"/>
+      </svg>
+    </div>
+    <div class="cloud cloud--d anim" aria-hidden="true">
+      <svg viewBox="0 0 220 70">
+        <g fill="currentColor">
+          <rect x="20" y="48" width="182" height="16" rx="8"/>
+          <circle cx="52" cy="44" r="18"/><circle cx="88" cy="36" r="24"/>
+          <circle cx="124" cy="42" r="20"/><circle cx="154" cy="48" r="14"/>
+        </g>
+        <rect class="under" x="26" y="56" width="170" height="7" rx="3.5"/>
+      </svg>
     </div>
 
     <div class="city city--far anim" aria-hidden="true">
@@ -114,7 +152,7 @@
           <rect x="990" y="140" width="130" height="100"/><rect x="1140" y="56" width="70" height="184"/>
           <rect x="1230" y="120" width="120" height="120"/><rect x="1370" y="80" width="70" height="160"/>
         </g>
-        <g opacity=".9">
+        <g class="wins" opacity=".9">
           <rect x="0" y="120" width="1440" height="120" fill="url(#win)" opacity=".35"/>
         </g>
       </svg>
@@ -151,7 +189,8 @@
       </div>
       <div class="descent__layer descent__well"></div>
       <div class="descent__layer descent__tunnel anim"></div>
-      <div class="descent__layer descent__lights anim"></div>
+      <div class="descent__layer descent__lights"><i class="anim"></i></div>
+      <div class="descent__pave"></div>
       <div class="descent__layer descent__facade">
         <div class="pavilion">
           <svg viewBox="0 0 720 340" role="img" data-i18n-aria="ui.entranceAria" aria-label="Кешкі станция кірісінің суреті">
@@ -182,10 +221,10 @@
             <path d="M312 298h96M320 310h80M328 322h64" stroke="#e8b877" stroke-width="4" stroke-opacity="0.75"/>
             <path d="M360 286l13 24-13 24-13-24z" fill="#e2453c" opacity="0.92"/>
           </svg>
-        </div>
-        <div class="plaque">
-          <b data-i18n="home.entrance">Станция кіреберісі</b>
-          <span>SMESH METRO</span>
+          <div class="plaque">
+            <b data-i18n="home.entrance">Станция кіреберісі</b>
+            <span>−1 м</span>
+          </div>
         </div>
       </div>
       <div class="descent__layer descent__escalator">
@@ -193,7 +232,7 @@
           <div class="esc__glow"></div>
           <div class="esc__panel esc__panel--l"></div>
           <div class="esc__panel esc__panel--r"></div>
-          <div class="esc__steps anim"></div>
+          <div class="esc__steps"><i class="anim"></i></div>
           <div class="esc__rail esc__rail--l anim"></div>
           <div class="esc__rail esc__rail--r anim"></div>
           <div class="esc__caption" data-i18n="home.escalator">Төмен түсеміз</div>
@@ -201,7 +240,7 @@
       </div>
       <div class="descent__layer descent__concourse">
         <div class="hall__lamps"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="hall__frieze">SMESH METRO &#183; SMESH METRO &#183; SMESH METRO &#183; SMESH METRO</div>
+        <div class="hall__frieze"></div>
         <div class="in">
           <h2 data-i18n="home.concourse">Вестибюль</h2>
           <p data-i18n="ui.boardNote">Әр сызық – бөлек бет. Біреуін таңдап, соңына дейін жүріңіз.</p>

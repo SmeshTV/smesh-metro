@@ -4,7 +4,15 @@
    footer), buttons, station card. One file for every page.
    ============================================================ */
 
-@import url('./fonts.css');
+/* The two numbers the scroll and travel handlers write. Declared as registered
+   properties with inherits: false so that writing one invalidates only the
+   element it was written on: when --p lived on the sticky view, every frame
+   recomputed the style of the whole descent subtree, which tools/perf.cjs
+   measured at 219 recalculations and 1.6 s of style work for one scroll pass.
+   The scripts now write the number onto each layer, and initial-value gives the
+   no-JavaScript state its geometry for free. */
+@property --p { syntax: '<number>'; initial-value: 0; inherits: false; }
+@property --speed { syntax: '<number>'; initial-value: 0; inherits: false; }
 
 :root {
   /* Line colours are the brand. They come from assets/js/data.js and are
@@ -24,13 +32,13 @@
   --tile: #ffffff;
   --tile-ink: #12161d;
   --tunnel: #cfc9bc;
-  --shadow: 0 1px 2px rgba(18, 22, 29, 0.06), 0 8px 24px -12px rgba(18, 22, 29, 0.18);
-  --shadow-lg: 0 2px 6px rgba(18, 22, 29, 0.08), 0 30px 60px -30px rgba(18, 22, 29, 0.35);
+  --shadow: 0 1px 2px rgba(18, 22, 29, 0.05), 0 6px 14px -10px rgba(18, 22, 29, 0.22);
+  --shadow-lg: 0 1px 0 rgba(18, 22, 29, 0.06), 0 18px 34px -22px rgba(18, 22, 29, 0.34);
   --glow: none;
 
-  --r-s: 6px;
-  --r-m: 12px;
-  --r-l: 20px;
+  --r-s: 3px;
+  --r-m: 7px;
+  --r-l: 12px;
   --pad: clamp(16px, 4vw, 32px);
   --maxw: 1180px;
   --hdr-h: 62px;
@@ -56,7 +64,7 @@
   --tunnel: #05070b;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -16px rgba(0, 0, 0, 0.8);
   --shadow-lg: 0 2px 8px rgba(0, 0, 0, 0.6), 0 40px 80px -40px rgba(0, 0, 0, 0.9);
-  --glow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 28px -6px var(--lc);
+  --glow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
 
 /* ---------- reset ---------- */
@@ -71,7 +79,10 @@ body {
   line-height: 1.62;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: overflow-x: hidden on the body turns the page into a
+     second scroll container, which is both a scroll-performance cost and the
+     reason position: sticky starts behaving oddly on some pages */
+  overflow-x: clip;
 }
 h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; margin: 0 0 0.5em; font-weight: 700; letter-spacing: -0.01em; }
 h1 { font-size: clamp(30px, 5.2vw, 58px); }
@@ -103,14 +114,15 @@ button { font: inherit; color: inherit; }
   position: sticky; top: 0; z-index: 40;
   height: var(--hdr-h);
   display: flex; align-items: center;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px) saturate(1.2);
+  /* Opaque, not frosted. A backdrop-filter on an element that sits over every
+     scrolled pixel makes the browser re-blur that strip on each frame, and the
+     frosted bar is the single most common mark of a generated interface. */
+  background: var(--bg);
   border-bottom: 1px solid var(--hair);
 }
 .top::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
-  background: linear-gradient(90deg, var(--lc), transparent 60%);
-  opacity: 0.9;
+  background: var(--lc);
 }
 .top__in { display: flex; align-items: center; gap: 14px; width: 100%; max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad); }
 
@@ -165,26 +177,41 @@ button { font: inherit; color: inherit; }
 /* ---------- generic page bits ---------- */
 main { min-height: 60vh; }
 .section { padding-block: clamp(40px, 7vw, 84px); }
+/* A small caption with a rule in front of it, deliberately not an uppercase
+   tracked label: a short all-caps line sitting above a heading is one of the
+   patterns the AI-slop audits score, and gate check 15 fails if it comes back. */
 .kicker {
-  font-size: 11.5px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--lc); margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em;
+  color: var(--muted); margin: 0 0 12px;
 }
-.lead { font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-2); max-width: 60ch; }
-.note { color: var(--muted); font-size: 14.5px; }
+/* Line pages may colour their caption with the line's own accent, mixed back
+   towards grey so it never turns into a saturated chip. */
+[data-line] .kicker { color: color-mix(in srgb, var(--lc) 58%, var(--muted)); }
+.kicker::before {
+  content: ''; display: inline-block; vertical-align: 0.3em;
+  width: 18px; height: 2px; margin-right: 9px; background: var(--hair-strong);
+}
+.lead { font-size: clamp(17px, 1.6vw, 21px); color: var(--ink-2); max-width: 60ch; }.note { color: var(--muted); font-size: 14.5px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 20px; border-radius: 999px; border: 1px solid var(--hair-strong);
   background: var(--surface); color: var(--ink); cursor: pointer;
   font-weight: 700; font-size: 15px; text-decoration: none;
-  transition: transform 0.16s var(--ease), box-shadow 0.2s, background 0.2s, border-color 0.2s;
+  transition: border-color 0.18s, background 0.18s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.btn:active { transform: translateY(0); }
-.btn--solid { background: var(--lc); border-color: var(--lc); color: #fff; }
-.btn--solid:hover { box-shadow: 0 10px 30px -12px var(--lc); }
+.btn:hover { border-color: var(--ink); background: var(--surface-2); }
+.btn--solid {
+  background: var(--lc); border: 1px solid color-mix(in srgb, var(--lc) 70%, #000);
+  color: #fff;
+  /* one hard offset edge, like a printed sign, instead of a coloured bloom */
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--lc) 55%, #10151c);
+}
+.btn--solid:hover { background: color-mix(in srgb, var(--lc) 88%, #000); border-color: color-mix(in srgb, var(--lc) 60%, #000); }
+.btn--solid:active { transform: translateY(1px); box-shadow: none; }
 .btn--wide { width: 100%; justify-content: center; }
-.btn[disabled] { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn[disabled] { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .btn .arr { font-family: var(--font-body); }
 
 .chip {
@@ -204,16 +231,19 @@ main { min-height: 60vh; }
 }
 .card__title { font-family: var(--font-display); font-size: clamp(22px, 3.4vw, 34px); margin: 10px 0 8px; }
 .card__body { color: var(--ink-2); }
-.points { display: grid; gap: 8px; margin: 18px 0 0; }
+.points { display: grid; gap: 0; margin: 18px 0 0; }
+/* A list of stops, not a stack of boxes. The station card is already a surface;
+   putting another bordered tile inside every line of it is how generated pages
+   run out of ideas about hierarchy. */
 .points li {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding: 10px 14px; border-radius: var(--r-m);
-  background: var(--surface-2); border: 1px solid var(--hair);
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 9px 0; border-top: 1px solid var(--hair);
   font-size: 15px;
 }
+.points li:first-child { border-top: 0; padding-top: 0; }
 .points li::before {
-  content: ''; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; margin-top: 7px;
-  background: var(--lc);
+  content: ''; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; margin-top: 8px;
+  border: 2.5px solid var(--lc); background: var(--surface);
 }
 .card__foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
 
@@ -227,8 +257,7 @@ main { min-height: 60vh; }
   z-index: 30; width: min(var(--maxw), calc(100vw - 2 * var(--pad)));
   display: flex; align-items: center; gap: 14px;
   padding: 9px 12px 9px 16px;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--surface);
   border: 1px solid var(--hair-strong); border-radius: 999px;
   box-shadow: var(--shadow);
   font-size: 13px;

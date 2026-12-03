@@ -17,6 +17,10 @@
   background: var(--surface); box-shadow: var(--shadow-lg);
   overflow: hidden;
   --phase: idle;
+  /* Nothing inside the carriage may reflow the page, and nothing outside it is
+     painted through the carriage. While the train travels this box is the only
+     thing changing. */
+  contain: paint layout style;
 }
 
 .stage__body { position: relative; }
@@ -52,15 +56,20 @@
 }
 @keyframes rushx { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-60%, 0, 0); } }
 .tunnel__floor {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 26px),
-    linear-gradient(180deg, #0a0f17, #03050a);
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34%; overflow: hidden;
+  background: linear-gradient(180deg, #0a0f17, #03050a);
   transform: perspective(300px) rotateX(52deg);
   transform-origin: bottom;
+}
+/* The sleepers are a box one tile wider than the floor, slid by exactly that
+   tile. Animating background-position instead, as the first version did, asks the
+   main thread to repaint a perspective-transformed surface sixty times a second. */
+.tunnel__floor::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% + 26px);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 26px);
   animation: rushfloor 1.1s linear infinite paused;
 }
-@keyframes rushfloor { to { background-position: -26px 0, 0 0; } }
+@keyframes rushfloor { to { transform: translate3d(-26px, 0, 0); } }
 
 /* rails and sleepers seen through the window */
 .tunnel__rail { position: absolute; left: -20%; right: -20%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); }
@@ -68,8 +77,8 @@
 .tunnel__rail--b { bottom: 30%; opacity: 0.6; }
 
 .stage[data-move='yes'] .tunnel__strips,
-.stage[data-move='yes'] .tunnel__floor { animation-play-state: running; }
-.stage[data-move='yes'] .cab__glass { filter: brightness(1.1) saturate(1.15); }
+.stage[data-move='yes'] .tunnel__floor::after { animation-play-state: running; }
+.stage[data-move='yes'] .cab__glass { filter: brightness(1.08) saturate(1.12); }
 
 /* carriage interior frame around the window */
 .cab__frame {
@@ -83,8 +92,9 @@
 }
 .cab__glare {
   position: absolute; inset: 0; pointer-events: none;
+  /* Plain alpha, not screen blending: a blend mode makes the browser read back
+     everything behind this box before it can paint the reflection. */
   background: linear-gradient(112deg, rgba(255, 255, 255, 0.16) 0 18%, transparent 34% 66%, rgba(255, 255, 255, 0.09) 82% 100%);
-  mix-blend-mode: screen;
 }
 
 /* LED strip above the window: "next station". It sits over the doors, because
@@ -111,7 +121,7 @@
 .strip svg { width: 100%; height: 78px; overflow: visible; }
 .strip .track { stroke: var(--hair-strong); stroke-width: 6; stroke-linecap: round; fill: none; }
 .strip .filled { fill: var(--lc); stroke: none; transition: transform 0.7s var(--ease); }
-.strip .dot { fill: var(--surface); stroke: var(--ink); stroke-width: 3.5; cursor: pointer; transition: r 0.2s, stroke 0.2s; }
+.strip .dot { fill: var(--surface); stroke: var(--ink); stroke-width: 3.5; cursor: pointer; transition: stroke 0.2s, fill 0.2s; }
 .strip .dot.done { stroke: var(--lc); }
 .strip .dot.now { fill: var(--lc); stroke: var(--ink); }
 .strip .cap { font-size: 11px; font-weight: 800; fill: var(--muted); font-family: var(--font-body); }
