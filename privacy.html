@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="kk" data-title-key="meta.privacy.title" data-desc-key="meta.privacy.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Құпиялық | Smesh Metro</title>
+<meta name="description" content="Сайт нені сақтайды, нені ешқашан көрсетпейді және оны жасауға ЖИ-дың қатысы.">
+<meta name="theme-color" content="#e2453c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="kk">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script>
+(function () {
+  try {
+    var l = localStorage.getItem('smetro.lang');
+    if (l === 'kk' || l === 'ru' || l === 'en') document.documentElement.lang = l;
+    var t = localStorage.getItem('smetro.theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+})();
+</script>
+</head>
+<body data-page="privacy">
+
+<a class="skip" href="#main" data-i18n="ui.skip">Мазмұнға өту</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="roundel" href="index.html">
+      <span class="roundel__mark" aria-hidden="true">M</span>
+      <span>
+        <span class="roundel__text">SMESH METRO</span>
+        <span class="roundel__sub" data-i18n="home.kicker">Арман Нұрмаханбетов</span>
+      </span>
+    </a>
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="ui.menu" aria-label="Мәзір">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Smesh Metro" data-i18n-aria="ui.menu">
+      <a href="index.html" data-nav="home"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.home">Басты бет</span></a>
+      <a href="education.html" data-nav="L1"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L1">Білім</span></a>
+      <a href="courses.html" data-nav="L2"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L2">Пәндер</span></a>
+      <a href="projects.html" data-nav="L3"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L3">Жобалар</span></a>
+      <a href="experience.html" data-nav="L4"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L4">Тәжірибе</span></a>
+      <a href="life.html" data-nav="L5"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L5">Өмір</span></a>
+      <a href="future.html" data-nav="L6"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L6">Болашақ</span></a>
+      <a href="contact.html" data-nav="contact"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.contact">Байланыс</span></a>
+      <a href="privacy.html" data-nav="privacy"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.privacy">Құпиялық</span></a>
+    </nav>
+    <div class="top__tools">
+      <div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" title="sound">&#9834;</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" title="theme"></button>
+    </div>
+  </div>
+</header>
+
+
+<main id="main" class="wrap section">
+  <p class="kicker" data-i18n="ui.privacy">Қупыялық</p>
+  <h1 data-i18n="privacy.title">Қупыялық</h1>
+  <p class="lead" data-i18n="privacy.lead">Сайт сіз туралы нені біледі: ештеңе.</p>
+
+  <div class="grid grid--2" style="margin-top:30px;align-items:start">
+    <article class="card prose">
+      <h2 data-i18n="privacy.headings">Қысқаша</h2>
+      <p data-i18n="privacy.p1"></p>
+      <p data-i18n="privacy.p2"></p>
+      <p data-i18n="privacy.p3"></p>
+      <p data-i18n="privacy.p4" style="margin-bottom:0"></p>
+    </article>
+    <aside class="card">
+      <h2 data-i18n="privacy.headings">Қысқаша</h2>
+      <ul class="doors-list" id="plist"></ul>
+      <p class="note" style="margin-top:18px" data-i18n="ui.footerNote"></p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="assets/js/static.js"></script>
+
+
+<footer class="foot">
+
+  <div class="wrap foot__in">
+    <div>
+      <p style="margin:0 0 6px"><strong data-i18n="ui.footer">Сайтты KBTU-дағы Software Engineering курсы үшін Арман Нұрмаханбетов жасады.</strong></p>
+      <p class="foot__meta" data-i18n="ui.footerNote">Статикалық сайт: трекер жоқ, cookie жоқ, дерек жиналмайды.</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/SmeshTV" rel="noopener noreferrer me" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/arman-nurmakhanbetov/" rel="noopener noreferrer me" target="_blank">LinkedIn</a>
+      <a href="https://t.me/noo_ladno" rel="noopener noreferrer me" target="_blank">Telegram</a>
+      <a href="mailto:smeshtrend@gmail.com">smeshtrend@gmail.com</a>
+      <a href="privacy.html" data-i18n="ui.privacy">Құпиялық</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ticket" id="ticket" hidden>
+  <span class="ticket__label" data-i18n="ui.ticket">Билетіңіз</span>
+  <span class="ticket__stops"></span>
+  <svg class="ticket__bar" viewBox="0 0 62 20" aria-hidden="true"><rect x="0" y="0" height="20" width="10" rx="2"></rect></svg>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">JavaScript өшірілген: станция мәтіндері жүктелмейді, бірақ навигация жұмыс істейді.</p></noscript>
+
+<script type="module" src="assets/js/ride.js"></script>
+</body>
+</html>
+
+
+<div class="ticket" id="ticket" hidden>
+  <span class="ticket__label" data-i18n="ui.ticket"></span>
+  <span class="ticket__stops"></span>
+  <svg class="ticket__bar" viewBox="0 0 62 20" aria-hidden="true"><rect x="0" y="0" height="20" width="10" rx="2"></rect></svg>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">JavaScript ошірілген: мәтіндер толық кӧрінбейді.</p></noscript>
+
+</body>
+</html>

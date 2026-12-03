@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="kk" data-title-key="meta.contact.title" data-desc-key="meta.contact.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Байланыс | Smesh Metro</title>
+<meta name="description" content="Арман Нұрмаханбетовпен қалай хабарласуға болады.">
+<meta name="theme-color" content="#e2453c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="kk">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script>
+(function () {
+  try {
+    var l = localStorage.getItem('smetro.lang');
+    if (l === 'kk' || l === 'ru' || l === 'en') document.documentElement.lang = l;
+    var t = localStorage.getItem('smetro.theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+})();
+</script>
+</head>
+<body data-page="contact">
+
+<a class="skip" href="#main" data-i18n="ui.skip">Мазмұнға өту</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="roundel" href="index.html">
+      <span class="roundel__mark" aria-hidden="true">M</span>
+      <span>
+        <span class="roundel__text">SMESH METRO</span>
+        <span class="roundel__sub" data-i18n="home.kicker">Арман Нұрмаханбетов</span>
+      </span>
+    </a>
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="ui.menu" aria-label="Мәзір">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Smesh Metro" data-i18n-aria="ui.menu">
+      <a href="index.html" data-nav="home"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.home">Басты бет</span></a>
+      <a href="education.html" data-nav="L1"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L1">Білім</span></a>
+      <a href="courses.html" data-nav="L2"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L2">Пәндер</span></a>
+      <a href="projects.html" data-nav="L3"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L3">Жобалар</span></a>
+      <a href="experience.html" data-nav="L4"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L4">Тәжірибе</span></a>
+      <a href="life.html" data-nav="L5"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L5">Өмір</span></a>
+      <a href="future.html" data-nav="L6"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L6">Болашақ</span></a>
+      <a href="contact.html" data-nav="contact"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.contact">Байланыс</span></a>
+      <a href="privacy.html" data-nav="privacy"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.privacy">Құпиялық</span></a>
+    </nav>
+    <div class="top__tools">
+      <div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" title="theme"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap section">
+  <p class="kicker" data-i18n="ui.contact">Байланыс</p>
+  <h1 data-i18n="contact.title">Байланыс</h1>
+  <p class="lead" data-i18n="contact.lead">Төрт шығу. Ешқайсысыңыздан ештеңе сұрамайды.</p>
+
+  <div class="grid grid--2" style="margin-top:28px">
+    <div class="card">
+      <h2 data-i18n="contact.email">Электрондық пошта</h2>
+      <p class="note" data-i18n="contact.emailNote">Өзім жазамын, өзім жауап беремін.</p>
+      <p style="margin:14px 0 22px"><a class="btn btn--solid" href="mailto:smeshtrend@gmail.com">smeshtrend@gmail.com</a></p>
+      <ul class="doors-list">
+        <li><a href="https://github.com/SmeshTV" rel="noopener me" target="_blank"><b>GitHub</b><span>SmeshTV</span></a></li>
+        <li><a href="https://www.linkedin.com/in/arman-nurmakhanbetov/" rel="noopener me" target="_blank"><b>LinkedIn</b><span>arman-nurmakhanbetov</span></a></li>
+        <li><a href="https://t.me/noo_ladno" rel="noopener me" target="_blank"><b>Telegram</b><span>@noo_ladno</span></a></li>
+      </ul>
+    </div>
+
+    <form class="card" id="cform" novalidate>
+      <h2 data-i18n="contact.form">Немесе хабарламаны осыдан дайындаңыз</h2>
+      <p class="field">
+        <label for="f-name" data-i18n="contact.formName">Атыңыз</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" data-i18n-ph="contact.formName" placeholder="Атыңыз">
+        <span class="err" id="e-name" role="alert"></span>
+      </p>
+      <p class="field">
+        <label for="f-mail" data-i18n="contact.formMail">Поштаңыз</label>
+        <input id="f-mail" name="reply_to" type="email" inputmode="email" autocomplete="email" maxlength="120" data-i18n-ph="contact.formMail" placeholder="you@example.com" aria-describedby="e-mail">
+        <span class="err" id="e-mail" role="alert"></span>
+      </p>
+      <p class="field">
+        <label for="f-msg" data-i18n="contact.formMsg">Хабарлама</label>
+        <textarea id="f-msg" name="message" rows="5" maxlength="2000" data-i18n-ph="contact.formMsg" placeholder="Хабарлама" aria-describedby="e-msg"></textarea>
+        <span class="err" id="e-msg" role="alert"></span>
+      </p>
+      <p class="field hp" aria-hidden="true">
+        <label for="f-org">Organisation</label>
+        <input id="f-org" name="organisation" type="text" tabindex="-1" autocomplete="off">
+      </p>
+      <div class="card__foot">
+        <button class="btn btn--solid" type="submit"><span data-i18n="contact.formSend">Пошта қосымшасында ашу</span></button>
+        <button class="btn" type="button" id="copyBtn"><span data-i18n="contact.formCopy">Мәтінді көшіру</span></button>
+      </div>
+      <p class="ok" id="formOk" hidden role="status"></p>
+      <p class="note" style="margin-top:16px" data-i18n="contact.formNote">Бұл сайттың сервері жоқ. Форма хабарламаны сіздің пошта қосымшаңызға дайындап береді: мұнда ештеңе сақталмайды, ештеңе аға алмайды.</p>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <h2 data-i18n="privacy.title">Құпиялық</h2>
+    <p style="margin:0" data-i18n="privacy.p1">Cookie жоқ, аналитика жоқ, бақылау пикселі жоқ, жарнама жоқ, кіру жоқ.</p>
+    <p style="margin:14px 0 0"><a href="privacy.html" data-i18n="ui.privacy">Құпиялық</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p style="margin:0 0 6px"><strong data-i18n="ui.footer">Сайтты KBTU-дағы Software Engineering курсы үшін Арман Нұрмаханбетов жасады.</strong></p>
+      <p class="foot__meta" data-i18n="ui.footerNote">Статикалық сайт: трекер жоқ, cookie жоқ, дерек жиналмайды.</p>
+    </div>
+    <div class="foot__links">
+      <a href="index.html" data-i18n="ui.backHome">Схемаға қайту</a>
+      <a href="privacy.html" data-i18n="ui.privacy">Құпиялық</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ticket" id="ticket" hidden>
+  <span class="ticket__label" data-i18n="ui.ticket">Билетіңіз</span>
+  <span class="ticket__stops"></span>
+  <svg class="ticket__bar" viewBox="0 0 62 20" aria-hidden="true"><rect x="0" y="0" height="20" width="10" rx="2"></rect></svg>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">JavaScript өшірілген: форма жұмыс істемейді, бірақ пошта мекенжайы мен сілтемелер төменде тұр.</p></noscript>
+
+<script type="module" src="assets/js/contact.js"></script>
+</body>
+</html>
