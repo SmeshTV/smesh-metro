@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="kk" data-title-key="meta.home.title" data-desc-key="meta.home.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smesh Metro | Арман Нұрмаханбетов</title>
+<meta name="description" content="Арман Нұрмаханбетовтің студенттік өмірінің метро схемасы: алты сызық – білім, пәндер, жобалар, тәжірибе, өмір және жоспар.">
+<meta name="theme-color" content="#e2453c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smesh Metro">
+<meta property="og:description" content="A metro system of one student's life that you can ride.">
+<meta property="og:locale" content="kk">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<script>
+/* Before the first paint: restore the saved language and theme so the declared
+   page language matches what the visitor sees. No third party is contacted. */
+(function () {
+  try {
+    var l = localStorage.getItem('smetro.lang');
+    if (l === 'kk' || l === 'ru' || l === 'en') {
+      document.documentElement.lang = l;
+      document.documentElement.dataset.pendingLang = l;
+    }
+    var t = localStorage.getItem('smetro.theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduced');
+  }
+})();
+</script>
+</head>
+<body data-page="home">
+
+<a class="skip" href="#main" data-i18n="ui.skip">Мазмұнға өту</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="roundel" href="index.html">
+      <span class="roundel__mark" aria-hidden="true">M</span>
+      <span>
+        <span class="roundel__text">SMESH METRO</span>
+        <span class="roundel__sub" data-i18n="home.kicker">Арман Нұрмаханбетов</span>
+      </span>
+    </a>
+
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="ui.menu" aria-label="Мәзір">&#9776;</button>
+
+    <nav class="nav" id="nav" aria-label="Smesh Metro" data-i18n-aria="ui.menu">
+      <a href="index.html" data-nav="home"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.home">Басты бет</span></a>
+      <a href="education.html" data-nav="L1"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L1">Білім</span></a>
+      <a href="courses.html" data-nav="L2"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L2">Пәндер</span></a>
+      <a href="projects.html" data-nav="L3"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L3">Жобалар</span></a>
+      <a href="experience.html" data-nav="L4"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L4">Тәжірибе</span></a>
+      <a href="life.html" data-nav="L5"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L5">Өмір</span></a>
+      <a href="future.html" data-nav="L6"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L6">Болашақ</span></a>
+      <a href="contact.html" data-nav="contact"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.contact">Байланыс</span></a>
+      <a href="privacy.html" data-nav="privacy"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.privacy">Құпиялық</span></a>
+    </nav>
+
+    <div class="top__tools">
+      <div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" title="sound">&#9834;</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" title="theme"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ street level ============ -->
+  <section class="hero">
+    <div class="hero__sky anim" aria-hidden="true"></div>
+    <div class="hero__sun anim" aria-hidden="true"></div>
+    <div class="cloud cloud--a anim" aria-hidden="true">
+      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".85" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+    </div>
+    <div class="cloud cloud--b anim" aria-hidden="true">
+      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".7" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+    </div>
+    <div class="cloud cloud--c anim" aria-hidden="true">
+      <svg viewBox="0 0 220 70"><path fill="currentColor" opacity=".6" d="M40 60h140a28 28 0 0 0 4-55 34 34 0 0 0-58-8 24 24 0 0 0-40 12 26 26 0 0 0-46 27 25 25 0 0 0 0 24z"/></svg>
+    </div>
+
+    <div class="city city--far anim" aria-hidden="true">
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <g fill="currentColor" opacity=".55">
+          <rect x="20" y="70" width="70" height="130"/><rect x="110" y="40" width="50" height="160"/>
+          <rect x="180" y="96" width="90" height="104"/><rect x="290" y="58" width="60" height="142"/>
+          <rect x="370" y="110" width="80" height="90"/><rect x="470" y="30" width="46" height="170"/>
+          <rect x="540" y="86" width="96" height="114"/><rect x="650" y="52" width="58" height="148"/>
+          <rect x="730" y="100" width="84" height="100"/><rect x="830" y="20" width="40" height="180"/>
+          <rect x="890" y="76" width="100" height="124"/><rect x="1010" y="46" width="56" height="154"/>
+          <rect x="1090" y="104" width="88" height="96"/><rect x="1190" y="60" width="62" height="140"/>
+          <rect x="1270" y="92" width="90" height="108"/><rect x="1370" y="50" width="52" height="150"/>
+        </g>
+      </svg>
+    </div>
+    <div class="city city--near" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <defs>
+          <pattern id="win" width="26" height="34" patternUnits="userSpaceOnUse">
+            <rect x="7" y="9" width="9" height="13" fill="rgba(255,206,120,.5)"/>
+          </pattern>
+        </defs>
+        <g fill="currentColor">
+          <rect x="0" y="120" width="120" height="120"/><rect x="140" y="60" width="90" height="180"/>
+          <rect x="250" y="150" width="140" height="90"/><rect x="410" y="90" width="70" height="150"/>
+          <rect x="500" y="130" width="120" height="110"/><rect x="640" y="40" width="64" height="200"/>
+          <rect x="720" y="126" width="150" height="114"/><rect x="890" y="74" width="80" height="166"/>
+          <rect x="990" y="140" width="130" height="100"/><rect x="1140" y="56" width="70" height="184"/>
+          <rect x="1230" y="120" width="120" height="120"/><rect x="1370" y="80" width="70" height="160"/>
+        </g>
+        <g opacity=".9">
+          <rect x="0" y="120" width="1440" height="120" fill="url(#win)" opacity=".35"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="wrap hero__in">
+      <p class="kicker" data-i18n="home.kicker">Арман Нұрмаханбетов</p>
+      <h1 class="hero__name">Smesh <em>Metro</em></h1>
+      <p class="hero__tag" data-i18n="home.tagline">Бұл портфолио беті емес – бір студенттің өмірінің көлік жүйесі, онымен шынымен жүруге болады.</p>
+      <p class="hero__count" id="heroCount">Алты сызық, 26 станция, үш тіл.</p>
+      <div class="hero__cta">
+        <button class="btn btn--solid" id="enterBtn" type="button"><span data-i18n="ui.enter">Станцияға кіру</span> <span class="arr" aria-hidden="true">&#8595;</span></button>
+        <a class="btn" href="#network-section"><span data-i18n="home.startHere">Схемадан бастау</span></a>
+      </div>
+      <div class="sign" aria-hidden="true">
+        <span class="sign__round">M</span>
+        <span>
+          <span class="sign__t">SMESH METRO</span>
+          <span class="sign__s" data-i18n="home.street">Көше деңгейі</span>
+        </span>
+      </div>
+    </div>
+    <p class="scrollhint" aria-hidden="true"><span data-i18n="ui.enterHint">Төмен айналдырыңыз немесе Enter басыңыз</span><span>&#9661;</span></p>
+  </section>
+
+  <!-- ============ the descent ============ -->
+  <div class="descent" aria-hidden="true">
+    <div class="descent__view">
+      <div class="descent__layer descent__street">
+        <div class="sign">
+          <span class="sign__round">M</span>
+          <span><span class="sign__t">SMESH METRO</span><span class="sign__s" data-i18n="home.street">Көше деңгейі</span></span>
+        </div>
+      </div>
+      <div class="descent__layer descent__well"></div>
+      <div class="descent__layer descent__tunnel anim"></div>
+      <div class="descent__layer descent__lights anim"></div>
+      <div class="descent__layer descent__facade">
+        <div class="pavilion">
+          <svg viewBox="0 0 720 340" role="img" aria-label="Station entrance">
+            <defs>
+              <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f2f0eb"/><stop offset="1" stop-color="#8d95a1"/>
+              </linearGradient>
+              <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a1018"/><stop offset="0.52" stop-color="#1b2534"/>
+                <stop offset="0.86" stop-color="#c98b3f"/><stop offset="1" stop-color="#ffd894"/>
+              </linearGradient>
+              <radialGradient id="spill" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffcb7f" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="#ffcb7f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="0" y="300" width="720" height="40" fill="#141a23"/>
+            <ellipse cx="360" cy="302" rx="268" ry="40" fill="url(#spill)"/>
+            <rect x="26" y="286" width="668" height="18" rx="7" fill="#2b323c"/>
+            <path d="M108 286V168a252 252 0 0 1 504 0v118z" fill="url(#steel)"/>
+            <path d="M140 286V176a220 220 0 0 1 440 0v110z" fill="url(#well)"/>
+            <path d="M140 286V176a220 220 0 0 1 440 0v110" fill="none" stroke="#0b1017" stroke-opacity="0.5" stroke-width="3"/>
+            <rect x="250" y="128" width="220" height="64" rx="10" fill="#0b0f16" stroke="#e2453c" stroke-width="5"/>
+            <circle cx="290" cy="160" r="17" fill="none" stroke="#e2453c" stroke-width="6"/>
+            <text x="290" y="166" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="16" fill="#e2453c">M</text>
+            <text x="400" y="167" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="21" fill="#fff">SMESH</text>
+            <path d="M300 286h120l-16 40h-88z" fill="#141b25"/>
+            <path d="M312 298h96M320 310h80M328 322h64" stroke="#e8b877" stroke-width="4" stroke-opacity="0.75"/>
+            <path d="M360 286l13 24-13 24-13-24z" fill="#e2453c" opacity="0.92"/>
+          </svg>
+        </div>
+        <div class="plaque">
+          <b data-i18n="home.entrance">Станция кіреберісі</b>
+          <span>SMESH METRO</span>
+        </div>
+      </div>
+      <div class="descent__layer descent__escalator">
+        <div class="esc">
+          <div class="esc__glow"></div>
+          <div class="esc__panel esc__panel--l"></div>
+          <div class="esc__panel esc__panel--r"></div>
+          <div class="esc__steps anim"></div>
+          <div class="esc__rail esc__rail--l anim"></div>
+          <div class="esc__rail esc__rail--r anim"></div>
+          <div class="esc__caption" data-i18n="home.escalator">Төмен түсеміз</div>
+        </div>
+      </div>
+      <div class="descent__layer descent__concourse">
+        <div class="hall__lamps"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="hall__frieze">SMESH METRO &#183; SMESH METRO &#183; SMESH METRO &#183; SMESH METRO</div>
+        <div class="in">
+          <h2 data-i18n="home.concourse">Вестибюль</h2>
+          <p data-i18n="ui.boardNote">Әр сызық – бөлек бет. Біреуін таңдап, соңына дейін жүріңіз.</p>
+          <div class="arrows anim">&#8595;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gauge" id="gauge" aria-hidden="true">
+    <span class="gauge__stage">Көше деңгейі</span>
+    <span class="gauge__rail"><span class="gauge__mark"></span></span>
+    <span class="gauge__num">0 m</span>
+  </div>
+
+  <!-- ============ concourse: the map ============ -->
+  <section class="section concourse" id="network-section">
+    <div class="wrap">
+      <p class="kicker" data-i18n="home.mapTitle">Желі</p>
+      <h2 data-i18n="ui.mapAria">Оқуым мен жобаларымның интерактивті метро схемасы.</h2>
+
+      <div class="map-wrap">
+        <div class="map-shell">
+          <div class="map-shell__top">
+            <h2>SMESH METRO</h2>
+            <span class="chip"><span class="dot"></span><span id="riddenCount" hidden></span></span>
+            <span class="map-shell__hint" data-i18n="ui.mapHint">Сызықтың түсін бассаңыз – сол сызықпен жүресіз.</span>
+          </div>
+          <div class="map-scroll">
+            <svg class="map" id="network" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+        <div class="mapcard" id="mapcard" role="status" aria-live="polite"></div>
+      </div>
+
+      <div style="height:34px"></div>
+
+      <h3 data-i18n="home.boardTitle">Қозғалыс тақтасы</h3>
+      <div class="board" id="board"></div>
+      <p class="note" style="margin-top:10px" data-i18n="home.linesNote">Әр сызықтың өз беті, өз түсі және өз пойызы бар.</p>
+    </div>
+  </section>
+
+  <!-- ============ lines ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker" data-i18n="home.lines">Сызықпен жүру</p>
+      <h2 data-i18n="ui.board">Қозғалыс</h2>
+      <div class="lines" id="lines"></div>
+    </div>
+  </section>
+
+  <!-- ============ who rides this ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid grid--2">
+      <div class="card">
+        <p class="kicker" data-i18n="home.aboutTitle">Мұндай кім жүреді</p>
+        <p style="margin:0" data-i18n="home.about">Мен KBTU-дың School of Information Technology and Engineering мектебіндегі Information Systems мамандығының үшінші курс студентімін.</p>
+      </div>
+      <div>
+        <h3 data-i18n="home.terminalNote">Желіден тыс тағы екі бөлме: байланыс және құпиялық.</h3>
+        <div class="rooms">
+          <a class="room" href="contact.html"><b data-i18n="ui.contact">Байланыс</b><span data-i18n="contact.lead">Төрт шығу. Ешқайсысыңыздан ештеңе сұрамайды.</span></a>
+          <a class="room" href="privacy.html"><b data-i18n="ui.privacy">Құпиялық</b><span data-i18n="privacy.lead">Сайт сіз туралы нені біледі: ештеңе.</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p style="margin:0 0 6px"><strong data-i18n="ui.footer">Сайтты KBTU-дағы Software Engineering курсы үшін Арман Нұрмаханбетов жасады.</strong></p>
+      <p class="foot__meta" data-i18n="ui.footerNote">Статикалық сайт: трекер жоқ, cookie жоқ, дерек жиналмайды.</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/SmeshTV" rel="noopener noreferrer me" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/arman-nurmakhanbetov/" rel="noopener noreferrer me" target="_blank">LinkedIn</a>
+      <a href="https://t.me/noo_ladno" rel="noopener noreferrer me" target="_blank">Telegram</a>
+      <a href="mailto:smeshtrend@gmail.com">smeshtrend@gmail.com</a>
+      <a href="privacy.html" data-i18n="ui.privacy">Құпиялық</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ticket" id="ticket" hidden>
+  <span class="ticket__label" data-i18n="ui.ticket">Билетіңіз</span>
+  <span class="ticket__stops"></span>
+  <svg class="ticket__bar" viewBox="0 0 62 20" aria-hidden="true"><rect x="0" y="0" height="20" width="10" rx="2"></rect></svg>
+</div>
+
+<noscript>
+  <p style="padding:20px;text-align:center">This site needs JavaScript to load its three-language texts and to ride the lines. The navigation and every line page still work without it.</p>
+</noscript>
+
+<script type="module" src="assets/js/home.js"></script>
+</body>
+</html>
