@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="kk" data-title-key="meta.experience.title" data-desc-key="meta.experience.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-сызық Тәжірибе | Smesh Metro</title>
+<meta name="description" content="Іс тәжірибе: нені жасаймын, Mastercard байқауына іріктелу, ORTAQ 2026 және бағдарламадан тыс құралдар.">
+<meta name="theme-color" content="#e08a1e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="kk">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/ride.css">
+<script>
+(function () {
+  try {
+    var l = localStorage.getItem('smetro.lang');
+    if (l === 'kk' || l === 'ru' || l === 'en') document.documentElement.lang = l;
+    var t = localStorage.getItem('smetro.theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+})();
+</script>
+</head>
+<body data-page="L4" data-line="L4" data-view="ride">
+
+<a class="skip" href="#main" data-i18n="ui.skip">Мазмұнға өту</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="roundel" href="index.html">
+      <span class="roundel__mark" aria-hidden="true">M</span>
+      <span>
+        <span class="roundel__text">SMESH METRO</span>
+        <span class="roundel__sub" data-i18n="home.kicker">Арман Нұрмаханбетов</span>
+      </span>
+    </a>
+    <button class="iconbtn menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-aria="ui.menu" aria-label="Мәзір">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Smesh Metro" data-i18n-aria="ui.menu">
+      <a href="index.html" data-nav="home"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.home">Басты бет</span></a>
+      <a href="education.html" data-nav="L1"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L1">Білім</span></a>
+      <a href="courses.html" data-nav="L2"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L2">Пәндер</span></a>
+      <a href="projects.html" data-nav="L3"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L3">Жобалар</span></a>
+      <a href="experience.html" data-nav="L4"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L4">Тәжірибе</span></a>
+      <a href="life.html" data-nav="L5"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L5">Өмір</span></a>
+      <a href="future.html" data-nav="L6"><span class="dot" aria-hidden="true"></span><span data-i18n="nav.L6">Болашақ</span></a>
+      <a href="contact.html" data-nav="contact"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.contact">Байланыс</span></a>
+      <a href="privacy.html" data-nav="privacy"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.privacy">Құпиялық</span></a>
+    </nav>
+    <div class="top__tools">
+      <div class="langs" id="langs" role="group" aria-label="Language"></div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" title="sound">&#9834;</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" title="theme"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap ride">
+  <div class="ride__head">
+    <div>
+      <p class="kicker" id="lineKicker">Сызық 4</p>
+      <h1 data-i18n="page.experience.title">4-сызық | Тәжірибе</h1>
+      <p class="lead" data-i18n="page.experience.lead">Жұмыс орны емес, іс тәжірибе: нені істеймін, мұны қайда бағалады, өзім не үйрендім.</p>
+    </div>
+    <div class="ride__tools">
+      <button class="btn" id="listBtn" type="button"><span data-i18n="ui.listView">Тізім түрінде</span></button>
+      <button class="btn" id="rideBtn" type="button" hidden><span data-i18n="ui.rideView">Пойыздағыдай</span></button>
+      <a class="btn" href="index.html"><span data-i18n="ui.backHome">Схемаға қайту</span></a>
+    </div>
+  </div>
+
+  <p id="reducedNote" class="note" hidden></p>
+
+  <section class="stage" id="stage" data-doors="idle" data-move="no" aria-label="Line 4">
+    <div class="stage__body">
+      <div class="led">
+        <span class="led__k" id="ledK">Сіз осы жердесіз</span>
+        <span class="led__v" id="ledV">&nbsp;</span>
+      </div>
+
+      <div class="cab" aria-hidden="true">
+        <div class="cab__glass"></div>
+        <div class="tunnel">
+          <div class="tunnel__rings anim"></div>
+          <div class="tunnel__strips anim"></div>
+          <div class="tunnel__rail tunnel__rail--a"></div>
+          <div class="tunnel__rail tunnel__rail--b"></div>
+          <div class="tunnel__floor anim"></div>
+        </div>
+        <div class="cab__frame"></div>
+        <div class="cab__glare"></div>
+      </div>
+
+      <div class="strip" id="strip"></div>
+
+      <div class="platform">
+        <div class="platform__wall" aria-hidden="true"></div>
+        <div class="platform__in" id="card" aria-live="polite"></div>
+      </div>
+
+      <div class="doors" aria-hidden="true">
+        <div class="door door--l">
+          <span class="door__glass"><i></i></span><span class="door__edge"></span><span class="door__seam"></span>
+        </div>
+        <div class="door door--r">
+          <span class="door__glass"><i></i></span><span class="door__edge"></span><span class="door__seam"></span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ride__ctl" aria-label="Ride controls">
+      <button class="btn" id="prevBtn" type="button"><span class="arr" aria-hidden="true">&#8592;</span> <span class="lbl" data-i18n="ui.prev">Алдыңғы станция</span></button>
+      <span class="ride__mid">
+        <span class="ride__pos" id="pos">&nbsp;</span>
+      </span>
+      <button class="btn btn--solid" id="nextBtn" type="button"><span class="lbl" data-i18n="ui.next">Келесі станция</span> <span class="arr" aria-hidden="true">&#8594;</span></button>
+      <span class="hint" id="hint"></span>
+    </nav>
+  </section>
+
+  <section class="section" id="listSection" hidden>
+    <h2 data-i18n="ui.listView">Тізім түрінде</h2>
+    <div class="lv" id="lv"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p style="margin:0 0 6px"><strong data-i18n="ui.footer">Сайтты KBTU-дағы Software Engineering курсы үшін Арман Нұрмаханбетов жасады.</strong></p>
+      <p class="foot__meta" data-i18n="ui.footerNote">Статикалық сайт: трекер жоқ, cookie жоқ, дерек жиналмайды.</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/SmeshTV" rel="noopener noreferrer me" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/arman-nurmakhanbetov/" rel="noopener noreferrer me" target="_blank">LinkedIn</a>
+      <a href="https://t.me/noo_ladno" rel="noopener noreferrer me" target="_blank">Telegram</a>
+      <a href="mailto:smeshtrend@gmail.com">smeshtrend@gmail.com</a>
+      <a href="privacy.html" data-i18n="ui.privacy">Құпиялық</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ticket" id="ticket" hidden>
+  <span class="ticket__label" data-i18n="ui.ticket">Билетіңіз</span>
+  <span class="ticket__stops"></span>
+  <svg class="ticket__bar" viewBox="0 0 62 20" aria-hidden="true"><rect x="0" y="0" height="20" width="10" rx="2"></rect></svg>
+</div>
+
+<noscript><p style="padding:20px;text-align:center">JavaScript өшірілген: станция мәтіндері жүктелмейді, бірақ навигация жұмыс істейді.</p></noscript>
+
+<script type="module" src="assets/js/ride.js"></script>
+</body>
+</html>

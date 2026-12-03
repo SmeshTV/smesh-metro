@@ -1,0 +1,251 @@
+/* ============================================================
+   SMESH METRO - ride.css
+   The line pages: carriage window, doors that close, tunnel that
+   rushes past, the platform wall and the station name plate.
+   ============================================================ */
+
+.ride { position: relative; padding-top: 8px; }
+.ride__head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-block: 18px 10px; }
+.ride__head h1 { margin: 0; font-size: clamp(26px, 4.4vw, 46px); }
+.ride__head .lead { margin: 0; font-size: 15.5px; }
+.ride__tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+/* ---------- stage ---------- */
+.stage {
+  position: relative;
+  border: 1px solid var(--hair-strong); border-radius: var(--r-l);
+  background: var(--surface); box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  --phase: idle;
+}
+
+.stage__body { position: relative; }
+.stage[hidden] { display: none; }
+.ride__head .btn { font-size: 13.5px; padding: 9px 16px; }
+.ride__head .btn[hidden] { display: none; }
+
+/* ---------- carriage window at the top of the stage ---------- */
+.cab { position: relative; height: clamp(176px, 26vh, 260px); overflow: hidden; background: #05070b; }
+.cab__glass {
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 130% at 50% 42%, #16233a 0%, #0a1120 45%, #05070b 100%);
+}
+/* the tunnel: receding rings + rushing light strips */
+.tunnel { position: absolute; inset: -6% -30%; opacity: 0.9; }
+.tunnel__rings {
+  position: absolute; inset: 0;
+  background: repeating-radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 46px);
+  transform: scale(calc(1 + var(--speed, 0)));
+  opacity: 0.5;
+}
+.tunnel__strips {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 6%, color-mix(in srgb, var(--lc) 65%, #ffd6a0) 6.2% 6.6%, transparent 7% 100%),
+    linear-gradient(90deg, transparent 0 26%, rgba(255, 240, 210, 0.75) 26.2% 26.7%, transparent 27% 100%),
+    linear-gradient(90deg, transparent 0 48%, color-mix(in srgb, var(--lc) 50%, #fff) 48.2% 48.9%, transparent 49% 100%),
+    linear-gradient(90deg, transparent 0 71%, rgba(255, 236, 200, 0.6) 71.2% 71.7%, transparent 72% 100%),
+    linear-gradient(90deg, transparent 0 90%, rgba(255, 255, 255, 0.5) 90.2% 90.6%, transparent 91% 100%);
+  background-size: 60% 100%;
+  animation: rushx 2.6s linear infinite paused;
+  opacity: 0.35;
+}
+@keyframes rushx { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-60%, 0, 0); } }
+.tunnel__floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, #0a0f17, #03050a);
+  transform: perspective(300px) rotateX(52deg);
+  transform-origin: bottom;
+  animation: rushfloor 1.1s linear infinite paused;
+}
+@keyframes rushfloor { to { background-position: -26px 0, 0 0; } }
+
+/* rails and sleepers seen through the window */
+.tunnel__rail { position: absolute; left: -20%; right: -20%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); }
+.tunnel__rail--a { bottom: 26%; }
+.tunnel__rail--b { bottom: 30%; opacity: 0.6; }
+
+.stage[data-move='yes'] .tunnel__strips,
+.stage[data-move='yes'] .tunnel__floor { animation-play-state: running; }
+.stage[data-move='yes'] .cab__glass { filter: brightness(1.1) saturate(1.15); }
+
+/* carriage interior frame around the window */
+.cab__frame {
+  position: absolute; inset: 0; pointer-events: none;
+  border: 14px solid transparent;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 22%) padding-box,
+    linear-gradient(160deg, #2b323c, #12171e 40%, #262d37) border-box;
+  mask: linear-gradient(#000, #000) content-box exclude, linear-gradient(#000, #000);
+}
+.cab__glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.16) 0 18%, transparent 34% 66%, rgba(255, 255, 255, 0.09) 82% 100%);
+  mix-blend-mode: screen;
+}
+
+/* LED strip above the window: "next station". It sits over the doors, because
+   the announcement has to stay readable while the train is between stations. */
+.led {
+  position: relative; z-index: 12; display: flex; align-items: center; gap: 12px;
+  margin: 10px 14px 0; padding: 8px 14px;
+  background: #0a0d12; border: 1px solid rgba(255, 214, 150, 0.22); border-radius: 8px;
+  color: #ffd36b; font-family: var(--font-display); font-size: clamp(12px, 1.5vw, 15px);
+  letter-spacing: 0.1em; text-transform: uppercase; overflow: hidden;
+}
+.led::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0 1px, transparent 1px 3px);
+  opacity: 0.45;
+}
+.led__k { color: #7a8494; font-size: 10.5px; letter-spacing: 0.2em; flex: 0 0 auto; }
+.led__v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.led__v.flip { animation: ledflip 0.5s var(--ease); }
+@keyframes ledflip { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- strip map inside the carriage ---------- */
+.strip { padding: 14px 16px 6px; }
+.strip svg { width: 100%; height: 78px; overflow: visible; }
+.strip .track { stroke: var(--hair-strong); stroke-width: 6; stroke-linecap: round; fill: none; }
+.strip .filled { fill: var(--lc); stroke: none; transition: transform 0.7s var(--ease); }
+.strip .dot { fill: var(--surface); stroke: var(--ink); stroke-width: 3.5; cursor: pointer; transition: r 0.2s, stroke 0.2s; }
+.strip .dot.done { stroke: var(--lc); }
+.strip .dot.now { fill: var(--lc); stroke: var(--ink); }
+.strip .cap { font-size: 11px; font-weight: 800; fill: var(--muted); font-family: var(--font-body); }
+.strip .groupline { stroke: var(--hair); stroke-width: 1; }
+.strip .train { transition: transform 0.9s var(--ease); }
+.strip .train rect { fill: var(--lc); }
+.strip .train text { fill: #fff; font-size: 9px; font-weight: 800; font-family: var(--font-body); }
+.strip g.hit:hover .dot, .strip g.hit:focus-visible .dot { stroke: var(--lc); }
+
+/* ---------- platform ---------- */
+.platform { position: relative; padding: clamp(18px, 3vw, 30px) clamp(16px, 3vw, 34px) clamp(24px, 4vw, 40px); }
+.platform__wall {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  background-image:
+    linear-gradient(var(--hair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size: 34px 18px;
+  mask-image: linear-gradient(180deg, transparent, #000 18%);
+}
+[data-theme='night'] .platform__wall { opacity: 0.35; }
+.platform__in { position: relative; z-index: 1; }
+
+.nameplate {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 12px 22px; border-radius: 10px;
+  background: var(--tile); border: 3px solid var(--lc);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.nameplate::before {
+  content: ''; position: absolute; left: 50%; top: -22px; width: 3px; height: 22px; background: var(--hair-strong); transform: translateX(-50%);
+}
+.nameplate__no { font-family: var(--font-display); font-size: 13px; color: #fff; background: var(--lc); border-radius: 6px; padding: 4px 8px; }
+.nameplate__name { font-family: var(--font-display); font-size: clamp(20px, 3.6vw, 34px); letter-spacing: -0.02em; }
+
+.arrive { animation: arrive 0.65s var(--ease) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- doors ---------- */
+.doors { position: absolute; inset: 0; z-index: 8; display: flex; pointer-events: none; }
+.door {
+  flex: 1 1 50%; position: relative; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 14%),
+    linear-gradient(100deg, #9aa6b4 0%, #cfd8e2 18%, #8e9aa9 42%, #b9c4d0 60%, #7f8b99 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.62s cubic-bezier(0.4, 0.02, 0.2, 1);
+  will-change: transform;
+}
+[data-theme='night'] .door { background: linear-gradient(100deg, #4a5563 0%, #6d7987 22%, #3c4552 48%, #59636f 68%, #333b46 100%); }
+.door--l { transform: translateX(-101%); border-radius: 0 10px 10px 0; }
+.door--r { transform: translateX(101%); border-radius: 10px 0 0 10px; }
+.stage[data-doors='closed'] .door--l, .stage[data-doors='shutting'] .door--l { transform: translateX(0); }
+.stage[data-doors='closed'] .door--r, .stage[data-doors='shutting'] .door--r { transform: translateX(0); }
+.stage[data-doors='closed'] .door--l { transform: translateX(-1px); }
+.stage[data-doors='closed'] .door--r { transform: translateX(1px); }
+.door__glass {
+  position: absolute; left: 14%; right: 14%; top: 12%; height: 40%;
+  border-radius: 10px; background: linear-gradient(180deg, #0d1420, #05080e);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.3), inset 0 8px 20px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+.door__glass i {
+  position: absolute; inset: 0; display: block;
+  background: repeating-linear-gradient(90deg, rgba(255, 226, 180, 0.55) 0 3px, transparent 3px 46px);
+  opacity: 0;
+}
+.stage[data-move='yes'] .door__glass i { opacity: 0.8; animation: rushx 0.5s linear infinite; }
+.door__seam { position: absolute; top: 0; bottom: 0; width: 6px; background: rgba(10, 14, 20, 0.55); }
+.door--l .door__seam { right: 0; }
+.door--r .door__seam { left: 0; }
+.door__edge { position: absolute; top: 8%; bottom: 8%; width: 3px; background: rgba(255, 255, 255, 0.55); }
+.door--l .door__edge { left: 6px; }
+.door--r .door__edge { right: 6px; }
+
+/* ---------- controls ---------- */
+.ride__ctl {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px clamp(16px, 3vw, 30px) 20px;
+  border-top: 1px solid var(--hair);
+  background: var(--surface-2);
+  position: relative; z-index: 2;
+}
+.ride__pos { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ride__mid { display: flex; gap: 8px; align-items: center; margin-inline: auto; }
+.hint { width: 100%; text-align: center; font-size: 12.5px; color: var(--muted); }
+.hint kbd {
+  font-family: var(--font-body); font-size: 11px; font-weight: 800;
+  border: 1px solid var(--hair-strong); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px;
+}
+
+/* ---------- transfers + ghost station ---------- */
+.transfers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; align-items: center; }
+.transfers .tlabel { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.tchip {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  padding: 7px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  background: var(--surface-2); border: 1px solid var(--hair-strong); color: var(--ink);
+  transition: transform 0.16s, border-color 0.2s;
+}
+.tchip:hover { transform: translateY(-2px); border-color: var(--tc); }
+.tchip i { width: 11px; height: 11px; border-radius: 50%; background: var(--tc); flex: 0 0 auto; }
+
+.ghost .nameplate { border-style: dashed; }
+.hazard {
+  display: inline-block; width: 100%; height: 12px; margin: 14px 0;
+  background: repeating-linear-gradient(45deg, #f0b429 0 12px, #12161d 12px 24px);
+  border-radius: 4px; opacity: 0.9;
+}
+
+/* ---------- list view ---------- */
+.lv { display: grid; gap: 10px; }
+.lv__row {
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: start;
+  padding: 14px 16px; border-radius: var(--r-m);
+  background: var(--surface); border: 1px solid var(--hair); text-align: left;
+  cursor: pointer; transition: border-color 0.2s, transform 0.2s;
+}
+.lv__row:hover { border-color: var(--lc); transform: translateX(3px); }
+.lv__row[aria-current='true'] { border-color: var(--lc); box-shadow: inset 3px 0 0 var(--lc); }
+.lv__no { font-family: var(--font-display); font-size: 12px; color: var(--muted); padding-top: 4px; }
+.lv__name { font-family: var(--font-display); font-size: 17px; margin-bottom: 4px; }
+.lv__body { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+.lv__tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ---------- terminal / end of line ---------- */
+.endofline { text-align: center; padding: clamp(22px, 4vw, 40px); }
+.endofline h3 { font-size: clamp(20px, 3vw, 28px); }
+.endofline .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+@media (max-width: 700px) {
+  .cab { height: 132px; }
+  .led { letter-spacing: 0.06em; }
+  .ride__mid { order: 3; width: 100%; justify-content: center; }
+  .nameplate { padding: 9px 14px; gap: 10px; }
+  .stage { border-radius: var(--r-m); }
+}
