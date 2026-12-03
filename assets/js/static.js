@@ -1,5 +1,7 @@
 /* SMESH METRO - static.js
- * Shared boot for the pages that have no ride: contact, privacy, 404.
+ * Shared boot for the pages that have no ride and no form: privacy and 404.
+ * contact.html loads contact.js instead, which boots the same chrome and adds
+ * the validation, and the six line pages load ride.js.
  */
 
 import * as i18n from './i18n.js';

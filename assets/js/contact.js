@@ -77,7 +77,20 @@ async function start() {
     const href = 'mailto:' + TO +
       '?subject=' + encodeURIComponent(subject(v)) +
       '&body=' + encodeURIComponent(body(v));
-    window.location.href = href;
+    /* The address goes into a link element that is then clicked, instead of
+       being pushed through location.href. Same result for a visitor with a mail
+       app, and if the browser refuses the hand-off the link stays on the page
+       for them to take by hand. It also means the composed address is something
+       a test can read back rather than a navigation the browser swallows. */
+    const link = document.getElementById('mailtoLink');
+    const row = document.getElementById('mailtoRow');
+    if (link && row) {
+      link.href = href;
+      row.hidden = false;
+      link.click();
+    } else {
+      window.location.href = href;
+    }
     ok(i18n.t('contact.formSend'));
   });
 

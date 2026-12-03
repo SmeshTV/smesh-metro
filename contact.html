@@ -99,6 +99,9 @@
         <button class="btn" type="button" id="copyBtn"><span data-i18n="contact.formCopy">Мәтінді көшіру</span></button>
       </div>
       <p class="ok" id="formOk" hidden role="status"></p>
+      <!-- The composed address is also written into a real link, so a visitor
+           whose browser blocks the automatic hand-off can take it by hand. -->
+      <p class="note" id="mailtoRow" hidden><a id="mailtoLink" href="#" data-i18n="contact.formSend">Пошта қосымшасында ашу</a></p>
       <p class="note" style="margin-top:16px" data-i18n="contact.formNote">Бұл сайттың сервері жоқ. Форма хабарламаны сіздің пошта қосымшаңызға дайындап береді: мұнда ештеңе сақталмайды, ештеңе аға алмайды.</p>
     </form>
   </div>

@@ -87,7 +87,13 @@ function buildStrip() {
 }
 
 function esc(s) {
-  return String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  /* & first, or the escapes below escape their own ampersands. Used for text
+     nodes and for double-quoted attribute values inside a template string. */
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function updateStrip() {
@@ -330,8 +336,11 @@ function buildList() {
     row.append(no, mid, tags);
     row.addEventListener('click', () => {
       setView('ride');
+      /* goTo is async and moves idx, so "was this already the current station"
+         has to be decided before the trip starts, not after it commits */
+      const wasCurrent = i === idx;
       goTo(i);
-      if (i === idx) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+      if (wasCurrent) window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
     });
     lvHost.appendChild(row);
   });
@@ -364,8 +373,10 @@ async function start() {
   document.documentElement.style.setProperty('--lc-soft', hexToRgba(LINE.color, 0.14));
   hint.textContent = i18n.t('ui.keyboard');
   /* the carriage is a landmark on the page, so its name follows the language */
-  const nameTheStage = () =>
+  const nameTheStage = () => {
+    if (i18n.degraded()) return;
     stage.setAttribute('aria-label', i18n.t('ui.lineAria', { a: LINES.indexOf(LINE) + 1 }) + ' - ' + lineLabel(LINE));
+  };
   nameTheStage();
 
   /* where to start: #L3-04 in the address */
@@ -424,10 +435,13 @@ async function start() {
   /* swipe on phones */
   let x0 = null;
   stage.addEventListener('touchstart', (e) => {
+    /* a touch event with no changedTouches exists on some synthetic and
+       accessibility input; reading [0].clientX there throws inside the handler */
+    if (!e.changedTouches || !e.changedTouches.length) return;
     x0 = e.changedTouches[0].clientX;
   }, { passive: true });
   stage.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
+    if (x0 === null || !e.changedTouches || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - x0;
     if (Math.abs(dx) > 46) goTo(idx + (dx < 0 ? 1 : -1));
     x0 = null;
