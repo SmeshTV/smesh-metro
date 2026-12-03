@@ -28,7 +28,7 @@ const VERBOSE = process.argv.includes('--verbose');
 function report(name, problems, detail) {
   const ok = problems.length === 0;
   if (!ok) failures++;
-  rows.push({ check: name, result: ok ? 'PASS' : 'FAIL', count: problems.length });
+  rows.push({ check: name, result: ok ? 'PASS' : 'FAIL', count: problems.length, detail: detail || '' });
   if (!ok) (VERBOSE ? problems : problems.slice(0, 12)).forEach((p) => console.log('   - ' + p));
   if (ok && detail) console.log('   ' + detail);
   return ok;
@@ -329,9 +329,61 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
   report('headings say one thing each', problems);
 })();
 
+/* 13. a page that cannot run JavaScript still speaks. NFR-10 has been credited
+       to "gate #7" in the traceability table while no check looked at
+       <noscript> at all: the suite only counted the blocks as a duplicate
+       structure test. A visitor with scripts off has to learn what is missing. */
+(function noscript() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const blocks = [...src.matchAll(/<noscript>([\s\S]*?)<\/noscript>/g)];
+    if (blocks.length !== 1) { problems.push(file + ': ' + blocks.length + ' noscript blocks'); return; }
+    const words = blocks[0][1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (words.length < 30) problems.push(file + ': noscript says only "' + words + '"');
+    if (!/[А-Яа-яЁё]/.test(words)) problems.push(file + ': noscript text is not in the language of the markup');
+  });
+  report('every page speaks without JavaScript', problems);
+})();
+
+/* 14. the markup carries its own words. An element tagged for translation with
+       nothing inside it has no Kazakh fallback at all: it is blank until a
+       dictionary is fetched, which quietly breaks NFR-10 (no JavaScript) and
+       NFR-11 (no readable dictionary). Four pages had such elements; the 404
+       heading was one of them, so a missing page announced itself with an empty
+       <h1> whenever locales could not be read. */
+(function fallbackText() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const m of src.matchAll(/<([a-z0-9]+)((?:"[^"]*"|[^>"])*?)\bdata-i18n="([^"]+)"((?:"[^"]*"|[^>"])*?)>([^<]*)</gi)) {
+      const tag = m[1];
+      const attrs = m[2] + m[4];
+      if (/\bdata-i18n-(aria|ph|title)=/.test(attrs)) continue;
+      if (!m[5].trim()) problems.push(file + ': <' + tag + ' data-i18n="' + m[3] + '"> has no text of its own');
+    }
+  });
+  report('every translated element has fallback text', problems);
+})();
+
 console.log('');
-console.log('CHECK'.padEnd(34) + 'RESULT'.padEnd(9) + 'ITEMS');
-rows.forEach((r) => console.log(r.check.padEnd(34) + r.result.padEnd(9) + r.count));
+console.log('CHECK'.padEnd(44) + 'RESULT'.padEnd(9) + 'ITEMS');
+rows.forEach((r) => console.log(r.check.padEnd(44) + r.result.padEnd(9) + r.count));
 console.log('');
 console.log(failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED');
+
+/* The numbers the report quotes come out of this run instead of being retyped
+   into a document: which checks ran, what each measured, how big the release
+   is and how many keys each language carries. */
+try {
+  const dir = path.join(ROOT, 'docs', 'evidence');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'check.json'), JSON.stringify({
+    ran: new Date().toISOString(), node: process.version,
+    passed: rows.filter((r) => r.result === 'PASS').length, total: rows.length,
+    measured: Object.fromEntries(rows.filter((r) => r.detail).map((r) => [r.check, r.detail])),
+    rows
+  }, null, 2));
+} catch (e) { console.log('evidence not written: ' + e.message); }
+
 process.exit(failures === 0 ? 0 : 1);

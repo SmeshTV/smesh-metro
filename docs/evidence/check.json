@@ -1,0 +1,96 @@
+{
+  "ran": "2026-12-03T09:21:56.823Z",
+  "node": "v24.15.0",
+  "passed": 14,
+  "total": 14,
+  "measured": {
+    "locale key parity": "314 keys x 3 languages",
+    "release size under 2 MB": "431 KB to upload"
+  },
+  "rows": [
+    {
+      "check": "locale key parity",
+      "result": "PASS",
+      "count": 0,
+      "detail": "314 keys x 3 languages"
+    },
+    {
+      "check": "list length parity",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "empty and untranslated copy",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "data-i18n keys resolve",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "t() keys resolve",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "internal links and assets resolve",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "accessibility and metadata",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "no secrets, no external requests",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "no private data published",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "release size under 2 MB",
+      "result": "PASS",
+      "count": 0,
+      "detail": "431 KB to upload"
+    },
+    {
+      "check": "one document per page",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "headings say one thing each",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "every page speaks without JavaScript",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    },
+    {
+      "check": "every translated element has fallback text",
+      "result": "PASS",
+      "count": 0,
+      "detail": ""
+    }
+  ]
+}
