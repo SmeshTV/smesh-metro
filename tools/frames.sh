@@ -48,3 +48,10 @@ $S --out=24_concourse_day.png --theme=day --scroll=4340
 $S --out=25_map_day.png --theme=day --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
 $S --out=26_nodict_release.png --theme=day --block='*/locales/*'
 $S --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'
+# 28 and 29 are the two phone frames from the last quality pass: the escalator
+# assembled out of one object instead of two, and the ticket strip no longer
+# covering the first field of the contact form. The descent is 3420 px of travel
+# at a 950 px viewport and a different span at 844, so frame 28 asks the page for
+# 62 percent of its own travel instead of a pixel number copied from desktop.
+$S --out=28_phone_escalator.png --w=390 --h=844 --theme=day --script='const w=document.querySelector(".descent");const s=window.scrollY+w.getBoundingClientRect().top;window.scrollTo({top:s+(w.offsetHeight-window.innerHeight)*0.62,behavior:"instant"})' --after=900
+$S --page=contact.html --out=29_phone_form.png --w=390 --h=844 --theme=day --scroll=0

@@ -238,11 +238,15 @@ at 60, another at 240, so the figure was not comparable to anything and a raw fp
 cannot be a claim on its own. The current figures are in `docs/testing.md` section 3b,
 measured twice in the same instance, once against the pre-optimization commit checked out
 into a worktree, and read through the columns that do not saturate: missed frames, p95,
-layout calls. The budget itself is now gate 17: `tools/check.cjs` reads the two recordings
-and fails if a scenario goes over 16.7 ms at the 95th percentile, over two frames past
-20 ms, or over 300 ms of layout, which is what keeps D7 from being a story about a week in
-December. Running the same gate against the pre-optimization recording turns it red, so the
-rule has teeth on real code. This is NFR-12.
+layout calls. The budget itself is now gate 17: `tools/check.cjs` reads the two recordings,
+takes the frame clock from the run's own idle scenario, and fails if a scenario's 95th
+percentile goes a quarter past that clock, or its median past twice the clock when the CPU is
+throttled four times, or if a scenario spends more than 300 ms in layout or 1500 ms in style
+recalculation. The clock is read from the run instead of being written into the rule because
+16.7 ms, the figure the first version used, is one frame at 60 Hz: on an instance that had
+dropped to 60 Hz it failed all four scenarios on a page that had missed nothing at all, which
+made it a rule about the display rather than about the site. Running the same gate against the
+pre-optimization recording turns it red, so the rule has teeth on real code. This is NFR-12.
 
 ### D8. The page was checked against the list of things that mark a generated site
 

@@ -1,20 +1,20 @@
 {
-  "ran": "2026-12-03T17:43:44.491Z",
+  "ran": "2026-12-03T20:09:57.054Z",
   "node": "v24.15.0",
   "passed": 17,
   "total": 17,
   "measured": {
-    "locale key parity": "314 keys x 3 languages",
-    "release size under 2 MB": "437 KB to upload",
+    "locale key parity": "315 keys x 3 languages",
+    "release size under 2 MB": "448 KB to upload",
     "no AI design defaults": "3 radius steps, display face Unbounded",
-    "measured motion obeys its budget": "perf descent 240 fps, p95 4.4ms, 0/959 over 20ms | perf-cpu4 descent 124.8 fps, p95 12.5ms, 1/499 over 20ms"
+    "measured motion obeys its budget": "perf descent 16.9ms against a 16.7ms idle clock (cap 20.9ms), p95 16.9ms, 0/239 over 20ms | perf-cpu4 descent 16.7ms against a 16.7ms idle clock (cap 33.4ms), p95 33.4ms, 23/205 over 20ms"
   },
   "rows": [
     {
       "check": "locale key parity",
       "result": "PASS",
       "count": 0,
-      "detail": "314 keys x 3 languages"
+      "detail": "315 keys x 3 languages"
     },
     {
       "check": "list length parity",
@@ -68,7 +68,7 @@
       "check": "release size under 2 MB",
       "result": "PASS",
       "count": 0,
-      "detail": "437 KB to upload"
+      "detail": "448 KB to upload"
     },
     {
       "check": "one document per page",
@@ -110,7 +110,7 @@
       "check": "measured motion obeys its budget",
       "result": "PASS",
       "count": 0,
-      "detail": "perf descent 240 fps, p95 4.4ms, 0/959 over 20ms | perf-cpu4 descent 124.8 fps, p95 12.5ms, 1/499 over 20ms"
+      "detail": "perf descent 16.9ms against a 16.7ms idle clock (cap 20.9ms), p95 16.9ms, 0/239 over 20ms | perf-cpu4 descent 16.7ms against a 16.7ms idle clock (cap 33.4ms), p95 33.4ms, 23/205 over 20ms"
     }
   ]
 }

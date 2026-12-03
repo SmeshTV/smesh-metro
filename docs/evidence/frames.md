@@ -5,7 +5,10 @@ Every frame in this folder was taken from the site itself, served locally at
 throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
-navigation. Running `sh tools/frames.sh` re-takes the whole appendix.
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 29 frames
+above were re-taken on 2026-12-03 between 19:44Z and 19:50Z against the tree this pack is
+submitted from, after the quality pass in `docs/testing.md` section 3d, so no frame in the
+appendix is older than the code it shows.
 
 The numbering has one gap: there is no frame 06. The number was skipped when the descent was
 re-shot in the day palette, and no image was deleted. Every row below is a file that exists
@@ -16,7 +19,7 @@ in this folder, and every file in this folder has a row.
 | `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the entrance sign, four clouds in the sky, the skyline, the scroll plate. |
 | `02_entrance.png` | index.html | 1500×950 | night | The pavilion at −1 m, its nameplate standing to one side of the stair mouth, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
 | `03_well.png` | index.html | 1500×950 | night | −8 m: the shaft closes over the entrance plate, the first lamps not yet lit. |
-| `04_escalator.png` | index.html | 1500×950 | night | −15 m: steps with yellow safety edges, inclined glass balustrades, the direction board on the wall. |
+| `04_escalator.png` | index.html | 1500×950 | night | −15 m: one escalator, not two objects. Steps with yellow safety edges, the glass panels and the handbelts rotated into the treads' own plane, the direction board on the wall above them. |
 | `05_concourse.png` | index.html | 1500×950 | night | −24 m: the concourse hall, lamp row, the six-colour mosaic band, `Вестибюль` on the page grid. |
 | `07_board.png` | index.html | 1500×950 | night | Departures board: six lines, station counts, terminus tiles. |
 | `08_cards.png` | index.html | 1500×950 | night | Six line cards with their strip previews, plus the two rooms off the network: contact and privacy. |
@@ -34,11 +37,13 @@ in this folder, and every file in this folder has a row.
 | `20_ride_moving.png` | education.html | 1500×950 | day | Mid-travel: doors shut, tunnel ribs past the windows, strip announcing the next station. |
 | `21_entrance_day.png` | index.html | 1500×950 | day | −3 m: the pavilion on the day palette, nameplate and stair mouth both readable. |
 | `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: stairs down, the entrance plate fading behind it. |
-| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator on the day palette, gauge labels light enough to read on the black wall. |
+| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the same escalator on the day palette, gauge labels light enough to read on the black wall, and the caption board clear of the handbelt it used to sit on. |
 | `24_concourse_day.png` | index.html | 1500×950 | day | −24 m: the concourse on the day palette, the network section beginning under it. |
 | `25_map_day.png` | index.html | 1500×950 | day | The network schema on the day palette with the ridden counter `Жүрілген: 5 / 26`. |
 | `26_nodict_release.png` | index.html | 1500×950 | day | The same page with every locale file blocked at the network: the notice in Kazakh, the markup text intact, no dictionary key anywhere. TC-33. |
 | `27_nodict_line.png` | projects.html | 1500×950 | day | A line page in the same state: heading, lead and controls from the markup, the parts that are built from keys switched off rather than left empty. |
+| `28_phone_escalator.png` | index.html | 390×844 | day | The escalator at −15 m on a phone, taken with the last quality pass: the depth gauge's fixed rail is switched off below 700 px, so it no longer paints across the concourse sentence under it, and the label sits clear of the treads. |
+| `29_phone_form.png` | contact.html | 390×844 | day | The contact form at the top of the page on a phone: the ticket strip is not there, because it arrives with the scroll. Before this frame the pill covered the `АТЫҢЫЗ` label and 11.5 px of the name field, and the page was already at the top, so nothing uncovered it. |
 
 ## How each frame is taken
 
@@ -74,6 +79,8 @@ node tools/shots.cjs --out=24_concourse_day.png --theme=day --scroll=4340
 node tools/shots.cjs --out=25_map_day.png --theme=day --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
 node tools/shots.cjs --out=26_nodict_release.png --theme=day --block='*/locales/*'
 node tools/shots.cjs --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'
+node tools/shots.cjs --out=28_phone_escalator.png --w=390 --h=844 --theme=day --script='const w=document.querySelector(".descent");const s=window.scrollY+w.getBoundingClientRect().top;window.scrollTo({top:s+(w.offsetHeight-window.innerHeight)*0.62,behavior:"instant"})' --after=900
+node tools/shots.cjs --page=contact.html --out=29_phone_form.png --w=390 --h=844 --theme=day --scroll=0
 ```
 
 Three things in those lines are not decoration.
@@ -95,6 +102,13 @@ the command line and not from the page. `tools/shots.cjs` now walks the page to 
 and back before it asks for a shutter position, asks for `behavior: "instant"`, refuses to
 write a frame whose pixels it did not reach, and prints the depth the page itself reports:
 `at 4340 px, p 100, -24 m`. The depths in the captions above are those readings.
+
+The arithmetic was right at a 950 px viewport and wrong at 844, because the descent's
+travel is measured from the sticky wrap and the viewport is subtracted from it: the same
+24 metres is a different number of pixels on a phone. Frame 28 therefore does not carry a
+copied pixel figure. Its script asks the page for the top of the descent, asks it for its
+own height, and scrolls to 62 percent of the travel that is left once the viewport is
+subtracted, which is where −15 m lives at that width.
 
 `--lang` exists because a frame once came out in English. The throwaway profile remembers
 the last language clicked, so the run that took the English test left every later frame in

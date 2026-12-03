@@ -68,6 +68,30 @@ function buildTheme(btn) {
 }
 
 /* ---------- the ticket strip ---------- */
+/* The strip is fixed over the bottom of the page, so at the top of a short phone
+   page it covers the first field the visitor is asked to fill in. It appears once
+   there is something to summarise, which is after the first screen; a page that
+   cannot be scrolled far enough to reach that shows it at once, because there the
+   only thing under it is the footer, and the footer already carries the clearance.
+   The class is only touched when the answer changes: this runs on the same scroll
+   stream as the descent, and a style recalculation for nothing is the kind of cost
+   the perf harness was built to catch. */
+function armTicketReveal(host) {
+  if (host.dataset.reveal === 'on') return;
+  host.dataset.reveal = 'on';
+  let up = null;
+  const sync = () => {
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    const want = room < 200 || window.scrollY > Math.max(120, window.innerHeight * 0.6);
+    if (want === up) return;
+    up = want;
+    host.classList.toggle('is-up', want);
+  };
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+}
+
 export function renderTicket() {
   const host = document.getElementById('ticket');
   if (!host) return;
@@ -120,6 +144,7 @@ export function renderTicket() {
   const bar = host.querySelector('.ticket__bar rect');
   if (bar) bar.setAttribute('width', String(Math.min(58, 6 + list.length * 4)));
   host.hidden = false;
+  armTicketReveal(host);
 }
 
 /* ---------- sound ---------- */
@@ -217,6 +242,14 @@ export function boot(opts) {
     if (l) a.querySelector('.dot').style.background = l.color;
     if (id === here) a.setAttribute('aria-current', 'page');
   });
+
+  /* The header has no home pill. The roundel is the home link, the way every
+     underground system puts the name of the network in the corner of the app bar,
+     so on the landing page it is the element that says "you are here". */
+  if (here === 'home') {
+    const ro = document.querySelector('.roundel');
+    if (ro) ro.setAttribute('aria-current', 'page');
+  }
 
   /* A note for people whose system asks for less motion. */
   if (reduced()) {

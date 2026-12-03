@@ -50,21 +50,30 @@ function buildStrip() {
   const narrow = stripW < 560;
   const tw = narrow ? 34 : 52;
   const x = (i) => stripX(i, n);
+  /* Every station owns a band exactly as wide as the distance to its neighbour,
+     so the eight tap areas tile the line without touching twice. They used to be
+     circles of radius 22, which on a phone, where the pitch falls to 40 px, made
+     every pair of stations claim the same 4 px of screen: the audit measured that
+     as seven overlapping controls on every line page. A band is also the shape a
+     passenger actually aims at, because the number above or below the dot is part
+     of the station, not decoration next to it. */
+  const pitch = (stripW - 2 * stripPad()) / Math.max(1, n - 1);
+  const band = Math.max(26, Math.min(pitch, 76));
   let svg = '<svg viewBox="0 0 ' + stripW + ' 78" width="' + stripW + '" height="78" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + LINE.id + '">';
   svg += '<path class="track" d="M' + x(0) + ' 46 H' + x(n - 1) + '"/>';
   svg += '<rect class="filled" id="filled" x="' + x(0) + '" y="43" height="6" rx="3" width="' + (stripW - 2 * stripPad()) + '"></rect>';
   LINE.stations.forEach((s, i) => {
     svg +=
       '<g class="hit" data-go="' + s.id + '" tabindex="0" role="button" aria-label="' + esc(i18n.t('station.' + s.id + '.name')) + '">' +
-      '<circle cx="' + x(i) + '" cy="46" r="22" fill="transparent"></circle>' +
+      '<rect class="band" x="' + (x(i) - band / 2).toFixed(1) + '" y="6" width="' + band.toFixed(1) + '" height="66" fill="transparent"></rect>' +
       '<circle class="dot" cx="' + x(i) + '" cy="46" r="' + (s.kind === 'hub' ? 10 : 7.5) + '"></circle>' +
-      '<text class="cap" x="' + x(i) + '" y="' + (i % 2 ? 22 : 72) + '" text-anchor="middle">' + (i + 1) + '</text>' +
+      '<text class="cap" x="' + x(i) + '" y="' + (i % 2 ? 17 : 72) + '" text-anchor="middle">' + (i + 1) + '</text>' +
       '</g>';
   });
   svg +=
     '<g class="train" id="train" transform="translate(' + x(0) + ',0)">' +
-    '<rect x="' + -tw / 2 + '" y="24" width="' + tw + '" height="15" rx="6"></rect>' +
-    '<text x="0" y="35" text-anchor="middle">' + LINE.id + '</text>' +
+    '<rect x="' + -tw / 2 + '" y="20" width="' + tw + '" height="15" rx="6"></rect>' +
+    '<text x="0" y="31" text-anchor="middle">' + LINE.id + '</text>' +
     '</g>';
   svg += '</svg>';
   stripHost.innerHTML = svg;

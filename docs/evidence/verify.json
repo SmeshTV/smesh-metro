@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-03T17:35:05.804Z",
+  "ran": "2026-12-03T19:37:24.189Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
   "passed": 35,
@@ -15,7 +15,7 @@
         "ready": true,
         "lang": "kk",
         "title": "Smesh Metro | Арман Нұрмаханбетов",
-        "lines": 9,
+        "lines": 7,
         "stations": 26
       },
       "why": "",
@@ -157,7 +157,7 @@
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3006,
+        "elapsed": 3015,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -262,7 +262,7 @@
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 254,
+        "elapsed": 262,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -332,8 +332,8 @@
       "page": "/404.html",
       "ok": true,
       "value": {
-        "links": 12,
-        "text": 456
+        "links": 10,
+        "text": 437
       },
       "why": "",
       "errors": []

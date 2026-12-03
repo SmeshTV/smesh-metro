@@ -112,7 +112,7 @@
   opacity: 0.45;
 }
 .led__k { color: #7a8494; font-size: 10.5px; letter-spacing: 0.2em; flex: 0 0 auto; }
-.led__v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.led__v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
 .led__v.flip { animation: ledflip 0.5s var(--ease); }
 @keyframes ledflip { from { transform: translateY(-70%); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -189,7 +189,15 @@
   background: repeating-linear-gradient(90deg, rgba(255, 226, 180, 0.55) 0 3px, transparent 3px 46px);
   opacity: 0;
 }
-.stage[data-move='yes'] .door__glass i { opacity: 0.8; animation: rushx 0.5s linear infinite; }
+/* This used to read `.stage[data-move='yes'] .door__glass i { opacity: .8;
+   animation: rushx .5s linear infinite }`, a 500 ms loop intended to show the
+   tunnel rushing past through the window in the door. It never rendered: the
+   ride sets `data-move` while travelling and clears it before the doors shut,
+   and a travelling door is translated a whole width off stage, so the only
+   frames that rule ever applied to were frames nobody could see. A half-second
+   loop of hard-edged stripes on a panel that is on screen would also be a
+   flicker rather than a motion. The rush belongs to the carriage windows, and
+   `.tunnel__strips` already carries it. */
 .door__seam { position: absolute; top: 0; bottom: 0; width: 6px; background: rgba(10, 14, 20, 0.55); }
 .door--l .door__seam { right: 0; }
 .door--r .door__seam { left: 0; }
@@ -255,6 +263,12 @@
 @media (max-width: 700px) {
   .cab { height: 132px; }
   .led { letter-spacing: 0.06em; }
+  /* The announcement and its label used to share one row, which left the
+     station name 117 px of a 390 px screen: "Study Planner" arrived as
+     "Study Pla…". A real departure display stacks the two lines when it is
+     narrow, and so does this, which gives the name the whole width back. */
+  .led { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .led__v { font-size: 13px; }
   .ride__mid { order: 3; width: 100%; justify-content: center; }
   .nameplate { padding: 9px 14px; gap: 10px; }
   .stage { border-radius: var(--r-m); }

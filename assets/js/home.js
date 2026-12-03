@@ -17,7 +17,7 @@ function lineTitle(page) {
 const STAGES = [
   [0.0, 'home.street'],
   [0.22, 'home.entrance'],
-  [0.48, 'home.escalator'],
+  [0.48, 'home.escalatorStage'],
   [0.8, 'home.concourse']
 ];
 

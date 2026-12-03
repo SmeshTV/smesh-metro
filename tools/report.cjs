@@ -206,7 +206,12 @@ function build() {
     '<dt>Assignment</dt><dd>TSIS #01 - Vibe-Coded Personal Website</dd>' +
     '<dt>Course</dt><dd>Software Engineering, KBTU</dd>' +
     '<dt>Author</dt><dd>Arman Nurmakhanbetov</dd>' +
-    '<dt>Date</dt><dd>2026-12-03</dd>' +
+    /* The date is read at build time rather than typed. A date written into a
+       generator is a date that quietly goes stale: this one said 2026-12-03 on a
+       build taken after midnight, and the cover of a submission should name the
+       day the pack was assembled. `en-CA` is the locale that answers in
+       year-month-day without a package. */
+    '<dt>Date</dt><dd>' + new Date().toLocaleDateString('en-CA') + '</dd>' +
     '<dt>Source</dt><dd>' + esc(process.env.SMETRO_REPO || 'github.com/SmeshTV/smesh-metro') + '</dd>' +
     '<dt>Live site</dt><dd>' + esc(process.env.SMETRO_URL || 'not published yet at this build') + '</dd>' +
     '<dt>Assistant</dt><dd>Qoder Desktop, documented in the AI workflow part</dd>' +

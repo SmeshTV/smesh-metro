@@ -64,7 +64,7 @@ requirement behind them, two requirements with no test at all, and one evidence 
 | 7 | TC-06 probes `prevDisabled` but its `pass` predicate ignores it | **Accepted** | The predicate now requires `prevDisabled === true`. Measured in the recorded run: `"prevDisabled":true` |
 | 8 | FR-16, the station chime, has no test anywhere; the case it was credited to reads theme, background and label only | **Accepted.** A requirement I had written and then not proved | TC-28: off by default with nothing stored, on shows `Станция гонгі қосулы` in both the label and the title and writes `smetro.sound`, off again renames itself. The audible part stays in the partner test, where ears are the instrument |
 | 9 | NFR-10 is credited to gate check #7, and check #7 never looks at a `<noscript>` block | **Accepted.** This is the same failure class as row 1: a citation pointing at a tool that cannot see the thing | Gate check #13 written. It found a real defect immediately: the landing page's notice was English inside a Kazakh document while the other nine pages were already honest |
-| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `314 keys x 3 languages` and `437 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
+| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `315 keys x 3 languages` and `448 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
 
 ## 4. What neither agent found
 
@@ -123,3 +123,25 @@ them was the same each time: run the command against the previous commit, or ask
 instead of reading the sentence written about it.
 
 Nothing in this file is a quotation. The quotations are in the pages before it.
+
+## 7. The round where the picture was the defect
+
+Then I said four things: some elements are crooked, some animations are too fast, some
+buttons sit too close to others, the animation in some places is a bit wrong. That is E28 to
+E31, and this round is in this file because the interesting result was not what the checks
+found. All nine geometry columns were green before I touched anything and green after, and
+the escalator was wrong the whole time.
+
+| Claim | How it was checked | What it cost |
+|---|---|---|
+| "the escalator is crooked" | `tools/measure.cjs`, written for the question: the rect and the computed transform of the panels, the rails and the treads at one scroll depth. The panels were flat quads beside boxes rotated 62 degrees, 25 px away from the step edge, with their bottom 20 px nearer the eye than the last tread | The panels and the handbelts now carry the treads' rotation and origin. No test changed, because no test could have seen this |
+| "some buttons sit too close" | The same lens on the pairs the audit calls `overlay`, which it had been printing as facts and I had been reading as noise: the caption board 94 x 9 px into the handrail, the train chip 15 x 1 px onto its own dot, the ticket strip 11.5 px onto the first field of the contact form | Three fixes, one of them a rule change: the strip now arrives with the scroll instead of covering the form at the top of a page that cannot scroll up |
+| "some animations are too fast" | Measured against the floors that already existed: 260 ms for a reveal, 1400 ms for a loop, over all 104 reads | Zero hits, before and after. What felt fast was the escalator assembling itself out of two objects, so the claim was true and its diagnosis was not mine |
+| "the animation in some places is a bit wrong" | A probe asked the page for the computed opacity of the wall board at the depth where it looked ghosted: 0.06 | Not a defect. A fade-out at a third of the descent, over 850 px of scroll. The window was shortened so it is solid to 0.25 and gone by 0.34, which is a taste change and is written up as one |
+| "so the motion still obeys its budget?" | It did not: gate 17 went red on four scenarios | The rule was the defect, twice over. First it was a rule about the display; then the replacement I wrote was a rule that let a dropping page set its own budget. Both were tested against three recordings and one file from git before the current one was kept |
+
+The honest summary of this round, for whoever reads it next: six defects were fixed, four of
+them invisible to every automated signal in the repository, and the one signal that did go
+red was wrong. A tool that measures boxes cannot tell whether the boxes were meant to be one
+object. That is why the appendix frames are in the pack and not only the tables.
+

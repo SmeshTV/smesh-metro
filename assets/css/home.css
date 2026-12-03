@@ -58,9 +58,13 @@
    is the only empty area a 132 px display font leaves. The previous set started at
    delay 0, so at load one cloud was half out of frame on the left and the other
    three had already drifted past the right edge: the street looked bare and the
-   single cloud on screen sat on top of the name. */
-.cloud--a { left: -20%; top: 3%;  width: 236px; opacity: 0.95; animation: drift 110s linear infinite; animation-delay: -15s; }
-.cloud--b { left: -14%; top: 9%;  width: 168px; opacity: 0.72; animation: drift 150s linear infinite; animation-delay: -44s; }
+   single cloud on screen sat on top of the name. The tops are chosen so that no
+   cloud's lower edge reaches the kicker line, which is the smallest and palest
+   text in the hero: a white shape passing behind grey letters is the one thing
+   in this scene a drifting cloud cannot be allowed to do, because it drifts
+   through that position on every cycle rather than sitting there once. */
+.cloud--a { left: -20%; top: 1%;  width: 212px; opacity: 0.95; animation: drift 110s linear infinite; animation-delay: -15s; }
+.cloud--b { left: -14%; top: 4%;  width: 148px; opacity: 0.72; animation: drift 150s linear infinite; animation-delay: -44s; }
 .cloud--c { left: -10%; top: 4%;  width: 118px; opacity: 0.85; animation: drift 92s linear infinite;  animation-delay: -36s; }
 .cloud--d { left: -18%; top: 38%; width: 200px; opacity: 0.5;  animation: drift 175s linear infinite; animation-delay: -107s; }
 [data-theme='night'] .cloud { opacity: 0.55; }
@@ -254,10 +258,14 @@
 }
 /* The nameplate hangs in the entrance itself. It has to be gone before the
    escalator appears, otherwise it ghosts over the steps, so it fades on its own
-   clock while the pavilion around it is still visible. */
+   clock while the pavilion around it is still visible. The clock is short: the
+   first version ran from p 0.215 to 0.465, which left the card at half ink for
+   850 px of scroll, and a half-visible title sitting across the dark stair mouth
+   is exactly the muddy frame people call crooked. Now it stays solid to p 0.25
+   and is gone at 0.34, the instant the escalator starts to arrive. */
 .descent__facade .plaque {
   transform: translate(-50%, calc(var(--p) * -26%)) scale(calc(0.96 + var(--p) * 0.24));
-  opacity: clamp(0, calc((0.34 - var(--p)) * 8), 1);
+  opacity: clamp(0, calc((0.34 - var(--p)) * 11), 1);
 }
 
 /* escalator: a lit shaft, glass balustrades and treads that actually move */
@@ -296,42 +304,49 @@
   animation: escalator 1.5s linear infinite;
 }
 @keyframes escalator { to { transform: translate3d(0, -28px, 0); } }
-/* Balustrades: a glass plane that leans away with the steps, not a flat card.
-   rotateX matches the tread foreshortening, rotateY turns the plane toward the
-   shaft, and the highlight runs along the top edge where the light from the
-   ceiling fittings catches the glass. */
+/* Balustrades: the two side bands of the escalator. They are drawn in the same
+   plane as the treads, rotateX(62deg) about the same bottom edge, because the
+   first version leaned them 22 degrees with a 26 degree turn instead and the
+   measured result was two tall slabs standing outside the staircase: 25 px of
+   air between a panel and the step edge it was supposed to enclose, and a panel
+   bottom 20 px nearer the visitor than the bottom tread. Lying them down in the
+   steps' own plane makes the four parts read as one object. */
 .esc__panel {
-  position: absolute; top: -1%; bottom: 3%; width: 14%;
+  position: absolute; top: 2%; bottom: 4%; width: 13%;
   background: linear-gradient(180deg, rgba(196, 212, 232, 0.30), rgba(158, 178, 205, 0.10) 34%, rgba(158, 178, 205, 0.22));
   border: 1px solid rgba(196, 212, 232, 0.18);
   border-radius: 8px;
   transform-origin: 50% 100%;
 }
-.esc__panel--l { left: 0; transform: rotateX(22deg) rotateY(26deg); }
-.esc__panel--r { right: 0; transform: rotateX(22deg) rotateY(-26deg); }
+.esc__panel--l { left: 0; transform: rotateX(62deg); }
+.esc__panel--r { right: 0; transform: rotateX(62deg); }
+/* The handbelt, not an end cap. It runs the whole length of the balustrade in the
+   same plane as the treads, so the shading goes across it and the moving dashes
+   are stripes that travel up the screen, the same way the treads do, because the
+   camera is the thing going down. */
 .esc__rail {
-  position: absolute; top: 1%; height: 11%; width: 13%;
-  background: linear-gradient(180deg, #454e5b, #93a1b2 45%, #1d242e);
+  position: absolute; top: 2%; bottom: 4%; width: 4.5%;
+  background: linear-gradient(90deg, #1d242e, #93a1b2 45%, #454e5b);
   border-radius: 999px;
   overflow: hidden;
   transform-origin: 50% 100%;
-  box-shadow: 0 12px 26px -14px #000, inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 26px -14px #000, inset 1px 0 0 rgba(255, 255, 255, 0.3);
 }
-/* the handrail's moving dashes, one tile wide extra so the loop has no seam */
+/* the belt's moving dashes, one tile long extra so the loop has no seam */
 .esc__rail::after {
-  content: ''; position: absolute; top: 3px; bottom: 3px; left: 8px; width: calc(100% + 26px);
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 10px, transparent 10px 26px);
+  content: ''; position: absolute; left: 3px; right: 3px; top: 8px; height: calc(100% + 26px);
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0 10px, transparent 10px 26px);
   animation: handrail 1.2s linear infinite;
 }
-@keyframes handrail { to { transform: translate3d(-26px, 0, 0); } }
-.esc__rail--l { left: 0.5%; transform: rotateX(22deg) rotateY(26deg); }
-.esc__rail--r { right: 0.5%; transform: rotateX(22deg) rotateY(-26deg); }
+@keyframes handrail { to { transform: translate3d(0, -26px, 0); } }
+.esc__rail--l { left: 8.6%; transform: rotateX(62deg); }
+.esc__rail--r { right: 8.6%; transform: rotateX(62deg); }
 /* The direction sign at the head of the escalator. It used to be centred letters
    under the steps, which is both a duplicate of the gauge on the right and the
    shape of a template subtitle. Now it is a small board fixed to the wall to the
    side of the shaft, sentence case, with the arrow in the line colour. */
 .esc__caption {
-  position: absolute; left: -4%; top: -9%;
+  position: absolute; left: -4%; top: -21%;
   padding: 7px 13px; border-radius: 9px;
   background: rgba(11, 17, 26, 0.72);
   border: 1px solid rgba(233, 240, 250, 0.14);
@@ -433,19 +448,23 @@
    not architecture, and is one of the tells people list for generated pages. A
    real concourse has a mosaic, and this one has six colours because the system
    has six lines: each block is one line colour sunk into the wall, with grout
-   every 26 px and a sheen that comes from the lamps above it. */
+   every 26 px and a sheen that comes from the lamps above it. The six colours
+   are six percentage stops rather than 156 px tiles, because a fixed tile is
+   cut mid-block on a narrow screen and a phone then showed two and a half of
+   the six lines. The grout stays a 26 px tile: grout does not have to land on a
+   whole number of screens to look like grout. */
 .hall__frieze {
   position: absolute; left: 0; right: 0; top: 66%; height: 44px; overflow: hidden;
   background:
     repeating-linear-gradient(90deg, rgba(6, 10, 16, 0.5) 0 2px, transparent 2px 26px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0.3)),
-    repeating-linear-gradient(90deg,
-      color-mix(in srgb, #e2453c 46%, #0d1420) 0 156px,
-      color-mix(in srgb, #1f6feb 46%, #0d1420) 156px 312px,
-      color-mix(in srgb, #12a05a 46%, #0d1420) 312px 468px,
-      color-mix(in srgb, #e08a1e 46%, #0d1420) 468px 624px,
-      color-mix(in srgb, #7b52d8 46%, #0d1420) 624px 780px,
-      color-mix(in srgb, #6b7684 46%, #0d1420) 780px 936px);
+    linear-gradient(90deg,
+      color-mix(in srgb, #e2453c 46%, #0d1420) 0 16.6667%,
+      color-mix(in srgb, #1f6feb 46%, #0d1420) 16.6667% 33.3333%,
+      color-mix(in srgb, #12a05a 46%, #0d1420) 33.3333% 50%,
+      color-mix(in srgb, #e08a1e 46%, #0d1420) 50% 66.6667%,
+      color-mix(in srgb, #7b52d8 46%, #0d1420) 66.6667% 83.3333%,
+      color-mix(in srgb, #6b7684 46%, #0d1420) 83.3333% 100%);
   border-block: 2px solid rgba(255, 255, 255, 0.13);
 }
 /* The concourse words sit on the page grid, left, the same as every other
@@ -481,8 +500,26 @@
 }
 .map-shell__top h2 { margin: 0; font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; }
 .map-shell__hint { margin-left: auto; font-size: 12.5px; color: var(--muted); }
-.map-scroll { overflow-x: auto; overflow-y: hidden; padding: 10px; -webkit-overflow-scrolling: touch; }
-.map { width: max(760px, 96%); height: auto; }
+.map-scroll { overflow-x: auto; overflow-y: hidden; padding: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+/* The map is drawn in a 1400 x 700 world and has to stay at one scale everywhere,
+   because everything on it is measured in that world: a station label is 15 units
+   and two labels on one line sit 9 units apart. `max-width: 100%` from the reset
+   was clamping it into the phone, so at 390 px the drawing came out 336 px wide,
+   which is scale 0.24. Station dots rendered 3 px, labels 5 px tall, the tap
+   targets fell to 5 px of air between them and the swipe tray had nothing to
+   swipe. 1050 px is the width the map already had on a desktop, so a phone now
+   shows the same map at the same size and scrolls it sideways instead of
+   shrinking it into texture. */
+.map { width: max(1050px, 96%); max-width: none; height: auto; }
+/* A tray that scrolls needs to say so. The extra right padding puts the fade over
+   empty space rather than over the last station name, so the strip is dimmed at
+   the edge of the card and full brightness at the end of the map. */
+@media (max-width: 900px) {
+  .map-scroll {
+    padding-right: 34px;
+    mask-image: linear-gradient(90deg, #000 0 calc(100% - 26px), transparent calc(100% - 2px));
+  }
+}
 .map text { font-family: var(--font-body); fill: var(--ink); }
 .map .ln { fill: none; stroke: var(--lnc); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .map .ln--build { stroke-dasharray: 2 16; stroke-width: 7; opacity: 0.85; }
@@ -580,14 +617,44 @@
   .hero__name { font-size: clamp(40px, 14vw, 74px); }
   .hero__in { padding-block: 18px 108px; }
   .descent { height: 400vh; }
-  /* the hint has to stay under everything the hero pushes down on a short screen */
-  .scrollhint { bottom: 12px; font-size: 10px; letter-spacing: 0.12em; width: 90%; }
+  /* The hint is one sentence and an arrow. Its box was set to 90% of the screen
+     while the text inside it kept `nowrap`, so the box stayed centred and the
+     sentence ran out of both sides of it: at 390 px the audit measured the words
+     49 px past the edge of a page that cannot scroll sideways. Letting it wrap
+     costs one line of height and puts every word back on the screen. It also has
+     to clear the ticket bar, which is fixed 10 px off the bottom and 40 px tall:
+     the hint used to sit 12 px up, straight behind the chips. */
+  .scrollhint {
+    bottom: 66px; font-size: 11px; letter-spacing: 0.06em;
+    width: min(90%, 330px); white-space: normal; text-align: center;
+    justify-content: center; gap: 8px; line-height: 1.35;
+  }
   .scrollhint span { margin-top: 4px; font-size: 17px; }
-  .esc__caption { font-size: 12px; padding: 6px 10px; }
+  /* The nameplate and the direction board are both placed by percentage from a
+     centred point, which is right on a 1500 px screen and puts the first letter
+     of "Станция кіреберісі" off the left edge of a phone. They keep their place
+     in the drawing and lose the centring: anchored to the near edge instead,
+     where the whole board is readable. */
+  .esc__caption { font-size: 12px; padding: 6px 10px; left: 0; top: -14%; }
+  .descent__facade .plaque {
+    left: 4px; padding: 8px 14px;
+    transform: translate(0, calc(var(--p) * -26%)) scale(calc(0.9 + var(--p) * 0.16));
+  }
+  .plaque b { font-size: 15px; }
+  .esc { width: min(640px, 84vw); }
+  .pavilion { width: min(680px, 86vw); }
   .hall__frieze { height: 30px; }
   .hall__lamps i { width: 46px; height: 10px; }
   /* the entrance board stacks its two lines instead of wrapping mid-word */
   .sign { gap: 10px; padding: 12px 16px; }
   .sign__t, .sign__s { display: block; }
   .sign__s { font-size: 10px; letter-spacing: 0.14em; }
+  /* The depth gauge is fixed to the right edge and 190 px tall. On a phone the
+     rail sat inside the concourse sentence for 78 px and the stage word, which
+     is 11 px capitals at 60 % ink, ghosted straight across the escalator treads.
+     The word is the wide part and the least useful part on a small screen, so it
+     goes; the copy then stops short of what is left, rail and number together
+     83 px, instead of running under them. */
+  .gauge__stage { display: none; }
+  .descent__concourse .in { width: calc(92vw - 96px); }
 }

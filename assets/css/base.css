@@ -100,12 +100,17 @@ button { font: inherit; color: inherit; }
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+/* The skip link lives above the page and is pulled down when it gets focus.
+   Animating `top` was the obvious way to write that and it is the one thing this
+   stylesheet otherwise never does: a layout property asks for a reflow of the
+   header on every frame of the reveal. The same movement is a translate. */
 .skip {
-  position: absolute; left: 12px; top: -60px; z-index: 99;
+  position: absolute; left: 12px; top: 12px; z-index: 99;
   background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px;
-  transition: top 0.2s;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease);
 }
-.skip:focus { top: 12px; }
+.skip:focus { transform: none; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-inline: var(--pad); }
 
@@ -137,36 +142,65 @@ button { font: inherit; color: inherit; }
 }
 .roundel__text { font-family: var(--font-display); font-size: 14.5px; letter-spacing: 0.02em; white-space: nowrap; }
 .roundel__sub { display: block; font-family: var(--font-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+/* The landing page marks its own roundel, so the ring fills with the brand
+   colour there and is an outline everywhere else. Same signal the nav pill uses,
+   carried by the element that replaced it. */
+.roundel[aria-current='page'] .roundel__mark { background: var(--lc); border-color: var(--lc); color: #fff; }
 
-.nav { margin-left: auto; display: flex; align-items: center; gap: 2px; }
+/* Seven pills are the whole system: the six lines of the map plus the one page a
+   visitor might still want to reach. Two links came out of this row during the
+   geometry audit. "Басты бет" repeated the roundel, which is the home link the
+   way every metro app bar makes it. "Құпиялық" is a legal page and lives in the
+   footer, next to the copyright line it belongs to.
+   That was not cosmetic taste. The row had to fit the same 1180 px column as the
+   text below it, and nine pills measured 1319 px in English, 1343 in Kazakh and
+   1384 in Russian, because Russian words are longer than Kazakh ones. The header
+   therefore shrank, and a flex row shrinks the container before the labels, so
+   the last pills were painted on top of the language tray at every width from
+   1151 to 1500. Seven pills in the longest language measure 1144 px, which the
+   column can hold, and the compact band below 1366 px takes it to 940. The dots
+   go there because once the row is tight they repeat the colour the page is
+   already wearing; the non-line pills never show one. */
+.nav { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: 0 1 auto; }
 .nav a {
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 10px; border-radius: 999px;
+  padding: 7px 11px; border-radius: 999px;
   font-size: 13.5px; font-weight: 600; text-decoration: none;
   color: var(--ink-2); white-space: nowrap;
   transition: background 0.2s, color 0.2s;
 }
 .nav a .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dc, var(--muted)); flex: 0 0 auto; }
+.nav a:not([data-nav^='L']) .dot { display: none; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
 .nav a[aria-current='page'] { background: var(--ink); color: var(--bg); }
 .nav a[aria-current='page'] .dot { box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 60%, transparent); }
 .nav__more { display: none; }
 
-.top__tools { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
-.langs { display: inline-flex; border: 1px solid var(--hair-strong); border-radius: 999px; overflow: hidden; }
-.langs button {
-  border: 0; background: transparent; cursor: pointer;
-  font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
-  padding: 6px 9px; color: var(--muted);
+.top__tools { display: flex; align-items: center; gap: 10px; margin-left: 10px; flex: 0 0 auto; }
+/* Three languages inside one pill with a hairline between them measured 0 px of
+   air, which is what a segmented control looks like until the labels are close
+   enough to read as one word. The tray now holds three separate chips, so each
+   language has an edge of its own and the pressed one is a chip rather than a
+   painted-over third of a bar. */
+.langs {
+  display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+  padding: 3px; border: 1px solid var(--hair-strong); border-radius: 999px;
+  background: var(--surface-2);
 }
-.langs button + button { border-left: 1px solid var(--hair); }
+.langs button {
+  border: 0; background: transparent; cursor: pointer; flex: 0 0 auto;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 5px 10px; min-width: 34px; border-radius: 999px; color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.langs button:hover { color: var(--ink); }
 .langs button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 
 .iconbtn {
-  width: 34px; height: 34px; display: grid; place-items: center;
+  width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto;
   border: 1px solid var(--hair-strong); border-radius: 50%;
   background: var(--surface); cursor: pointer; padding: 0;
-  transition: transform 0.15s, border-color 0.2s;
+  transition: transform 0.16s var(--ease), border-color 0.2s;
 }
 .iconbtn:hover { border-color: var(--lc); transform: translateY(-1px); }
 .iconbtn svg { width: 17px; height: 17px; }
@@ -263,11 +297,21 @@ main { min-height: 60vh; }
   font-size: 13px;
 }
 .ticket__label { font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; font-size: 10.5px; color: var(--muted); flex: 0 0 auto; }
-.ticket__stops { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; }
+/* The chips are a scrollable tray, and a flex item refuses to shrink below its
+   own content unless it is told to: without `min-width: 0` the tray reported the
+   width of all six stops to the pill, the pill grew past the screen, and at
+   390 px the last chip hung 55 px outside the viewport with no way to reach it.
+   Now the tray is the width the pill gives it, the chips scroll inside it, and
+   the fade on the right edge is the promise that there is more to swipe. */
+.ticket__stops {
+  display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0;
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  mask-image: linear-gradient(90deg, #000 0 calc(100% - 26px), transparent calc(100% - 4px));
+}
 .ticket__stops::-webkit-scrollbar { display: none; }
 .ticket__stop {
-  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--hair);
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex: 0 0 auto;
+  padding: 5px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--hair);
   font-weight: 600; font-size: 12.5px;
 }
 .ticket__stop b { width: 6px; height: 6px; border-radius: 50%; background: var(--sc, var(--lc)); }
@@ -278,10 +322,36 @@ main { min-height: 60vh; }
 /* the fill is the accent of the current line, not the text colour: a plain
    ink-coloured block read as an unfinished element on the dark palette */
 .ticket__bar rect { fill: var(--lc); }
+/* The strip is fixed, so at the top of a page it lands on whatever the first
+   screen happens to hold. On a phone that is often something the visitor has to
+   fill in: at 390x844 on contact.html the pill covered the "АТЫҢЫЗ" label and
+   11.5 px of the name field, and no amount of scrolling up uncovers it because
+   the page was already at the top. The strip summarises where you have been, so
+   it now arrives with the scroll instead of at load, and on a page too short to
+   scroll anywhere it stays where it was.
+   `visibility` and not only `opacity`: a transparent strip is still in the tab
+   order and still counts as a target the finger aims at, which is exactly the
+   pair this rule exists to remove. */
+.ticket {
+  opacity: 0; visibility: hidden; transform: translate(-50%, 22px);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0s linear 0.28s;
+}
+.ticket.is-up {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), visibility 0s;
+}
+/* A page with no JavaScript keeps the strip hidden by its own `hidden`
+   attribute, so nothing here has to undo that. */
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--hair); background: var(--bg-2); margin-top: 40px; }
-.foot__in { display: grid; gap: 18px; padding-block: 34px; grid-template-columns: 1.4fr 1fr; align-items: start; }
+.foot__in {
+  /* The ticket bar floats over the bottom of every page, which is fine while the
+     visitor is reading and not fine at the end of the document, where the last
+     line can never be scrolled clear of it. The footer carries the clearance. */
+  display: grid; gap: 18px; padding-block: 34px 84px;
+  grid-template-columns: 1.4fr 1fr; align-items: start;
+}
 .foot__links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; }
 .foot__links a { color: var(--ink-2); }
 .foot__meta { font-size: 13px; color: var(--muted); }
@@ -294,7 +364,19 @@ main { min-height: 60vh; }
 .reduced .anim, .reduced .anim::before, .reduced .anim::after { animation: none !important; }
 
 /* ---------- responsive chrome ---------- */
-@media (max-width: 940px) {
+/* The band where the header has to earn its width. Below 1366 px the line dots
+   and the brand subtitle stand down: the dots repeat information the pill already
+   carries once there is no room for both, and the subtitle is the least load-
+   bearing text in the site. That takes the row from 1144 px to 940 px, which a
+   1151 px window holds with room to spare. Below 1150 px the row is the drawer it
+   always was on a phone. */
+@media (max-width: 1366px) {
+  .nav a .dot { display: none; }
+  .nav a { gap: 0; padding: 7px 9px; }
+  .roundel__sub { display: none; }
+  .top__in { gap: 10px; }
+}
+@media (max-width: 1150px) {
   .nav {
     position: fixed; inset: var(--hdr-h) 0 auto 0; flex-direction: column; align-items: stretch;
     gap: 4px; padding: 14px var(--pad) 22px; margin: 0;
@@ -310,14 +392,24 @@ main { min-height: 60vh; }
 }
 @media (max-width: 560px) {
   .roundel__sub { display: none; }
-  .roundel__text { font-size: 13px; }
-  .roundel__mark { width: 26px; height: 26px; border-width: 3px; font-size: 11px; }
+  /* On a phone the roundel is the brand: the underground systems put the
+     roundel on the app bar and the name on the sign inside, not both in a row
+     that has no room for either. The link keeps its accessible name in the
+     markup, so the button still says what it is. */
+  .roundel__text { display: none; }
+  .roundel { gap: 0; }
   .ticket__label { display: none; }
   .top__in { gap: 8px; }
-  .top__tools { gap: 5px; margin-left: auto; }
-  .langs button { padding: 5px 7px; font-size: 11px; }
+  /* Nine px, not the seven this row carried while the header still held nine
+     pills. Two round buttons 7 px apart are told apart by their outlines, but the
+     audit floor for a target a finger aims at is 8, and with two fewer pills in
+     the row there is nothing left paying for the tighter air. */
+  .top__tools { gap: 9px; margin-left: auto; }
+  .langs { gap: 2px; padding: 2px; }
+  .langs button { padding: 5px 8px; font-size: 11px; min-width: 30px; }
   .iconbtn { width: 32px; height: 32px; }
   .iconbtn svg { width: 15px; height: 15px; }
+  .foot__links a { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 4px; }
 }
 
 /* NFR-11, the half-uploaded release. If no locale file can be read, every label

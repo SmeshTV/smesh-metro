@@ -44,7 +44,7 @@ const CASES = [
       lines: document.querySelectorAll('.nav a').length,
       stations: [...document.querySelectorAll('#network .stations .hit')].length
     };`,
-    pass: (v) => v.ready && ['kk', 'ru', 'en'].includes(v.lang) && v.title.includes('Smesh Metro') && v.lines === 9 && v.stations === 26,
+    pass: (v) => v.ready && ['kk', 'ru', 'en'].includes(v.lang) && v.title.includes('Smesh Metro') && v.lines === 7 && v.stations === 26,
     clean: true
   },
   {

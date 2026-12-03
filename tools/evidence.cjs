@@ -252,7 +252,8 @@ function build() {
     '<dt>Assignment</dt><dd>TSIS #01 - Vibe-Coded Personal Website</dd>' +
     '<dt>Course</dt><dd>Software Engineering, KBTU</dd>' +
     '<dt>Author</dt><dd>Arman Nurmakhanbetov</dd>' +
-    '<dt>Date</dt><dd>2026-12-03</dd>' +
+    /* read at build time, for the reason written in tools/report.cjs */
+    '<dt>Date</dt><dd>' + new Date().toLocaleDateString('en-CA') + '</dd>' +
     '<dt>Tool</dt><dd>Qoder Desktop, model tier recorded per exchange where the log carries it</dd>' +
     '<dt>Evidence</dt><dd>session transcript and agent transcripts, extracted by tools/evidence.cjs</dd>' +
     '</dl></section>\n' +

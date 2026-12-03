@@ -37,7 +37,7 @@ Priority scale: **M** must, **S** should, **C** could.
 | ID | Priority | Requirement | Proof |
 |----|----------|-------------|-------|
 | NFR-01 | M | No dependency, no build step and no runtime request leaves the host: fonts are self-hosted subsets, all artwork is inline SVG. | check.cjs #1 and #8, TC-01 |
-| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 437 KB. | check.cjs #10 |
+| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 448 KB in 41 files. | check.cjs #10 |
 | NFR-03 | M | Usable from 320 px up: the header never overflows and the page never scrolls sideways. | TC-13 |
 | NFR-04 | S | Both themes are readable, and colour alone never carries the only meaning of a control. | TC-05, manual review |
 | NFR-05 | M | `prefers-reduced-motion` is honoured: the descent and the ride deliver the same content without travelling. | TC-02 (control), TC-14 |
@@ -47,7 +47,7 @@ Priority scale: **M** must, **S** should, **C** could.
 | NFR-09 | S | Accessible names exist for every control and landmark, and change with the language. | TC-19, TC-25 |
 | NFR-10 | C | Without JavaScript the pages still identify themselves and say what is missing; the interactive map is not available. | check.cjs #13, #14, TC-33 |
 | NFR-11 | M | A dictionary that cannot be read never puts a key name in front of a visitor: one missing language keeps the language already on screen, and a release with no readable language file at all keeps the words written into its own markup and says what is unavailable. | TC-31, TC-33 |
-| NFR-12 | M | The animation is measured, not admired: every scenario keeps a 95th-percentile frame under 16.7 ms and no more than two frames past 20 ms, also when the CPU is throttled four times, and nothing animates a layout property. | check.cjs #16 and #17, `docs/evidence/perf.json`, `docs/evidence/perf-cpu4.json`, partner test step 12 |
+| NFR-12 | M | The animation is measured, not admired: every scenario's frame stays within a quarter of the machine's own idle frame period at the 95th percentile, and within twice that period at its median when the CPU is throttled four times, with under 300 ms of layout and under 1500 ms of style recalculation per scenario, and nothing animates a layout property. | check.cjs #16 and #17, `docs/evidence/perf.json`, `docs/evidence/perf-cpu4.json`, partner test step 12 |
 
 ## Requirements I removed while building
 

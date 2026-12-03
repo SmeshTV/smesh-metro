@@ -35,7 +35,10 @@ for (const a of process.argv.slice(2)) {
 const PORT = argv.port || '9222';
 const BASE = (argv.base || 'http://localhost:8123').replace(/\/$/, '');
 const ROOT = path.resolve(__dirname, '..');
-const OUT_DIR = path.join(ROOT, 'docs', 'evidence', 'shots');
+/* --dir sends a frame somewhere other than the appendix folder, which matters
+   while checking a defect: a scratch frame must not become evidence, and an
+   evidence frame must not be overwritten by a scratch one. */
+const OUT_DIR = argv.dir ? path.resolve(ROOT, String(argv.dir)) : path.join(ROOT, 'docs', 'evidence', 'shots');
 const OUT = path.join(OUT_DIR, argv.out || 'shot.png');
 const W = Number(argv.w || 1500);
 const H = Number(argv.h || 950);

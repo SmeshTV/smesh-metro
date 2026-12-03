@@ -72,14 +72,21 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E26 | The frame numbers in `docs/testing.md` section 3b were measurements, but nothing kept them true | Gate 17, which reads the two perf recordings and fails on a p95 above 16.7 ms, on more than two frames past 20 ms, or on more than 300 ms of layout. Along the way it exposed that the size gate counted six repository files that never get uploaded, so it disagreed with `tools/package.cjs` by 18 KB | **Accepted.** Running it against the pre-optimization recording turns it red on `7 frames over 20ms`, and the release size now reads 437 KB in both tools | `tools/check.cjs` checks 10 and 17, `docs/testing.md` sections 3b and 4c, NFR-12 |
 | E27 | The appendix said frame 05 and frame 24 were taken at −24 m, and they visibly were not | The picture was the evidence, so the picture was the thing argued about. The answer came from asking the page instead: the tool asked for `scrollTo(0, 4340)` and the document, still growing after load and under `html { scroll-behavior: smooth }`, arrived at scrollY 4090, where the gauge reads −22 m. The caption had been generated from the command line and never from the page, so nothing could have caught it | **Corrected.** `tools/shots.cjs` now walks the page to the bottom and back, scrolls with `behavior: "instant"`, exits non-zero if the pixels it asked for were not reached, and prints the depth the page reports. Every depth in `docs/evidence/frames.md` is now a reading, and the two frames were re-taken | `tools/shots.cjs`, `docs/evidence/frames.md` |
 
-That is twenty-seven exchanges: eight accepted, fifteen corrected after the assistant was
+| E28 | "так проведи полную проверку / не которые элементы кривые, не которые анимаций слишком быстрые, не которые кнопки слишком близко к другим, анимация в не которых местах не много кривую / все это перепроверь и почини!" | A pass over every page that measures rather than looks: `tools/measure.cjs` written to print the box, the computed opacity and the overlapping pairs of named selectors at one scroll depth, then the audit, the browser suite, the gate and both perf recordings re-run. Six defects came out of it, all in `docs/testing.md` section 3d | **Accepted.** The escalator panels and handbelts now share the treads' rotation, the caption board left the rail, the wall board and the gauge stopped printing the same word, the phone gauge stopped painting across a sentence, the train chip stopped touching its dot, and the ticket strip stopped covering the first field of the contact form | `assets/css/home.css`, `assets/css/base.css`, `assets/js/home.js`, `assets/js/chrome.js`, `assets/js/ride.js`, `locales/*`, `tools/measure.cjs` |
+| E29 | The same pass asked whether the motion still obeys its budget, and the budget said no | The rule itself was the defect. Gate 17 and `tools/perf.cjs` asked for a 95th-percentile frame under 16.7 ms, which is one frame on a 60 Hz panel; the instance had changed clocks between two runs of the same code, and four scenarios went red on a page that had missed nothing (p50 16.7, p95 16.8, worst 17.4, 0 frames over 20 ms, 0 ms of layout). A count of missed frames is the same trap from the other side: at 60 Hz one dropped frame is 33 ms, at 240 Hz five are still under 20 ms. The clock now comes from the run's own idle scenario and every rule is a multiple of it | **Corrected.** Rewritten once before this: the first replacement read each scenario's own median as its clock, which lets a page that is dropping frames define its own budget and pass. Verified against three recordings and one file from git: today green, the committed tree green, the pre-optimization recording red | `tools/perf.cjs`, `tools/check.cjs` check 17, NFR-12, `docs/testing.md` sections 2, 3b, 4c |
+| E30 | The perf evidence file was written to `docs/evidence/docs/evidence/` | I passed `--out=docs/evidence/perf-cpu4.json` to a tool that already joins its `--out` onto `docs/evidence`. The stray folder was deleted; the parameter is meant to name a file, not a path | **Corrected.** The two recordings were re-taken with the default names | `tools/perf.cjs` |
+| E31 | A zoomed crop of the escalator came back blank four times in a row | `Page.captureScreenshot` with a `clip` was being given document coordinates on a page whose visual viewport had moved, and the tool printed `x: null` in its own confirmation, which I read after the fact instead of before. The crops were abandoned: the computed-style and rect answer was already sufficient, and `measure.cjs` is what came out of the detour | **Corrected by giving up on the wrong tool.** Nothing was concluded from a blank picture | `tools/measure.cjs` |
+
+That is thirty-one exchanges: nine accepted, eighteen corrected after the assistant was
 wrong or the code proved the assumption wrong, four rejected outright. Four of them (E16 to
 E19) came from agents I delegated the reading to, and E16 is the round where four of those
-agents returned nothing at all. E21, E24, E25 and E27 are the four where the assistant's own
-number, its own test or its own caption turned out to be the thing that needed fixing: a
-figure that had never been measured, an optimization that was a regression, a guard that was
-written against a paraphrase of the defect instead of the defect, and a caption that came
-from the command that took the picture rather than from the picture.
+agents returned nothing at all. E21, E24, E25, E27, E29 and E31 are the six where the
+assistant's own number, its own test, its own caption or its own tool turned out to be the
+thing that needed fixing: a figure that had never been measured, an optimization that was a
+regression, a guard written against a paraphrase of the defect instead of the defect, a
+caption that came from the command that took the picture rather than from the picture, a
+budget that measured my monitor instead of my page, and a lens that returned nothing and was
+nearly believed anyway.
 
 ## 4. What the AI did badly, in its own defence report
 
@@ -104,6 +111,22 @@ from the command that took the picture rather than from the picture.
   forbid is written in the markup with `&#183;` entities, and the rule matched a literal dot,
   so the control run passed while the real case was invisible. Recording the historical line
   into the control table is what found it (E25).
+- It wrote a rule about its own monitor and called it a budget. Gate 17 asked for a
+  95th-percentile frame under 16.7 ms for the whole project, which is one frame at 60 Hz, so
+  it failed four scenarios on a page that had missed nothing (E29). The replacement I wrote
+  first was also wrong: it read each scenario's own median as its clock, which lets a page
+  that is dropping frames set its own budget and pass. Both versions were checked against
+  three recordings before the rule was believed.
+- Its nine geometry columns were green while the escalator looked crooked. Nothing in
+  `close`, `out`, `small` or `clipped` asks whether two boxes that do not overlap were meant
+  to be one object, so the complaint that produced this round could only be answered by
+  writing a new lens and looking at the picture (E28, `docs/testing.md` section 3d).
+- It wrote an evidence file into `docs/evidence/docs/evidence/` by passing a path to a
+  parameter that wants a file name, and the tool printed the doubled path at the end as if
+  that were the normal result (E30).
+- It spent four blank screenshots on a crop that printed `x: null` in its own confirmation
+  before admitting the crop was the wrong tool (E31). The measured answer was already
+  available and was what the fix actually used.
 - It cannot decide what is true about me. Every factual claim about the Mastercard
   competition, ORTAQ 2026, the projects and the courses came from my own notes, and the
   rule the assistant worked under was: if a claim cannot be checked in my repositories or
