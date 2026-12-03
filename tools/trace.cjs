@@ -47,7 +47,8 @@ const ORDER = [
   ['NFR-08', 'no private data', '9', 'content-privacy.md'],
   ['NFR-09', 'accessible names', '7', 'screenshot of the menu open'],
   ['NFR-10', 'without JavaScript', '13, 14', 'partner test step 11'],
-  ['NFR-11', 'graceful dictionary failure', '14', 'frames 26 and 27']
+  ['NFR-11', 'graceful dictionary failure', '14', 'frames 26 and 27'],
+  ['NFR-12', 'motion measured, not admired', '16, 17', 'perf evidence, partner test step 12']
 ];
 
 function table() {

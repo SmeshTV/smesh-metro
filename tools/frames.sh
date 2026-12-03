@@ -1,0 +1,50 @@
+#!/bin/sh
+# SMESH METRO - tools/frames.sh
+# Re-takes every frame in docs/evidence/shots in one pass, so the appendix of
+# 01_Report.pdf is a command instead of a claim.
+#
+#   node tools/serve.cjs &                                  # the site on 8123
+#   chrome --headless=new --remote-debugging-port=9222 --user-data-dir=%TEMP%/smetro-shot
+#   sh tools/frames.sh
+#
+# One line per frame, in the order of docs/evidence/frames.md. There is no 06:
+# the number was skipped when the descent was re-shot in the day palette.
+#
+# The scroll numbers are not guesses. The descent is 3420 px of travel at a
+# 1500x950 viewport and starts 920 px down the page, so a depth of --p metres/24
+# is scroll = 920 + (metres / 24) * 3420. That is how -1 m, -8 m, -15 m and -24 m
+# became 1063, 2059, 3058 and 4340.
+#
+# --lang is what keeps the appendix in Kazakh: the profile would otherwise
+# remember whatever the last frame clicked. --script is for the frames that are
+# only true after a click, and --after gives that click time to settle.
+cd "$(dirname "$0")/.." || exit 1
+
+S="node tools/shots.cjs"
+
+$S --out=01_street.png --theme=night --scroll=0
+$S --out=02_entrance.png --theme=night --scroll=1063
+$S --out=03_well.png --theme=night --scroll=2059
+$S --out=04_escalator.png --theme=night --scroll=3058
+$S --out=05_concourse.png --theme=night --scroll=4340
+$S --out=07_board.png --theme=night --script='document.querySelector("#board").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+$S --out=08_cards.png --theme=night --script='document.querySelector("#lines").closest("section").scrollIntoView({block:"start",behavior:"instant"})' --after=700
+$S --page=education.html --out=09_ride_open.png --theme=day --script='document.getElementById("nextBtn").click()' --after=4600
+$S --page=projects.html --out=10_ride_card.png --theme=night
+$S --page='projects.html#L3-04' --out=11_ride_deep_link.png --theme=night
+$S --out=12_night_map.png --theme=night --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+$S --page=projects.html --out=13_list_view.png --theme=day --script='document.getElementById("listBtn").click()' --after=700
+$S --out=14_phone_hero.png --w=390 --h=844 --theme=day
+$S --out=15_phone_nav.png --w=390 --h=844 --theme=day --script='document.getElementById("menuBtn").click()' --after=500
+$S --page=contact.html --out=16_contact_errors.png --theme=day --script='document.querySelector("#cform button[type=submit]").click()' --after=600
+$S --page=privacy.html --out=17_privacy.png --theme=day
+$S --page=404.html --out=18_404.png --theme=day
+$S --page=education.html --out=19_en_line.png --theme=day --lang=en --script='document.querySelector("#langs [data-lang=en]").click()' --after=900
+$S --page=education.html --out=20_ride_moving.png --theme=day --script='document.getElementById("nextBtn").click()' --after=1400
+$S --out=21_entrance_day.png --theme=day --scroll=1348
+$S --out=22_stairs_day.png --theme=day --scroll=2346
+$S --out=23_escalator_day.png --theme=day --scroll=3342
+$S --out=24_concourse_day.png --theme=day --scroll=4340
+$S --out=25_map_day.png --theme=day --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
+$S --out=26_nodict_release.png --theme=day --block='*/locales/*'
+$S --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'

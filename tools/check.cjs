@@ -222,7 +222,10 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
     fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) {
-        if (['.git', 'node_modules'].includes(e.name)) return;
+        /* build/, shots/ and tmp/ hold scratch output that never goes on the host:
+           the report draft and its screenshots, which quote the words this check is
+           looking for. They are the same folders the size budget skips. */
+        if (['.git', 'node_modules', 'build', 'shots', 'tmp'].includes(e.name)) return;
         walk(p);
         return;
       }
@@ -264,19 +267,23 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
 
 /* 10. size budget for free hosting. The number has to mean what the visitor
        downloads, so it walks the site only: not the documents, not the tools,
-       and not the folders .gitignore keeps out of the release, which is where
-       the report build and its JPEG copies live. */
+       not the folders .gitignore keeps out of the release, and not the five
+       repository files that never leave the laptop. This is the same set
+       tools/package.cjs puts in the zip, so the two agree: 41 files. */
 (function budget() {
   let total = 0;
   const skip = ['.git', 'node_modules', 'docs', 'tools', 'build', 'shots', 'tmp'];
+  const notUploaded = ['README.md', 'AGENTS.md', 'LICENSE', 'THIRD_PARTY_LICENSES.md',
+    '.gitignore', '.gitattributes', '.qoder'];
   const walk = (dir) => {
     fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) {
-        if (skip.includes(e.name)) return;
+        if (skip.includes(e.name) || notUploaded.includes(e.name)) return;
         walk(p);
         return;
       }
+      if (notUploaded.includes(e.name)) return;
       total += fs.statSync(p).size;
     });
   };
@@ -364,6 +371,199 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
     }
   });
   report('every translated element has fallback text', problems);
+})();
+
+/* 15. none of the defaults that make a page read as generated rather than drawn.
+       Adrian Krebs audited 1 590 Show HN front pages and turned what separated the
+       AI-made ones into deterministic rules measured on computed styles. Six of
+       those rules can be read straight out of the source, so they are gated here:
+       frosted glass, gradient-filled surfaces, a saturated stripe down the side of
+       a card, coloured glow, a display face from the templated list, and the small
+       uppercase tracked label sitting above a heading. The palette rule looks at the
+       accent a page wears by default, not at the six line colours: a metro map needs
+       a violet line the way it needs a red one, and assets/js/data.js is content. */
+const TEMPLATED_FONTS = ['Inter', 'Manrope', 'Poppins', 'Montserrat', 'Roboto', 'Outfit',
+  'Space Grotesk', 'Sora', 'Plus Jakarta Sans', 'DM Sans', 'Nunito', 'Raleway', 'Lato',
+  'Open Sans', 'Work Sans', 'Figtree', 'Epilogue', 'Albert Sans'];
+
+/* rules of a stylesheet as [selector, body] pairs; at-rule headers are skipped and
+   the rules nested inside them are found instead */
+function cssRules(src) {
+  return [...src.matchAll(/([^{}\/@]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
+}
+
+(function designDefaults() {
+  const problems = [];
+  const cssFiles = fs.readdirSync(path.join(ROOT, 'assets/css')).filter((f) => f.endsWith('.css'));
+  const sheets = cssFiles.map((f) => ({ f, src: fs.readFileSync(path.join(ROOT, 'assets/css', f), 'utf8') }));
+  const rules = [];
+  sheets.forEach(({ f, src }) => cssRules(src).forEach((r) => rules.push({ file: f, ...r })));
+
+  sheets.forEach(({ f, src }) => {
+    if (/backdrop-filter\s*:/.test(src)) problems.push(f + ': uses backdrop-filter (frosted glass)');
+    if (/background-clip\s*:\s*text/.test(src)) problems.push(f + ': gradient clipped into text');
+    if (/transition\s*:\s*all\b/.test(src)) problems.push(f + ': transition: all');
+  });
+
+  const SURFACES = /(^|[\s,>])(\.card|\.btn\b|\.chip|\.room|\.linecard|\.ticket|\.lv__row|\.map-shell|\.stage|\.mapcard)/;
+  rules.forEach(({ file, sel, body }) => {
+    if (!SURFACES.test(sel)) return;
+    if (/background(-image)?\s*:[^;]*(linear|radial)-gradient/.test(body)) {
+      problems.push(file + ': ' + sel.slice(0, 40) + ' fills a surface with a gradient');
+    }
+    (body.match(/box-shadow\s*:([^;]+)/g) || []).forEach((d) => {
+      const px = [...d.matchAll(/(\d+(?:\.\d+)?)px/g)].map((m) => parseFloat(m[1]));
+      const blur = px.length ? Math.max(...px) : 0;
+      const chromatic = /var\(--l[ck]\)|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/i.test(d) && !/rgba?\(\s*(\d+)\s*,\s*\1\s*,\s*\1/.test(d);
+      if (blur >= 15 && chromatic) problems.push(file + ': ' + sel.slice(0, 40) + ' glows in colour: ' + d.trim().slice(0, 56));
+    });
+  });
+
+  /* the side stripe: a narrow coloured bar doing the work a drawing should do */
+  rules.forEach(({ file, sel, body }) => {
+    if (!/::?(before|after)/.test(sel)) return;
+    const bar = body.match(/width\s*:\s*(\d+(?:\.\d+)?)px/) || body.match(/border-(?:left|top)\s*:\s*(\d+(?:\.\d+)?)px/);
+    if (bar && parseFloat(bar[1]) <= 8 && /var\(--l[ck]\)/.test(body)) {
+      problems.push(file + ': ' + sel.slice(0, 40) + ' is an accent stripe ' + bar[1] + 'px wide');
+    }
+  });
+
+  /* the display face has to be a face of its own, not one from the default list */
+  const base = sheets.find((s) => s.f === 'base.css');
+  const display = base && base.src.match(/--font-display\s*:\s*'([^']+)'/);
+  if (!display) problems.push('base.css: no --font-display token');
+  else if (TEMPLATED_FONTS.includes(display[1])) problems.push('base.css: display face ' + display[1] + ' is on the templated list');
+  rules.forEach(({ file, sel, body }) => {
+    if (!/(^|[\s,>])h[1-4]\b/.test(sel)) return;
+    if (/font-family\s*:\s*var\(--font-body\)/.test(body)) problems.push(file + ': ' + sel.slice(0, 30) + ' sets headings in the body face');
+  });
+
+  /* the caption class must not be an uppercase tracked label above a heading */
+  rules.forEach(({ file, sel, body }) => {
+    if (!/\.kicker/.test(sel)) return;
+    if (/text-transform\s*:\s*uppercase/.test(body) && /letter-spacing\s*:\s*0?\.\d{2,}em/.test(body)) {
+      problems.push(file + ': ' + sel + ' is an uppercase tracked label above a heading');
+    }
+  });
+
+  /* three different corners at least, and one of them tight: uniform big radii */
+  const radii = [...new Set([...(base ? base.src.matchAll(/--r-[a-z]\s*:\s*(\d+(?:\.\d+)?)px/g) : [])].map((m) => parseFloat(m[1])))];
+  if (radii.length < 3) problems.push('base.css: only ' + radii.length + ' radius steps');
+  else if (Math.min(...radii) > 4) problems.push('base.css: the smallest radius is ' + Math.min(...radii) + 'px');
+
+  /* nothing in the navigation may be an emoji */
+  const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+  LOCALES.forEach((code) => {
+    Object.entries(dicts[code]).forEach(([k, v]) => {
+      if (!/^nav\.[A-Z]\d$|^ui\.(home|contact|privacy)$/.test(k)) return;
+      if (typeof v === 'string' && EMOJI.test(v)) problems.push(code + ' ' + k + ' labels a page with an emoji');
+    });
+  });
+
+  /* a brand name repeated in a row is a marquee, not a design. The landing page
+     carried one: the concourse band was `SMESH METRO &#183; SMESH METRO &#183;
+     SMESH METRO &#183; SMESH METRO`, which is the tell people point at first.
+     The scan decodes entities and splits on separators, then asks whether three
+     tokens in a row are the same words, because the markup writes the band with
+     `&#183;` rather than with a dot a regex would see. */
+  const SEPARATORS = /[·•|/—–\n]+/;
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8')
+      .replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<!--[\s\S]*?-->/g, '').replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d))
+      .replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+      .replace(/<[^>]*>/g, '\n');
+    const tokens = src.split(SEPARATORS).map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    for (let i = 0; i + 2 < tokens.length; i++) {
+      const t = tokens[i];
+      if (!/^[A-Z][A-Z .'-]{2,}$/.test(t)) continue;
+      let n = 1;
+      while (tokens[i + n] === t) n++;
+      if (n >= 3) {
+        problems.push(file + ': "' + t + '" repeated ' + n + ' times in one band');
+        i += n - 1;
+      }
+    }
+  });
+
+  report('no AI design defaults', [...new Set(problems)],
+    radii.length + ' radius steps, display face ' + (display ? display[1] : '?'));
+})();
+
+/* 16. the moving parts stay on the compositor. The same tells seen from the other
+       side: an animation that repaints the screen is both the jank a visitor feels
+       and the mark of a page nobody measured. These are the three rules that
+       tools/perf.cjs proved were costing frames: layout properties inside
+       @keyframes, a filter on an element that is also animating, and will-change
+       parked on permanently. */
+(function compositedMotion() {
+  const problems = [];
+  const cssFiles = fs.readdirSync(path.join(ROOT, 'assets/css')).filter((f) => f.endsWith('.css'));
+  const LAYOUT_PROPS = ['background-position', 'top', 'left', 'right', 'bottom', 'width', 'height', 'margin', 'padding'];
+
+  cssFiles.forEach((f) => {
+    const src = fs.readFileSync(path.join(ROOT, 'assets/css', f), 'utf8');
+    let at = 0;
+    while ((at = src.indexOf('@keyframes', at)) !== -1) {
+      const open = src.indexOf('{', at);
+      let depth = 0;
+      let i = open;
+      for (; i < src.length; i++) {
+        if (src[i] === '{') depth++;
+        else if (src[i] === '}' && --depth === 0) break;
+      }
+      const name = src.slice(at + 12, open).trim();
+      const body = src.slice(open, i + 1);
+      LAYOUT_PROPS.forEach((prop) => {
+        if (new RegExp('\\b' + prop + '\\s*:').test(body)) problems.push(f + ': @keyframes ' + name + ' animates ' + prop);
+      });
+      at = i;
+    }
+    cssRules(src).forEach(({ sel, body }) => {
+      if (/animation\s*:/.test(body) && /filter\s*:\s*(blur|drop-shadow)/.test(body)) {
+        problems.push(f + ': ' + sel.slice(0, 40) + ' filters an element it also animates');
+      }
+    });
+    const promoted = (src.match(/will-change\s*:/g) || []).length;
+    if (promoted > 3) problems.push(f + ': ' + promoted + ' will-change declarations, count them');
+  });
+
+  report('motion stays on the compositor', [...new Set(problems)]);
+})();
+
+/* 17. the measured frames obey the budget written in docs/testing.md. This reads
+       the two perf evidence files instead of re-running a browser, so it works on
+       a machine with no Chrome, and it is the difference between "the descent is
+       smooth" as an adjective and as a claim that can fail. Applied to the
+       pre-optimization recording it goes red on 7 frames over 20 ms. */
+(function motionBudget() {
+  const problems = [];
+  const RUNS = [
+    ['perf.json', { p95: 16.7, over20: 0, layoutMs: 300, recalcMs: 1500 }],
+    ['perf-cpu4.json', { p95: 16.7, over20: 2, layoutMs: 300, recalcMs: 1500 }]
+  ];
+  const summary = [];
+
+  RUNS.forEach(([file, budget]) => {
+    const at = path.join(ROOT, 'docs', 'evidence', file);
+    if (!fs.existsSync(at)) { problems.push('docs/evidence/' + file + ' is missing: run node tools/perf.cjs'); return; }
+    let doc;
+    try { doc = JSON.parse(fs.readFileSync(at, 'utf8')); }
+    catch (e) { problems.push(file + ' is not readable JSON: ' + e.message); return; }
+    if (!doc.rows || !doc.rows.length) { problems.push(file + ' records no scenarios'); return; }
+    if (!/^Chrome\//.test(doc.browser || '')) problems.push(file + ' does not say which browser measured it');
+    doc.rows.forEach((r) => {
+      if (r.p95ms > budget.p95) problems.push(`${file} ${r.scenario}: p95 frame ${r.p95ms}ms is above ${budget.p95}ms`);
+      if (r.over20 > budget.over20) problems.push(`${file} ${r.scenario}: ${r.over20} frames over 20ms`);
+      if (r.layoutMs > budget.layoutMs) problems.push(`${file} ${r.scenario}: ${r.layoutMs}ms of layout`);
+      if (r.recalcMs > budget.recalcMs) problems.push(`${file} ${r.scenario}: ${r.recalcMs}ms of style recalculation`);
+    });
+    const d = doc.rows.find((r) => r.scenario === 'descent');
+    if (d) summary.push(`${file.replace('.json', '')} descent ${d.avgFps} fps, p95 ${d.p95ms}ms, ${d.over20}/${d.frames} over 20ms`);
+  });
+
+  report('measured motion obeys its budget', problems, summary.join(' | '));
 })();
 
 console.log('');

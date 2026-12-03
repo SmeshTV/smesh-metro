@@ -49,9 +49,14 @@ const CASES = [
   },
   {
     id: 'TC-02', req: 'FR-03 NFR-05', page: '/index.html', name: 'scrolling drives the descent from 0 m to the concourse',
+    /* The depth number lives on each layer now instead of on the sticky view, so
+       the case reads both: the summary the view publishes for scripts, and the
+       property the tunnel layer is actually drawing with. */
     probe: `const view = document.querySelector('.descent__view');
+      const tunnel = document.querySelector('.descent__tunnel');
       const gauge = document.querySelector('.gauge__num');
-      const read = () => ({ p: view.style.getPropertyValue('--p'), depth: gauge ? gauge.textContent : '', stage: document.querySelector('.gauge__stage').textContent });
+      const read = () => ({ pct: Number(view.dataset.p || 0), layer: Number(tunnel.style.getPropertyValue('--p') || 0),
+        depth: gauge ? gauge.textContent : '', stage: document.querySelector('.gauge__stage').textContent });
       window.scrollTo({ top: 0, behavior: 'instant' });
       await new Promise(r => setTimeout(r, 400));
       const top = read();
@@ -63,7 +68,39 @@ const CASES = [
       await new Promise(r => setTimeout(r, 700));
       const bottom = read();
       return { top, bottom };`,
-    pass: (v) => Number(v.top.p) < 0.02 && Number(v.bottom.p) > 0.9 && v.bottom.depth === '-24 m' && v.top.stage !== v.bottom.stage,
+    pass: (v) => v.top.pct <= 1 && Number(v.top.layer) < 0.02 && v.bottom.pct >= 99 &&
+      Number(v.bottom.layer) > 0.9 && v.bottom.depth === '-24 m' && v.top.stage !== v.bottom.stage,
+    clean: true
+  },
+  {
+    id: 'TC-34', req: 'FR-03 NFR-05', page: '/index.html', name: 'the shaft reveals one stage at a time as the depth grows',
+    /* The regression this guards is a silent one: a depth number written where the
+       CSS cannot read it leaves every layer frozen at its first frame, and the page
+       still looks alive because the map and the board below work perfectly. */
+    probe: `const q = (s) => document.querySelector(s);
+      const look = () => ({
+        street: getComputedStyle(q('.descent__street')).opacity,
+        concourse: getComputedStyle(q('.descent__concourse')).opacity,
+        escalator: getComputedStyle(q('.descent__escalator')).opacity,
+        pave: getComputedStyle(q('.descent__pave')).opacity,
+        mark: q('.gauge__mark').style.transform
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 500));
+      const start = look();
+      const wrap = q('.descent');
+      const mid = window.scrollY + wrap.getBoundingClientRect().top + (wrap.offsetHeight - window.innerHeight) * 0.6;
+      window.scrollTo({ top: mid, behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 500));
+      const middle = look();
+      window.scrollTo({ top: window.scrollY + wrap.offsetHeight, behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 500));
+      const end = look();
+      return { start, middle, end };`,
+    pass: (v) => Number(v.start.street) > 0.9 && Number(v.start.concourse) < 0.05 &&
+      Number(v.start.pave) > 0.5 && Number(v.middle.escalator) > 0.5 &&
+      Number(v.middle.street) < 0.05 && Number(v.end.concourse) > 0.9 &&
+      /translateY/.test(v.end.mark) && v.end.mark !== v.start.mark,
     clean: true
   },
   {
@@ -417,6 +454,27 @@ const CASES = [
       return { attrs, focused, no: document.querySelector('#card .nameplate__no').textContent, hash: location.hash };`,
     pass: (v) => v.attrs.role === 'button' && v.attrs.tab === '0' && v.attrs.label.length > 2 &&
       v.focused && v.no === '5' && v.hash === '#L3-05',
+    clean: true
+  },
+  {
+    id: 'TC-35', req: 'FR-06 NFR-05', page: '/projects.html', name: 'the tunnel rushes between stations and the carriage slows for the direction',
+    /* --speed is a registered property that does not inherit, so the travel code
+       has to write it onto the element that reads it. If it lands anywhere else the
+       tunnel simply stops moving and nothing else about the ride looks wrong. */
+    probe: `const stage = document.getElementById('stage');
+      const rings = stage.querySelector('.tunnel__rings');
+      const pos = document.getElementById('pos');
+      const still = getComputedStyle(rings).transform;
+      const before = pos.textContent;
+      document.getElementById('nextBtn').click();
+      await new Promise(r => setTimeout(r, 900));
+      const moving = { move: stage.dataset.move, speed: rings.style.getPropertyValue('--speed'), transform: getComputedStyle(rings).transform };
+      await new Promise(r => setTimeout(r, 1800));
+      return { still, moving, settled: stage.dataset.doors, before, after: pos.textContent };`,
+    /* the counter text is translated, so the case compares it with itself rather
+       than with a number written in one language */
+    pass: (v) => v.moving.move === 'yes' && Number(v.moving.speed) > 0 && v.moving.transform !== v.still &&
+      v.settled === 'idle' && v.after !== v.before,
     clean: true
   },
   {
