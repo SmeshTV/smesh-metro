@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# The station addresses live in the URL fragment (#L3-04). Fragments are never
+# sent to the server, so there is nothing extra to crawl and nothing to block.

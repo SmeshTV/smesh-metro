@@ -1,0 +1,8 @@
+# Line endings are normalised to LF in the repository. The site is uploaded to a
+# Linux host, and a stray CR inside a locale file would break the JSON parse.
+* text=auto eol=lf
+
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.svg text

@@ -1,0 +1,16 @@
+# operating system noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# the folder the screenshot tool writes into
+shots/
+tmp/
+
+# this site has no build step, so a node_modules folder here would be a mistake
+node_modules/

@@ -1,0 +1,41 @@
+# SMESH METRO - .htaccess
+# The site is plain files, so the server config only does four things:
+# force https, serve my own 404 page, stop folder listings, and let the
+# browser cache the fonts and styles for a while.
+
+AddDefaultCharset UTF-8
+
+# Free hosting already terminates TLS, but a plain http request should still be
+# lifted to https so the station address bar shows a secure connection.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# Nobody needs to browse the folder that holds the locale JSON files.
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # The copy lives in the locale files. If those were cached for a week while the
+  # HTML changed, a visitor would see a page mixing two versions of the text.
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=60"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

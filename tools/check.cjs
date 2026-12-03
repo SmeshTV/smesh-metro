@@ -1,0 +1,289 @@
+/* SMESH METRO - tools/check.cjs
+ * The automated quality gate for the site. Node only, no dependencies, so it
+ * runs the same on my laptop and on any other machine:
+ *
+ *   node tools/check.cjs
+ *
+ * It checks the things that are easy to break by accident in a three-language
+ * static site: missing translations, labels that point at a key that does not
+ * exist, links to pages that are not in the folder, images without alt text,
+ * secrets that must never be published, and the size budget for free hosting.
+ * Every check prints PASS or FAIL, the command exits with 1 if anything failed.
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const LOCALES = ['kk', 'ru', 'en'];
+const HTML = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const JS = fs.readdirSync(path.join(ROOT, 'assets/js')).filter((f) => f.endsWith('.js'));
+
+let failures = 0;
+const rows = [];
+
+/* node tools/check.cjs --verbose prints every problem instead of the first 12 */
+const VERBOSE = process.argv.includes('--verbose');
+
+function report(name, problems, detail) {
+  const ok = problems.length === 0;
+  if (!ok) failures++;
+  rows.push({ check: name, result: ok ? 'PASS' : 'FAIL', count: problems.length });
+  if (!ok) (VERBOSE ? problems : problems.slice(0, 12)).forEach((p) => console.log('   - ' + p));
+  if (ok && detail) console.log('   ' + detail);
+  return ok;
+}
+
+function readJson(rel) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/^/, ''));
+}
+
+/* flatten an object into "a.b.c" keys; arrays become key[0], key[1] ... */
+function flatten(obj, prefix, out) {
+  for (const k of Object.keys(obj)) {
+    const key = prefix ? prefix + '.' + k : k;
+    const v = obj[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) flatten(v, key, out);
+    else if (Array.isArray(v)) v.forEach((item, i) => out[key + '[' + i + ']'] = item);
+    else out[key] = v;
+  }
+  return out;
+}
+
+const dicts = {};
+LOCALES.forEach((code) => {
+  dicts[code] = flatten(readJson('locales/' + code + '.json'), '', {});
+});
+
+/* helper: a key is satisfied by a string or by an array under the same name */
+function hasKey(dict, key) {
+  return dict[key] !== undefined || Object.keys(dict).some((k) => k.startsWith(key + '['));
+}
+
+/* 1. the three dictionaries hold exactly the same keys */
+(function keyParity() {
+  const problems = [];
+  const base = Object.keys(dicts.en).sort();
+  LOCALES.forEach((code) => {
+    const keys = Object.keys(dicts[code]).sort();
+    keys.filter((k) => !base.includes(k)).forEach((k) => problems.push(code + ' has a key en does not: ' + k));
+    base.filter((k) => !keys.includes(k)).forEach((k) => problems.push(code + ' is missing: ' + k));
+  });
+  report('locale key parity', problems, base.length + ' keys x ' + LOCALES.length + ' languages');
+})();
+
+/* 2. arrays of the same length, so a bullet list is not shorter in one language */
+(function listParity() {
+  const problems = [];
+  Object.keys(dicts.en).forEach((k) => {
+    if (!k.includes('[')) return;
+    const idx = k.replace(/\[\d+\]$/, '');
+    LOCALES.forEach((code) => {
+      const n = Object.keys(dicts[code]).filter((x) => x.startsWith(idx + '[')).length;
+      const en = Object.keys(dicts.en).filter((x) => x.startsWith(idx + '[')).length;
+      if (n !== en) problems.push(code + ' ' + idx + ' has ' + n + ' items, en has ' + en);
+    });
+  });
+  report('list length parity', [...new Set(problems)]);
+})();
+
+/* 3. no empty string, and no copy that still holds a sentence from another language.
+   Names of courses, tools and brands stay in English inside kk and ru text on
+   purpose, so the allowlist is built from the English dictionary itself: every
+   proper noun there is allowed. A whole untranslated sentence is not, because the
+   small lowercase words in the middle of it are not proper nouns anywhere. */
+const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline', 'Enter', 'Esc', 'Site',
+  'low-code', 'pull request', 'review'];
+
+(function suspicious() {
+  const values = Object.values(dicts.en).filter((v) => typeof v === 'string');
+  const phrases = new Set();
+  values.forEach((v) => {
+    (v.match(/(?:[A-Z][A-Za-z'&.-]+)(?:\s+(?:and|of|for|the|on|to|in|or)\s+[A-Z][A-Za-z'&.-]+|\s+[A-Z][A-Za-z'&.-]+)*/g) || [])
+      .forEach((p) => phrases.add(p.trim()));
+    (v.match(/[A-Za-z][A-Za-z.'+/-]{2,}/g) || []).forEach((w) => {
+      if (/^[A-Z]/.test(w)) phrases.add(w);
+    });
+  });
+  TERMS.forEach((t) => phrases.add(t));
+
+  const allow = [...phrases].filter(Boolean).sort((a, b) => b.length - a.length)
+    .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const allowRe = allow.length ? new RegExp('\\b(?:' + allow.join('|') + ')\\b', 'gi') : null;
+
+  const problems = [];
+  LOCALES.forEach((code) => {
+    Object.entries(dicts[code]).forEach(([k, v]) => {
+      if (typeof v !== 'string') return;
+      if (!v.trim()) problems.push(code + ' ' + k + ' is empty');
+      /* CJK or Korean script never belongs in kk/ru/en copy */
+      if (/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(v)) problems.push(code + ' ' + k + ' holds CJK characters');
+      if (code === 'en') return;
+      let rest = v.replace(/https?:\/\/\S+/g, ' ');
+      if (allowRe) rest = rest.replace(allowRe, ' ');
+      const left = rest.match(/[A-Za-z][A-Za-z.'-]{2,}/g) || [];
+      if (left.length > 1) {
+        problems.push(code + ' ' + k + ' still reads as English (' + left.slice(0, 6).join(' ') + '): ' + v.slice(0, 72));
+      }
+    });
+  });
+  report('empty and untranslated copy', [...new Set(problems)]);
+})();
+
+/* 4. every key the HTML asks for exists in every language */
+(function htmlKeys() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const used = [...src.matchAll(/data-i18n(?:-aria|-ph|-title)?="([^"]+)"/g)].map((m) => m[1]);
+    const tk = [...src.matchAll(/data-(?:title|desc)-key="([^"]+)"/g)].map((m) => m[1]);
+    used.concat(tk).forEach((key) => {
+      LOCALES.forEach((code) => {
+        if (!hasKey(dicts[code], key)) problems.push(file + ' asks for ' + code + ' "' + key + '" which is missing');
+      });
+    });
+  });
+  report('data-i18n keys resolve', [...new Set(problems)]);
+})();
+
+/* 5. every literal key the scripts ask for exists */
+(function jsKeys() {
+  const problems = [];
+  const dynamic = ['ui.status.', 'station.', 'meta.', 'page.', 'nav.', 'privacy.', 'contact.', 'home.', 'ui.'];
+  JS.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, 'assets/js', file), 'utf8');
+    [...src.matchAll(/i18n\.t(?:list)?\('([^']+)'/g)]
+      .map((m) => m[1])
+      .filter((k) => !dynamic.some((d) => k.endsWith(d)))
+      .forEach((key) => {
+        LOCALES.forEach((code) => {
+          if (!hasKey(dicts[code], key)) problems.push(file + ' asks for ' + code + ' "' + key + '" which is missing');
+        });
+      });
+  });
+  report('t() keys resolve', [...new Set(problems)]);
+})();
+
+/* 6. internal links point at files that exist */
+(function links() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    [...src.matchAll(/href="([^"#]+)(?:#[^"]*)?"/g)].map((m) => m[1]).forEach((href) => {
+      if (/^(https?:|mailto:|tel:|\/\/)/.test(href) || href === '') return;
+      if (!fs.existsSync(path.join(ROOT, href))) problems.push(file + ' links to a missing file: ' + href);
+    });
+    [...src.matchAll(/src="([^"]+)"/g)].map((m) => m[1]).forEach((src2) => {
+      if (/^(https?:|data:)/.test(src2)) return;
+      if (!fs.existsSync(path.join(ROOT, src2))) problems.push(file + ' loads a missing file: ' + src2);
+    });
+  });
+  report('internal links and assets resolve', [...new Set(problems)]);
+})();
+
+/* 7. accessibility basics in the markup */
+(function a11y() {
+  const problems = [];
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    [...src.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).forEach((tag) => {
+      if (!/\balt=/.test(tag)) problems.push(file + ': <img> without alt');
+    });
+    [...src.matchAll(/<svg\b[^>]*>/g)].map((m) => m[0]).forEach((tag) => {
+      if (/role="img"/.test(tag) && !/aria-label=/.test(tag)) problems.push(file + ': decorative <svg role=img> without aria-label');
+    });
+    /* a button is labelled when its own opening tag says so, or when the markup
+       inside it holds visible text, or when it only holds an icon that carries
+       its own aria-label */
+    [...src.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].forEach((m) => {
+      const attrs = m[1];
+      const inner = m[2];
+      /* a lone icon entity is not a label a screen reader can announce */
+      const text = inner.replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ').trim();
+      if (text) return;
+      const iconNamed = /aria-label="[^"]+"|<svg[^>]*aria-label="[^"]+"/.test(attrs + inner);
+      if (!/aria-label|data-i18n-aria|title=/.test(attrs) && !iconNamed) {
+        problems.push(file + ': empty button ' + (m[0].match(/class="([^"]+)"/) || ['', ''])[1]);
+      }
+    });
+    if (!/<html[^>]*\blang=/.test(src)) problems.push(file + ': <html> has no lang');
+    if (!/name="viewport"/.test(src)) problems.push(file + ': no viewport meta');
+    if (!/charset="utf-8"/i.test(src)) problems.push(file + ': no utf-8 charset');
+    if (!/name="description"/.test(src)) problems.push(file + ': no meta description');
+  });
+  report('accessibility and metadata', [...new Set(problems)]);
+})();
+
+/* 8. nothing secret and nothing third-party at runtime */
+(function secrets() {
+  const problems = [];
+  const bad = [/service_role/i, /secret[_-]?key\s*[:=]/i, /password\s*[:=]\s*['"][^'"]{4,}/i, /BEGIN (RSA|OPENSSH) PRIVATE KEY/];
+  const walk = (dir) => {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (['.git', 'node_modules'].includes(e.name)) return;
+        walk(p);
+        return;
+      }
+      if (/\.(html|js|css|json|md|txt|htaccess)$|\.example$/.test(e.name) || e.name === '.htaccess') {
+        const src = fs.readFileSync(p, 'utf8');
+        bad.forEach((re) => {
+          if (re.test(src)) problems.push(path.relative(ROOT, p) + ' matches ' + re);
+        });
+      }
+      if (/\.(html|css|js)$/.test(e.name)) {
+        const src = fs.readFileSync(p, 'utf8');
+        [...src.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).forEach((u) => {
+          const host = u.split('/')[2];
+          if (!/github\.com|linkedin\.com|t\.me|infinityfree|kesug\.com/.test(host)) {
+            problems.push(path.relative(ROOT, p) + ' loads a runtime request to ' + host);
+          }
+        });
+      }
+    });
+  };
+  walk(ROOT);
+  report('no secrets, no external requests', [...new Set(problems)]);
+})();
+
+/* 9. the public content rules from docs/content-privacy.md */
+(function privacy() {
+  const problems = [];
+  const banned = [/student\s*id\b/i, /\bGPA\b/i, /service_role/, /password/i, /\+7\s?\d{3}/];
+  const files = HTML.concat(['locales/kk.json', 'locales/ru.json', 'locales/en.json']);
+  files.forEach((rel) => {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    banned.forEach((re) => {
+      const m = src.match(re);
+      if (m && !/password field|passwords for personal accounts/.test(src)) problems.push(rel + ' contains ' + re);
+    });
+  });
+  report('no private data published', [...new Set(problems)]);
+})();
+
+/* 10. size budget for free hosting */
+(function budget() {
+  let total = 0;
+  const walk = (dir) => {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (['.git', 'node_modules', 'docs', 'tools'].includes(e.name)) return;
+        walk(p);
+        return;
+      }
+      total += fs.statSync(p).size;
+    });
+  };
+  walk(ROOT);
+  const kb = total / 1024;
+  report('release size under 2 MB', kb > 2048 ? ['site is ' + kb.toFixed(0) + ' KB'] : [], kb.toFixed(0) + ' KB to upload');
+})();
+
+console.log('');
+console.log('CHECK'.padEnd(34) + 'RESULT'.padEnd(9) + 'ITEMS');
+rows.forEach((r) => console.log(r.check.padEnd(34) + r.result.padEnd(9) + r.count));
+console.log('');
+console.log(failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED');
+process.exit(failures === 0 ? 0 : 1);
