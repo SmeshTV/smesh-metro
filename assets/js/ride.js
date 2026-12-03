@@ -363,6 +363,10 @@ async function start() {
   document.documentElement.dataset.descKey = 'meta.' + LINE.page.replace('.html', '') + '.desc';
   document.documentElement.style.setProperty('--lc-soft', hexToRgba(LINE.color, 0.14));
   hint.textContent = i18n.t('ui.keyboard');
+  /* the carriage is a landmark on the page, so its name follows the language */
+  const nameTheStage = () =>
+    stage.setAttribute('aria-label', i18n.t('ui.lineAria', { a: LINES.indexOf(LINE) + 1 }) + ' - ' + lineLabel(LINE));
+  nameTheStage();
 
   /* where to start: #L3-04 in the address */
   const fromHash = (location.hash || '').replace('#', '');
@@ -377,6 +381,7 @@ async function start() {
     buildStrip();
     renderCard();
     updateStrip();
+    nameTheStage();
     if (document.body.dataset.view === 'list') buildList();
     hint.textContent = i18n.t('ui.keyboard');
     document.getElementById('lineKicker').textContent =

@@ -50,9 +50,9 @@
       <a href="privacy.html" data-nav="privacy"><span class="dot" aria-hidden="true"></span><span data-i18n="ui.privacy">Құпиялық</span></a>
     </nav>
     <div class="top__tools">
-      <div class="langs" id="langs" role="group" aria-label="Language"></div>
-      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" title="sound">&#9834;</button>
-      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" title="theme"></button>
+      <div class="langs" id="langs" role="group" data-i18n-aria="ui.language" aria-label="Тіл"></div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-pressed="false" data-i18n-aria="ui.soundOff" aria-label="Станция гонгі өшірулі">&#9834;</button>
+      <button class="iconbtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Түнгі нақышқа ауысу"></button>
     </div>
   </div>
 </header>
@@ -73,7 +73,7 @@
 
   <p id="reducedNote" class="note" hidden></p>
 
-  <section class="stage" id="stage" data-doors="idle" data-move="no" aria-label="Line 1">
+  <section class="stage" id="stage" data-doors="idle" data-move="no" aria-label="1-сызық">
     <div class="stage__body">
       <div class="led">
         <span class="led__k" id="ledK">Сіз осы жердесіз</span>
@@ -110,7 +110,7 @@
       </div>
     </div>
 
-    <nav class="ride__ctl" aria-label="Ride controls">
+    <nav class="ride__ctl" data-i18n-aria="ui.rideControls" aria-label="Пойыз басқару">
       <button class="btn" id="prevBtn" type="button"><span class="arr" aria-hidden="true">&#8592;</span> <span class="lbl" data-i18n="ui.prev">Алдыңғы станция</span></button>
       <span class="ride__mid">
         <span class="ride__pos" id="pos">&nbsp;</span>

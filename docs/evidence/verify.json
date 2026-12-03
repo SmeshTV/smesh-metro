@@ -1,9 +1,9 @@
 {
-  "ran": "2026-12-03T05:46:32.054Z",
+  "ran": "2026-12-03T05:49:45.645Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
-  "passed": 24,
-  "total": 24,
+  "passed": 25,
+  "total": 25,
   "results": [
     {
       "id": "TC-01",
@@ -87,12 +87,12 @@
       "page": "/index.html",
       "ok": true,
       "value": {
-        "startTheme": "day",
-        "startBg": "rgb(243, 240, 233)",
-        "theme": "night",
-        "bg": "rgb(6, 8, 13)",
-        "saved": "night",
-        "label": "Күндізгі нақышқа ауысу"
+        "startTheme": "night",
+        "startBg": "rgb(6, 8, 13)",
+        "theme": "day",
+        "bg": "rgb(243, 240, 233)",
+        "saved": "day",
+        "label": "Түнгі нақышқа ауысу"
       },
       "why": "",
       "errors": []
@@ -123,7 +123,7 @@
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3010,
+        "elapsed": 3015,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -228,7 +228,7 @@
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 267,
+        "elapsed": 265,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -381,6 +381,22 @@
       "value": {
         "no": "1",
         "hash": ""
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-25",
+      "req": "NFR-06",
+      "name": "the carriage landmark is named in the language being read",
+      "page": "/courses.html",
+      "ok": true,
+      "value": {
+        "before": "2-сызық - Пәндер",
+        "after": "Line 2 - Courses",
+        "ctl": "Ride controls",
+        "changed": true,
+        "raw": false
       },
       "why": "",
       "errors": []

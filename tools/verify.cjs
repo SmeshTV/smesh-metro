@@ -323,6 +323,19 @@ const CASES = [
       return { no: document.querySelector('#card .nameplate__no').textContent, hash: location.hash };`,
     pass: (v) => v.no === '1' && v.hash !== '#L3-02',
     clean: true
+  },
+  {
+    id: 'TC-25', req: 'NFR-06', page: '/courses.html', name: 'the carriage landmark is named in the language being read',
+    probe: `const stage = document.getElementById('stage');
+      const before = stage.getAttribute('aria-label');
+      document.querySelector('#langs button[data-lang="en"]').click();
+      await new Promise(r => setTimeout(r, 1100));
+      const after = stage.getAttribute('aria-label');
+      const ctl = document.querySelector('.ride__ctl').getAttribute('aria-label');
+      return { before, after, ctl, changed: before !== after, raw: /ui\\./.test(before + after + ctl) };`,
+    pass: (v) => v.changed && !v.raw && v.after.indexOf('2') >= 0 && v.ctl.length > 4,
+    clean: true,
+    finally: `localStorage.setItem('smetro.lang','kk');`
   }
 ];
 
