@@ -11,14 +11,14 @@ projected or estimated: every number below was printed by a command I ran on
 ```
 git clone <repository>
 cd smesh-metro
-node tools/check.cjs            # the static gate, 11 checks, exits 1 on failure
+node tools/check.cjs            # the static gate, 12 checks, exits 1 on failure
 node tools/check.cjs --verbose  # same, but prints every problem instead of 12
 
 # the browser suite needs a local server and a debuggable Chrome
 node -e "require('http')" && npx --yes http-server -p 8123 -c-1 .   # or any static server
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new ^
   --remote-debugging-port=9222 --user-data-dir="%TEMP%\smetro-test" about:blank
-node tools/verify.cjs           # 26 cases, writes docs/evidence/verify.json
+node tools/verify.cjs           # 27 cases, writes docs/evidence/verify.json
 node tools/verify.cjs --only=TC-08   # one case while debugging
 ```
 
@@ -30,9 +30,9 @@ Environment of the recorded run:
 | Browser | Chrome/158.0.8127.89, headless, throwaway profile |
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
-| Recorded | 2026-12-03T05:58:09.568Z |
-| Result | **26/26 cases passed**, 11/11 static checks passed |
-| Content size at that commit | 312 keys in each of 3 dictionaries, 422 KB to upload |
+| Recorded | 2026-12-03T06:29:10.346Z |
+| Result | **27/27 cases passed**, 12/12 static checks passed |
+| Content size at that commit | 314 keys in each of 3 dictionaries, 423 KB to upload |
 
 ## 2. The static gate, `tools/check.cjs`
 
@@ -51,17 +51,19 @@ has held so far.
 | 7 | Accessibility and metadata | Buttons with no accessible name, images without alt, missing viewport, description, lang | ten icon buttons that were false failures at first, because the old regex tested the opening tag for text that can only appear between the tags. Three real defects survived the fix: `title="theme"`, `title="sound"` and `aria-label="Language"` in the markup |
 | 8 | No secrets, no external requests | API keys, and any runtime request to another host | nothing, on every run. The check stays precisely because NFR-01 is the kind of promise one careless line destroys |
 | 9 | No private data published | Student ID, GPA, phone number, password text | one false positive: "student identifier" in the privacy page matched the `student id` pattern, so the rule now uses a word boundary |
-| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 422 KB to upload |
+| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 423 KB to upload |
 | 11 | One document per page | A duplicated `</body></html>` tail, duplicate element ids, a missing `<h1>` or `<main>` | added last: 404.html and privacy.html each carried a second ticket strip and a second noscript block after `</html>`, which gave both pages two elements with `id="ticket"` |
+| 12 | Headings say one thing each | Two headings on one page sharing a `data-i18n` key, and Kazakh fallback text that is not the dictionary value | added after it: the privacy page printed `Қысқаша` as the title of both columns because both `<h2>` pointed at `privacy.headings`, and the landing heading borrowed `ui.mapAria`, the accessible name of the map, with a fallback sentence cut in half |
 
 Check 11 is the lesson of this table. The browser suite passed 25/25 while those two
 pages were still structurally wrong: a rendered page forgives a duplicated tail, an id
 lookup silently picks the first match, and nothing on screen looks broken. Only reading
-the file caught it.
+the file caught it. Check 12 was found the same way, but from the other side: I looked at
+the screenshot of the privacy page, saw the same word twice, and only then read the markup.
 
 ## 3. The browser suite, `tools/verify.cjs`
 
-26 cases driven through the DevTools protocol against the real pages. Each case sets the
+27 cases driven through the DevTools protocol against the real pages. Each case sets the
 viewport and the motion preference, navigates, runs a JavaScript probe inside the page,
 and fails if the page logged any console error. The recorded probe return values are in
 `docs/evidence/verify.json`; the important ones are quoted here.
@@ -94,6 +96,7 @@ and fails if the page logged any console error. The recorded probe return values
 | TC-24 | FR-14 | a 20 px swipe is ignored: still station 1, hash unchanged |
 | TC-25 | NFR-06 | the carriage landmark renames itself: `2-сызық - Пәндер` → `Line 2 - Courses`, controls `Ride controls` |
 | TC-26 | FR-13 | 404 page: one ticket, one noscript, one body, one main, nothing after `</html>`, title `Станция қате \| Smesh Metro` |
+| TC-27 | FR-15 | privacy page headings returned `["Не жиналмайды", "Қысқаша"]`: two headings, two different sentences, no key name on screen |
 
 Two numbers are worth reading twice. TC-07 takes 3002 ms because the probe waits through
 the full sequence: 620 ms doors + 1000 ms travel + 620 ms opening, plus the polling gap.
@@ -156,7 +159,7 @@ is claimed there until someone has actually done it and I have recorded what the
 | FR-12 contact form | TC-15, TC-16 | partner test step 5 |
 | FR-13 own 404 page | TC-18, TC-26 | hosting note |
 | FR-14 swipe | TC-23, TC-24 | partner test step 3 |
-| FR-15 privacy page | TC-17 | content-privacy.md |
+| FR-15 privacy page | TC-17, TC-27 | content-privacy.md |
 | FR-16 station chime | gate + switch state in TC-05 | partner test step 6, ears |
 | NFR-01 no dependencies | gate #1, #8, TC-01 | THIRD_PARTY_LICENSES.md |
 | NFR-02 size | gate #10 | deployment.md |
@@ -169,6 +172,7 @@ is claimed there until someone has actually done it and I have recorded what the
 | NFR-09 accessible names | TC-19, TC-25 | gate #7 |
 | NFR-10 without JavaScript | gate #7 (noscript present) | partner test step 8 |
 
-Sixteen functional and ten non-functional requirements, twenty-six automated cases,
-eleven static checks, one control run that turns the suite red on purpose, and one
-manual sheet. Every requirement has at least one line in the table above.
+Sixteen functional and ten non-functional requirements, twenty-seven automated cases,
+twelve static checks, one control run that turns the suite red on purpose, and one
+manual sheet. Every requirement has at least one line in the table above, and every
+screenshot named in that column is listed in `docs/evidence/frames.md`.

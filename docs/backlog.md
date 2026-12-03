@@ -100,6 +100,13 @@ What this iteration has produced so far, in order:
   `id="ticket"`. Commit `10b506c` removed them, gave the exit page its own title and
   description in three languages, added gate check 11 for that class of bug and TC-26 for
   the page itself. The suite went from 25 cases to 26 and still reports 26/26.
+- The screenshot pass produced 25 frames in `docs/evidence/shots/`, listed with captions
+  in `docs/evidence/frames.md`. Reading them found three more defects the suite was blind
+  to: the ticket progress bar filled with the text colour, which looked like an unfinished
+  box on the night palette; the depth number in the gauge sitting on the rail mark; and
+  both columns of the privacy page titled `Қысқаша` because they shared one dictionary
+  key. The first two are CSS fixes, the third got its own key plus gate check 12 and
+  TC-27, so the suite is now 27 cases and the gate 12 checks.
 
 ## Items cut and why
 

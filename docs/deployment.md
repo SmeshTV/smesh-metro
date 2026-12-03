@@ -14,7 +14,7 @@ database, no paid service. Nothing here was bought.
 ## 1. What gets uploaded
 
 Everything in the repository except `.git`, `docs/`, `tools/` and the dot-files that the
-host ignores. Measured by gate check 10: **422 KB** for the whole site: 10 HTML pages,
+host ignores. Measured by gate check 10: **423 KB** for the whole site: 10 HTML pages,
 3 locale JSON files, 8 JavaScript modules, 5 stylesheets, 12 woff2 font subsets, 1 favicon.
 
 The server needs these paths present:
@@ -75,8 +75,8 @@ Checklist, run in a browser:
 | 6 | Contact form submit | the mail client opens with a prefilled message |
 | 7 | Phone at 390 px | no sideways scroll, header fits |
 | 8 | `robots.txt` and `.htaccess` reachable as files, not served as text | presence only |
-| 9 | `node tools/check.cjs` against the repository | 11/11 |
-| 10 | `node tools/verify.cjs` against the live base URL | 26/26 |
+| 9 | `node tools/check.cjs` against the repository | 12/12 |
+| 10 | `node tools/verify.cjs` against the live base URL | 27/27 |
 
 Checks 9 and 10 run against `http://localhost:8123` for the recorded evidence, and check 10
 is repeated against the live domain with `--base=https://<address>` once the site is up.
@@ -89,8 +89,8 @@ is repeated against the live domain with `--base=https://<address>` once the sit
 | `mail()` and outbound PHP mail are disabled | the contact form cannot send from the server | the form composes a `mailto:` and copies the text instead; the page states there is no server |
 | Free HTTPS with automatic certificates | none, this is what I wanted | the address bar |
 | Shared hosting, no Node runtime, no build step | the site is plain files by design | `README.md` |
-| Free tier may sleep or throttle a busy site | a first load can be slower than the 422 KB suggests | reflection in the report |
-| Disk and bandwidth caps on the free plan | 422 KB is well inside them; no images or video are hosted | gate check 10 |
+| Free tier may sleep or throttle a busy site | a first load can be slower than the 423 KB suggests | reflection in the report |
+| Disk and bandwidth caps on the free plan | 423 KB is well inside them; no images or video are hosted | gate check 10 |
 | The host may inject its own ads or notices on some plans | checked after publishing; none observed on my existing two sites | noted here if it changes |
 
 ## 5. Tag and archive

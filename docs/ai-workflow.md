@@ -58,7 +58,10 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E12 | The strip map scaled a fixed `viewBox="0 0 1000 78"` | At 390 px the station numbers became unreadable specks, so the drawing was changed to measured pixel width with a debounced redraw | **Corrected** | `docs/design.md` D3, TC-13 which asserts `0 0 324 78` at phone width |
 | E13 | The suite was green at 25/25 while two pages carried a duplicated `</body></html>` tail | Found by reading `404.html` itself, not by any test: the browser folds the stray markup into the body, so the page had two elements with `id="ticket"` and the id lookup silently took the first. Gate check 11 was written for that class of bug, plus a new TC-26 | **Corrected.** The lesson is recorded in `docs/testing.md`: a green suite is not a proof of structure | `tools/check.cjs` check 11, TC-26 |
 
-That is thirteen exchanges: five accepted, five corrected after the assistant was wrong or
+| E14 | I looked at the screenshots instead of at the test output | Two defects that 26 green cases could not see: the progress bar inside the ticket strip was filled with the text colour, so on the night palette it read as an unfinished white box, and the depth number in the gauge sat on top of the rail mark | **Corrected.** `--lc` fills the bar now, the gauge gap went from 10 px to 18 px, and both frames were re-shot and re-read | `assets/css/base.css`, `assets/css/home.css`, `docs/evidence/shots/` |
+| E15 | The privacy frame showed the same word twice as the title of both columns | Both `<h2>` pointed at `privacy.headings`. The prose column got its own key, and the landing heading was taken off `ui.mapAria`, which is the accessible name of the map and should never have been display copy | **Corrected.** Gate check 12 and TC-27 now guard heading keys and the Kazakh text written into the markup | `tools/check.cjs` check 12, TC-27, `privacy.html`, `index.html`, three locale files |
+
+That is fifteen exchanges: five accepted, seven corrected after the assistant was wrong or
 the code proved the assumption wrong, three rejected outright.
 
 ## 4. What the AI did badly, in its own defence report

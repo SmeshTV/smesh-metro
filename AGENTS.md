@@ -65,13 +65,16 @@ every `data-i18n` and `i18n.t()` key, every internal link and asset, alt text an
 aria labels, `lang`, charset and description on each page, secrets and external
 runtime requests, published private data, the 2 MB size budget of the free hosting
 plan, and the shape of each document: one `</body>`, one `</html>`, no duplicate
-`id`, one `<main>`, one `<h1>`. It must print `ALL CHECKS PASSED`.
+`id`, one `<main>`, one `<h1>`. It also checks headings: no `data-i18n` key used by
+two headings on one page, and the Kazakh text written into the HTML must equal the
+dictionary value for that key, because that text is what shows before the
+dictionary loads. It must print `ALL CHECKS PASSED`.
 
 Then run the browser suite against a local server and keep the recorded output,
 because the gate cannot see what only happens at runtime:
 
 ```
-node tools/verify.cjs            # 26 cases, writes docs/evidence/verify.json
+node tools/verify.cjs            # 27 cases, writes docs/evidence/verify.json
 node tools/verify.cjs --only=TC-08
 ```
 

@@ -25,7 +25,7 @@ Priority scale: **M** must, **S** should, **C** could.
 | FR-12 | M | The contact form validates name, e-mail and message in the current language, refuses a hidden bot field, and produces a `mailto:` plus a clipboard copy instead of a fake success. | TC-15, TC-16 |
 | FR-13 | M | A missing address returns the site's own 404 page, which offers the way back into the network. | TC-18, TC-26 |
 | FR-14 | S | On a touch device a horizontal swipe of more than 46 px moves exactly one station; a smaller gesture is ignored so vertical scrolling stays normal. | TC-23, TC-24 |
-| FR-15 | M | A privacy page states what the site stores, what it never publishes, and that an AI assistant was used. | TC-17 |
+| FR-15 | M | A privacy page states what the site stores, what it never publishes, and that an AI assistant was used. | TC-17, TC-27 |
 | FR-16 | C | An optional station chime can be switched on; it is off by default. | TC-05 (switch behaviour), manual |
 
 ## Non-functional requirements
@@ -33,7 +33,7 @@ Priority scale: **M** must, **S** should, **C** could.
 | ID | Priority | Requirement | Proof |
 |----|----------|-------------|-------|
 | NFR-01 | M | No dependency, no build step and no runtime request leaves the host: fonts are self-hosted subsets, all artwork is inline SVG. | check.cjs #1 and #8, TC-01 |
-| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 422 KB. | check.cjs #10 |
+| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 423 KB. | check.cjs #10 |
 | NFR-03 | M | Usable from 320 px up: the header never overflows and the page never scrolls sideways. | TC-13 |
 | NFR-04 | S | Both themes are readable, and colour alone never carries the only meaning of a control. | TC-05, manual review |
 | NFR-05 | M | `prefers-reduced-motion` is honoured: the descent and the ride deliver the same content without travelling. | TC-02 (control), TC-14 |

@@ -16,7 +16,7 @@ happened at that station.
 There is no build step. The repository *is* the site.
 
 ```
-node tools/check.cjs        # the quality gate, 11 checks, exits 1 on failure
+node tools/check.cjs        # the quality gate, 12 checks, exits 1 on failure
 ```
 
 To look at it in a browser, serve the folder over http. Opening `index.html` by
@@ -48,8 +48,8 @@ assets/js/            data.js topology, i18n.js dictionaries and switching,
                       ride.js the ride engine, contact.js, static.js
 assets/fonts/         self-hosted woff2 subsets, see THIRD_PARTY_LICENSES.md
 locales/              kk.json, ru.json, en.json, flat keys, same key set in all
-tools/check.cjs       the automated gate, 11 static checks
-tools/verify.cjs      26 browser cases over Chrome DevTools Protocol
+tools/check.cjs       the automated gate, 12 static checks
+tools/verify.cjs      27 browser cases over Chrome DevTools Protocol
 docs/                 requirements, stories, design, diagrams, tests, AI log
 ```
 
