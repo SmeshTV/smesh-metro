@@ -64,7 +64,7 @@ requirement behind them, two requirements with no test at all, and one evidence 
 | 7 | TC-06 probes `prevDisabled` but its `pass` predicate ignores it | **Accepted** | The predicate now requires `prevDisabled === true`. Measured in the recorded run: `"prevDisabled":true` |
 | 8 | FR-16, the station chime, has no test anywhere; the case it was credited to reads theme, background and label only | **Accepted.** A requirement I had written and then not proved | TC-28: off by default with nothing stored, on shows `Станция гонгі қосулы` in both the label and the title and writes `smetro.sound`, off again renames itself. The audible part stays in the partner test, where ears are the instrument |
 | 9 | NFR-10 is credited to gate check #7, and check #7 never looks at a `<noscript>` block | **Accepted.** This is the same failure class as row 1: a citation pointing at a tool that cannot see the thing | Gate check #13 written. It found a real defect immediately: the landing page's notice was English inside a Kazakh document while the other nine pages were already honest |
-| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 14 rows and the measured strings `314 keys x 3 languages` and `431 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
+| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `314 keys x 3 languages` and `437 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
 
 ## 4. What neither agent found
 
@@ -97,6 +97,29 @@ findings accepted** and acted on (rows 1, 3, 4 and 6 of section 2, all ten rows 
 was right and its conclusion wrong (the `static.js` comment versus a "broken" contact page),
 and row 7 of section 2 kept as a confirmation that asked for no change.
 The four-agent round in section 1 is recorded as a failure rather than tidied away, and the
-three things no agent saw are credited to the red-proofing runs in section 4.
+three things no agent saw are credited to the red-proofing runs in section 4. Neither report
+covers section 6: that round came after both, with no agent in it, and seven exchanges of
+which four were about the assistant's own evidence rather than about the site.
+
+## 6. The round where the claims were the defect
+
+Then I said three things about the site: that it lags a bit, that it looks generated, that
+the clouds are crooked. Seven exchanges came out of that round, E21 to E27 in
+`docs/ai-workflow.md`, and four of them are here because what needed fixing was not a line of
+code but a sentence about one.
+
+| Exchange | The claim | How I checked it | What it cost |
+|---|---|---|---|
+| E21 | A comment in `home.css` stated a frames-per-second figure for the lamp layer | There was no recording behind the number and no way to make one | The comment was deleted, and `tools/perf.cjs` was written before any further optimization sentence was accepted. Every frame figure in this pack now names a file in `docs/evidence/` |
+| E23 | "the descent was 86.6 fps and now measures around 20" | Bisected in one browser instance against the previous commit checked out into a worktree: the lamp animation off gave 26.9, the tunnel tint off 17.9, three repeats of one build 17.7 to 20.4. A later instance of the same build reported 240 | The comparison rule changed. Never two instances, never an adjective, and the frame clock is now named as a property of the instance wherever a figure is printed |
+| E24 | The fix for the day-palette gauge labels, which were unreadable on the black wall | Measured rather than admired: writing the depth onto a fixed element every frame took the descent from 124 fps to 41 to 64 at four times CPU throttle | The assistant's own fix was a regression. It was replaced by a class that changes once, at twelve metres |
+| E25 | "gate check 15 now forbids the brand band" | The control run typed the band with a literal middle dot and watched the gate go red. The real markup, `git show HEAD:index.html` line 204, writes the separators as `&#183;`, which the rule could not see | The guard was rewritten to decode entities and split on separators before it compares tokens, and the control run uses the historical line instead of a paraphrase of it |
+| E27 | "frame 05 and frame 24 are taken at −24 m" | A probe asked the page where it actually was. It had reached scrollY 4090, where the gauge reads −22 m, because the document is still growing 2.6 s after load and `html { scroll-behavior: smooth }` turns a programmatic scroll into an animation | `tools/shots.cjs` now walks the page, scrolls with `behavior: "instant"`, refuses pixels it cannot reach and prints the depth the page reports. The appendix was re-taken and the captions are those readings |
+
+The pattern is worth naming for whoever reads this next. A green gate, a passing suite and a
+captioned screenshot are all claims about the software rather than the software, and three of
+the five above were false while every automated signal stayed green. The check that caught
+them was the same each time: run the command against the previous commit, or ask the page,
+instead of reading the sentence written about it.
 
 Nothing in this file is a quotation. The quotations are in the pages before it.

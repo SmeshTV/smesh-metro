@@ -36,7 +36,7 @@ file, which is described in `docs/ai-workflow.md`.
 | 17 | Publish to free hosting over HTTPS and take screenshots | FR (deployment) | M | doing | iteration 3 |
 | 18 | Partner test with one real visitor | NFR-04, NFR-07 | M | planned | iteration 3 |
 | 19 | Copy review of the Kazakh and Russian station texts by me | NFR-06 | M | planned | iteration 3 |
-| 20 | Reflection of 400-600 words | report | M | planned | iteration 3 |
+| 20 | Reflection of 400-600 words | report | M | done | iteration 4, `docs/reflection.md`, 735 words |
 | 21 | A printed ticket you can keep (share card as an image) | delight | C | cut | see below |
 | 22 | Live visitor counter | feature | C | cut | NFR-01 |
 | 23 | A seventh line for hobbies | content | C | cut | requirements |

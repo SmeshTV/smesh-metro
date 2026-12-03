@@ -84,8 +84,8 @@ chrome --headless=new --no-pdf-header-footer \
 
 It costs the page footer. The page numbers in the earlier draft came from the protocol
 call that now hangs, and Chrome prints no `@page` margin boxes, so the report has no
-numbering, while the evidence document, which is 48 pages and does answer the protocol,
-keeps its own.
+numbering. The evidence document, which carries no screenshots, does answer the same call
+and keeps its numbering.
 
 ## What the code does
 
