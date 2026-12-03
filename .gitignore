@@ -8,8 +8,9 @@ desktop.ini
 .idea/
 *.swp
 
-# the folder the screenshot tool writes into
-shots/
+# the scratch folder the screenshot tool writes into, at the repo root only.
+# docs/evidence/shots holds the report frames and is tracked.
+/shots/
 tmp/
 
 # this site has no build step, so a node_modules folder here would be a mistake
