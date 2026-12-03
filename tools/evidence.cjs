@@ -176,13 +176,20 @@ function build() {
 
   const recs = records(SESSION);
   const humans = humanTurns(recs);
-  const brief = humans[humans.length - 1];
+  const latest = humans[humans.length - 1];
+  /* The heading of this section promises the assignment, so the turn quoted under
+     it has to be the one that sent the assignment. Taking the last human turn was
+     a caption describing the wrong picture: in a session that has been continued,
+     the last turn is whatever was complained about most recently. The turn is
+     therefore chosen by what it says, and the sentence that opened the current
+     round is quoted as its own exchange under it. */
+  const brief = humans.find((h) => /метро|экскурс|сызы/i.test(h.text)) || latest;
   if (brief) {
-    const until = null;
+    const until = brief === latest ? null : latest.at;
     const acts = actionLog(recs, brief.at, until);
     blocks.push('\n## X1. The assignment as it was sent\n');
     blocks.push('Session transcript `' + path.basename(SESSION) + '`, human turn ' +
-      humans.length + ' of ' + humans.length + ', ' + brief.at + '.\n');
+      (humans.indexOf(brief) + 1) + ' of ' + humans.length + ', ' + brief.at + '.\n');
     blocks.push('**Prompt, verbatim, spelling included:**\n' + fence(brief.text.trim()) + '\n');
     if (/附件引用/.test(brief.text)) {
       blocks.push('The two lines at the end of that block are the harness listing the attached ' +
@@ -196,6 +203,16 @@ function build() {
     acts.forEach((a) => { counts[a.name] = (counts[a.name] || 0) + 1; });
     blocks.push('Whole reply by tool: ' + Object.entries(counts).map(([k, v]) => '`' + k + '` x' + v).join(', ') +
       ', ' + acts.length + ' distinct calls in total.\n');
+    if (brief !== latest) {
+      const round = actionLog(recs, latest.at, null);
+      blocks.push('\n## X1b. The sentence that opened the next round\n');
+      blocks.push('Same transcript, human turn ' + (humans.indexOf(latest) + 1) + ' of ' +
+        humans.length + ', ' + latest.at + '.\n');
+      blocks.push('**Prompt, verbatim, spelling included:**\n' + fence(latest.text.trim()) + '\n');
+      blocks.push('**Response.** Again there is no chat reply to quote: ' + round.length +
+        ' distinct tool calls follow it, the first forty in order.\n');
+      blocks.push(fence(round.slice(0, 40).map((a, i) => String(i + 1).padStart(3) + '. ' + a.name + '  ' + a.what).join('\n')) + '\n');
+    }
   } else {
     blocks.push('\n## X1. The assignment as it was sent\n\nNo session transcript was supplied, ' +
       'so this exchange is not evidenced here. Run with `--session=<path to the session .jsonl>`.\n');
