@@ -290,3 +290,33 @@ main { min-height: 60vh; }
   .iconbtn { width: 32px; height: 32px; }
   .iconbtn svg { width: 15px; height: 15px; }
 }
+
+/* NFR-11, the half-uploaded release. If no locale file can be read, every label
+   built from a dictionary key would print that key at the visitor, so those
+   parts are switched off and one Kazakh sentence says what happened. The text
+   written into the HTML stays, which is why the site is still readable. */
+html[data-nodict] #heroCount,
+html[data-nodict] .map-shell__top .chip,
+html[data-nodict] .map-wrap,
+html[data-nodict] #board,
+html[data-nodict] #lines,
+html[data-nodict] #strip,
+html[data-nodict] #card,
+html[data-nodict] #lv,
+html[data-nodict] #lineKicker,
+html[data-nodict] #ledV,
+html[data-nodict] #pos,
+html[data-nodict] #hint,
+html[data-nodict] #reducedNote,
+html[data-nodict] #plist,
+html[data-nodict] #cform,
+html[data-nodict] .langs,
+html[data-nodict] #ticket { display: none; }
+.faultnote {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--red, #e2453c);
+  background: rgba(226, 69, 60, 0.08);
+  font-size: 15px;
+  line-height: 1.5;
+}

@@ -62,7 +62,13 @@ export function lang() {
 export function t(key, params) {
   let s = dict[key];
   if (s === undefined) s = base[key];
-  if (s === undefined) return key;
+  if (s === undefined) {
+    /* Nothing readable at all: the honest answer is silence, so the caller keeps
+       the words written into its own markup and base.css hides the parts that
+       are built from keys. A key name is only useful to me, and a release with
+       no dictionary is exactly when it must not reach a visitor's eyes. */
+    return degraded() ? '' : key;
+  }
   if (Array.isArray(s)) return s;
   if (!params) return s;
   return s.replace(/\{(\w+)\}/g, (m, k) => (params[k] === undefined ? m : String(params[k])));
@@ -79,22 +85,24 @@ export function has(key) {
 }
 
 function translateNode(root) {
+  /* An empty value means "no dictionary was readable", never "say nothing":
+     the text already in the markup is the fallback, so it is left alone. */
   const scope = root || document;
   scope.querySelectorAll('[data-i18n]').forEach((el) => {
     const v = t(el.dataset.i18n);
-    if (typeof v === 'string') el.textContent = v;
+    if (typeof v === 'string' && v) el.textContent = v;
   });
   scope.querySelectorAll('[data-i18n-aria]').forEach((el) => {
     const v = t(el.dataset.i18nAria);
-    if (typeof v === 'string') el.setAttribute('aria-label', v);
+    if (typeof v === 'string' && v) el.setAttribute('aria-label', v);
   });
   scope.querySelectorAll('[data-i18n-ph]').forEach((el) => {
     const v = t(el.dataset.i18nPh);
-    if (typeof v === 'string') el.placeholder = v;
+    if (typeof v === 'string' && v) el.placeholder = v;
   });
   scope.querySelectorAll('[data-i18n-title]').forEach((el) => {
     const v = t(el.dataset.i18nTitle);
-    if (typeof v === 'string') el.title = v;
+    if (typeof v === 'string' && v) el.title = v;
   });
 }
 
@@ -109,18 +117,56 @@ export function applyChrome() {
     const v = t(descKey);
     if (typeof v === 'string') desc.setAttribute('content', v);
   }
-  root.setAttribute('lang', current === 'kk' ? 'kk' : current);
+  root.setAttribute('lang', degraded() ? 'kk' : current);
   const og = document.querySelector('meta[property="og:locale"]');
   if (og) og.setAttribute('content', current);
   translateNode(document);
 }
 
+/* With no dictionary readable at all, the only words this site has are the ones
+   written into the HTML. Everything generated from a key would print that key at
+   the visitor, so the failure announces itself once in Kazakh - the language of
+   the markup - and the generated parts are hidden by the data-nodict attribute
+   that base.css switches on. */
+function announce() {
+  if (document.getElementById('nodictNote')) return;
+  const host = document.getElementById('main') || document.body;
+  const p = document.createElement('p');
+  p.id = 'nodictNote';
+  p.className = 'faultnote';
+  p.textContent = 'Тіл файлдарын жүктеу мүмкін болмады: беттегі мәтін қазақша күйінде тұр, ал сөздіктерден жасалатын бөлімдер мен тіл ауыстыру уақытша өшірілген.';
+  host.insertBefore(p, host.firstChild);
+}
+
+export function degraded() {
+  return !Object.keys(dict).length && !Object.keys(base).length;
+}
+
 export async function setLang(code, opts) {
   const next = LANGS.some((l) => l.code === code) ? code : FALLBACK;
-  if (next !== 'en') {
-    base = base && Object.keys(base).length ? base : await fetchDict(FALLBACK);
+  /* A locale file that cannot be read must not take the page down with it. The
+     markup already carries Kazakh text, so the honest fallback is to leave the
+     words exactly where the file has them, say so once in the console, and let
+     the rest of the boot finish. A half-uploaded release then degrades to one
+     language instead of printing dictionary key names at the visitor, which is
+     the failure mode the hosting checklist is written against. */
+  try {
+    if (next !== 'en') {
+      base = base && Object.keys(base).length ? base : await fetchDict(FALLBACK);
+    }
+    dict = await fetchDict(next);
+  } catch (e) {
+    console.warn('locale "' + next + '" did not load: the page keeps its built-in text', e);
+    if (Object.keys(dict).length) {
+      /* the previous language is still readable, so stay in it */
+      return current;
+    }
+    document.documentElement.setAttribute('lang', 'kk');
+    document.documentElement.setAttribute('data-nodict', '1');
+    announce();
+    document.dispatchEvent(new CustomEvent('sm:lang', { detail: { lang: 'kk', degraded: true } }));
+    return 'kk';
   }
-  dict = await fetchDict(next);
   current = next;
   write(LS.lang, next);
   applyChrome();
