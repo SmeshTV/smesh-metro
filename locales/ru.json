@@ -14,6 +14,7 @@
   "ui.listView": "Списком",
   "ui.rideView": "Как в поезде",
   "ui.transfer": "Переход на линию",
+  "ui.nextLine": "Следующая линия",
   "ui.transfers": "Пересадки",
   "ui.here": "Вы здесь",
   "ui.of": "Станция {a} из {b}",

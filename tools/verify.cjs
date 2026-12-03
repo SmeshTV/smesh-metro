@@ -143,12 +143,28 @@ const CASES = [
     clean: true
   },
   {
-    id: 'TC-10', req: 'FR-10', page: '/projects.html', name: 'the last station turns the next button into the line switcher',
+    id: 'TC-10', req: 'FR-10', page: '/projects.html', name: 'the terminus hands the visitor to the next line',
+    /* the button navigates, which destroys the page the probe is running in, so
+       the measurement is taken in a second evaluation after the arrival */
     probe: `document.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
       await new Promise(r => setTimeout(r, 2900));
       const next = document.getElementById('nextBtn');
-      return { no: document.querySelector('#card .nameplate__no').textContent, label: next.querySelector('.lbl').textContent, disabled: next.disabled, transfers: document.querySelectorAll('#card .tchip').length };`,
-    pass: (v) => v.no === '8' && v.label.length > 2,
+      sessionStorage.setItem('tc10', JSON.stringify({
+        no: document.querySelector('#card .nameplate__no').textContent,
+        label: next.querySelector('.lbl').textContent,
+        disabled: next.disabled
+      }));
+      next.click();
+      return true;`,
+    reload: true,
+    then: `const before = JSON.parse(sessionStorage.getItem('tc10') || '{}');
+      sessionStorage.removeItem('tc10');
+      return Object.assign(before, {
+        path: location.pathname.split('/').pop(),
+        no2: document.querySelector('#card .nameplate__no').textContent,
+        kicker: document.getElementById('lineKicker').textContent
+      });`,
+    pass: (v) => v.no === '8' && v.disabled === false && v.path === 'experience.html' && v.no2 === '1',
     clean: true
   },
   {
@@ -276,6 +292,36 @@ const CASES = [
     then: `const stops = [...document.querySelectorAll('#ticket .ticket__stop:not(.ticket__clear)')].map(b => b.textContent.trim());
       return { stops, hidden: document.getElementById('ticket').hidden, bar: document.querySelector('#ticket .ticket__bar rect').getAttribute('width') };`,
     pass: (v) => v.hidden === false && v.stops.length === 2 && v.stops.every((s) => s.length > 2 && !/^station\./.test(s)) && Number(v.bar) > 10,
+    clean: true
+  },
+  {
+    id: 'TC-23', req: 'FR-14', page: '/projects.html', width: 390, height: 844, mobile: true, name: 'a swipe along the carriage moves one station',
+    probe: `const stage = document.getElementById('stage');
+      const touch = (x) => new Touch({ identifier: 1, target: stage, clientX: x, clientY: 400 });
+      const before = document.querySelector('#card .nameplate__no').textContent;
+      stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, changedTouches: [touch(300)] }));
+      stage.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [touch(170)] }));
+      await new Promise(r => setTimeout(r, 2700));
+      const after = document.querySelector('#card .nameplate__no').textContent;
+      const back = () => {
+        stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, changedTouches: [touch(120)] }));
+        stage.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [touch(290)] }));
+      };
+      back();
+      await new Promise(r => setTimeout(r, 2700));
+      return { before, after, back: document.querySelector('#card .nameplate__no').textContent };`,
+    pass: (v) => v.before === '1' && v.after === '2' && v.back === '1',
+    clean: true
+  },
+  {
+    id: 'TC-24', req: 'NFR-08', page: '/projects.html', name: 'a tiny swipe is ignored so scrolling still works',
+    probe: `const stage = document.getElementById('stage');
+      const touch = (x) => new Touch({ identifier: 2, target: stage, clientX: x, clientY: 400 });
+      stage.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, changedTouches: [touch(300)] }));
+      stage.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [touch(270)] }));
+      await new Promise(r => setTimeout(r, 900));
+      return { no: document.querySelector('#card .nameplate__no').textContent, hash: location.hash };`,
+    pass: (v) => v.no === '1' && v.hash !== '#L3-02',
     clean: true
   }
 ];

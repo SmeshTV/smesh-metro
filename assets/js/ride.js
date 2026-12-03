@@ -233,8 +233,11 @@ function renderCard() {
   pos.textContent = i18n.t('ui.of', { a: idx + 1, b: LINE.stations.length });
   prevBtn.disabled = idx === 0;
   const last = idx === LINE.stations.length - 1;
-  nextBtn.disabled = last;
-  nextBtn.querySelector('.lbl').textContent = last ? i18n.t('ui.transfers') : i18n.t('ui.next');
+  /* At the terminus the same button hands the visitor to the next line, so it
+     stays enabled and says what it will do. Disabling it with a label that
+     promises a transfer is how the tour used to end with a dead control. */
+  nextBtn.disabled = false;
+  nextBtn.querySelector('.lbl').textContent = last ? i18n.t('ui.nextLine') : i18n.t('ui.next');
   ledV.textContent = s.name || i18n.t('station.' + s.id + '.name');
   ledK.textContent = i18n.t('ui.here');
   updateStrip();

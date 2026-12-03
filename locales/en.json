@@ -14,6 +14,7 @@
   "ui.listView": "List view",
   "ui.rideView": "Ride view",
   "ui.transfer": "Change to line",
+  "ui.nextLine": "Next line",
   "ui.transfers": "Interchanges",
   "ui.here": "You are here",
   "ui.of": "Station {a} of {b}",
