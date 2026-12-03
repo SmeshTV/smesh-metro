@@ -1,0 +1,201 @@
+# Design
+
+## 1. The idea in one paragraph
+
+A personal website is normally a list: here are my schools, here are my projects, here
+is my e-mail. I wanted the opposite, a place where the structure *is* the argument. A
+metro network is the map a city makes of itself, so my student life became one: six
+lines, twenty-six stations, one hub where everything changes into everything else. You
+do not read it, you ride it. The doors close, the tunnel moves, the announcement names
+the next station, and the platform card tells you what happened there.
+
+Three constraints made the design: it has to be honest about what I have actually done,
+it has to work on free hosting without a build step, and it has to be complete in
+Kazakh, Russian and English.
+
+## 2. Sitemap
+
+The editable version is `docs/diagrams/sitemap.mmd`.
+
+```
+                    index.html  (the descent: street -> entrance -> escalator -> tunnel -> concourse)
+                        |
+            +-----------+------------+
+            |   the network map      |  departures board, line cards
+            +-----------+------------+
+     |     |      |      |      |      |
+   L1     L2     L3     L4     L5     L6      one page per line, each a ride
+education courses projects experience life future
+     |     |      |      |      |      |
+     +-----+------+--+---+------+------ +----> contact.html
+                        |                        privacy.html
+                     404.html  <---------------- any unknown address
+```
+
+KBTU is the hub: it is the only station that appears on the map with five interchanges,
+and every line passes through x=620 where the two transfer walkways are drawn.
+
+## 3. Wireframes
+
+### 3.1 Landing page, one screen at a time
+
+```
++--------------------------------------------------------------+
+|  (M) SMESH METRO        HOME L1 L2 L3 L4 L5 L6  KZ RU EN  (n) |
+|                                                                |
+|          ST. ARMAN                          +----------------+ |
+|          NURMAKHANBETOV                     | depth gauge    | |
+|          [enter the station]                | 0 m            | |
+|                                             | street         | |
+|                 the pavilion glows          +----------------+ |
++--------------------------------------------------------------+
+      (scroll)
++--------------------------------------------------------------+
+|            escalator well, treads moving, handrails           |
+|              -8 m   descending                                 |
++--------------------------------------------------------------+
++--------------------------------------------------------------+
+|            tunnel: lights rushing past, -16 m                 |
++--------------------------------------------------------------+
++--------------------------------------------------------------+
+|   concourse: tiled wall, lamp row, coloured frieze  -24 m     |
+|  +--------------------------------------------------------+   |
+|  |            THE NETWORK MAP  (26 stations, 6 lines)     |   |
+|  +--------------------------------------------------------+   |
+|  LINE  TERMINUS        STOPS   DESTINATION                    |
+|   1    schools          4      [ed][uc][at][kb]               |
+|   3    projects         8      [bu][ch][fo]                   |
+|  +---- line cards, six of them, each with its rail ----+     |
++--------------------------------------------------------------+
+```
+
+### 3.2 A line page
+
+```
++--------------------------------------------------------------+
+| header                                                        |
++--------------------------------------------------------------+
+|  L3 01  Study Planner            [KBTU]  next: Courses        |  LED strip
++--------------------------------------------------------------+
+|            .                                      .          |
+|         carriage window: tunnel rings, floor, rails           |
+|                                                                |
+|            +----------------------------------+  [][][][]  <- doors
+|            |  01  Study Planner               |
+|            |  (chip) live  (chip) in progress |
+|            |  body text about the project     |
+|            |  - bullet                         |
+|            |  - bullet                         |
+|            |  [open repository]  stack: ...    |
+|            |  transfers: L1 L4                 |
+|            +----------------------------------+              |
+|                                                                |
+|   1---2---3---(4)---5---6---7---8   <- strip map, train glyph |
+|  [ <- prev ]   8 stations, 1st    [ next > ]                  |
+|  hint: arrow keys travel the line                             |
++--------------------------------------------------------------+
+      |  list view button
+      v
++--------------------------------------------------------------+
+| L3-01  Study Planner        body text...        [live]        |
+| L3-02  ...                                                   |
++--------------------------------------------------------------+
+```
+
+Wireframes were drawn as boxes on paper first, then built directly in HTML. Nothing in
+the final pages is a screenshot of a mockup: the box layout above is the layout.
+
+## 4. Visual system
+
+| Token | Day | Night | Used for |
+|-------|-----|-------|----------|
+| `--bg` | `#f3f0e9` | `#06080d` | page, concrete and paper |
+| `--ink` | near black | near white | text |
+| `--tile` | `#16202e` | `#16202e` | the platform wall |
+| `--tunnel` | `#05070b` | `#05070b` | the well and the tunnel |
+| `--lc` | line colour | lightened line colour | the accent of the current line |
+| `--lc-soft` | 14% line colour | same | card borders, glows |
+
+Line colours: L1 `#e2453c`, L2 `#1f6feb`, L3 `#12a05a`, L4 `#e08a1e`, L5 `#7b52d8`,
+L6 `#6b7684`. Every line page re-declares `--lc`, which is why one stylesheet serves
+six pages.
+
+Typography: Unbounded 700 for the display type and the nameplates, Manrope 400/600/800
+for everything readable. Both carry Cyrillic and Cyrillic-Ext subsets, which is what
+makes the Kazakh letters `ә ғ қ ң ө ұ ү һ` render from one font file instead of falling
+back to a system font mid-word.
+
+Motion: doors 620 ms, travel 1000 ms, opening 620 ms, the strip fill 700 ms, all easing
+from one `--ease` variable. The descent is driven by a single `--p` number written once
+per frame, so every layer in it is a CSS expression of the same progress instead of four
+scroll listeners.
+
+## 5. Decisions and what they cost
+
+### D1. Plain files instead of a framework build
+
+**Chosen:** HTML at the repository root, ES modules, hand-written CSS, inline SVG.
+**Rejected alternatives:** the original plan of generating the site with Bolt.new and
+React plus Vite; Next.js; Astro.
+**Why:** the site must be uploaded to free shared hosting where the deployed artifact is
+literally this folder. A build step means the person grading it either trusts a bundle
+they cannot read or has to run `npm install` first. It also means my own explanation of
+the code is honest: every line in the repository is a line I can talk about.
+**What it cost:** no component reuse, so the header is repeated in ten HTML files and a
+change to the chrome has to be applied ten times with care. No router, so the "next line"
+logic is a plain assignment to `location.href`. No CSS scoping, so class names carry a
+prefix convention instead.
+
+### D2. Three complete dictionaries as JSON, English as the fallback base
+
+**Chosen:** `locales/{kk,ru,en}.json` with flat keys, fetched at runtime; English
+doubles as the fallback so a missing Kazakh key shows English rather than a key name.
+**Rejected alternatives:** three separate HTML files per page; a headless CMS; putting
+the text in the markup with `data-` attributes.
+**Why:** content and structure stay apart, which is what makes the parity checks
+possible. A missing translation becomes a machine-detectable defect instead of a visual
+one. Three separate page sets would have meant thirty files and guaranteed drift.
+**What it cost:** the copy is not visible in the HTML, so the first paint needs a
+synchronous script that restores the saved language before rendering, and the pages carry
+a Kazakh fallback in the markup so a visitor without JavaScript still sees one language.
+It also cost a real bug: the initial language detection did not fire the change event, so
+widgets that build their own labels rendered raw keys until the visitor touched anything.
+
+### D3. The strip map drawn in measured pixels
+
+**Chosen:** measure the container, draw the SVG at that width, redraw on resize.
+**Rejected alternative:** a fixed `viewBox="0 0 1000 78"` that scales.
+**Why:** a scaled drawing keeps its proportions and loses its legibility. At 390 px the
+station numbers became unreadable specks. Text should not scale with the geometry.
+**What it cost:** the drawing depends on layout, so it needs a debounced resize handler
+and cannot be built before the element has a width. That is one more state to keep
+consistent, and it is why `updateStrip()` and `buildStrip()` are separate functions.
+
+### D4. No backend for the contact form
+
+**Chosen:** validate in the page, then compose a `mailto:` and copy the text.
+**Rejected alternatives:** a PHP mail script, a third-party form endpoint, Supabase.
+**Why:** free hosting blocks outbound mail, and a third-party endpoint would contradict
+the privacy page. A form that says "sent" while nothing is sent is a lie in an interface.
+**What it cost:** the visitor needs a configured mail client for the first path to work,
+so the clipboard copy exists as the second one. There is an 8 second cooldown but no real
+rate limiting, which is written plainly on the page instead of being claimed as spam
+protection.
+
+### D5. Visitor state in localStorage, no accounts
+
+**Chosen:** four keys, no login.
+**Rejected alternative:** a Supabase-backed "progress" of the network.
+**Why:** a login for a portfolio site collects identifiers to solve a problem nobody has,
+and it would make the privacy page untrue.
+**What it cost:** the ridden-stations record cannot cross devices. That is acceptable and
+documented.
+
+## 6. Open questions
+
+The depth gauge ends at `-24 m`, which is invented for the feeling of the descent rather
+than a real station depth. If I keep the site after grading, either the number becomes
+defensible or the label stops pretending to be a measurement. The station count is also a
+content decision I want to revisit: twenty-six stations is honest, but line two carries
+course groups rather than individual courses, and a future version could give each real
+course its own stop.

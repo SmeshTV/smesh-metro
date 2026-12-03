@@ -1,0 +1,74 @@
+%% SMESH METRO - components
+%% One static site, no server, no build step. Arrows are load-time imports.
+%% Render: npx @mermaid-js/mermaid-cli -i docs/diagrams/components.mmd -t docs/diagrams/components.svg
+flowchart LR
+  subgraph HOSTS["Ten HTML pages, plain files at the repository root"]
+    IDX["index.html<br/>loads home.js"]
+    LINEP["6 line pages<br/>each loads ride.js"]
+    CONTACTP["contact.html<br/>loads contact.js"]
+    QUIET["privacy.html, 404.html<br/>load static.js"]
+  end
+
+  subgraph CORE["assets/js - ES modules, no dependencies"]
+    DATA["data.js<br/>structure: LINES, WALKWAYS,<br/>LANGS, MAP_VIEW, lookups"]
+    I18N["i18n.js<br/>dictionary, language,<br/>theme, ridden, sound"]
+    CHROME["chrome.js<br/>boot, langs, theme button,<br/>ticket strip, chime, accent"]
+    MAP["map.js<br/>buildMap, shortName"]
+    RIDE["ride.js<br/>goTo, renderCard,<br/>strip map, list view"]
+    HOME["home.js<br/>the descent, the board"]
+    CONTACT["contact.js<br/>validate, mailto, copy"]
+    STATIC["static.js<br/>shared boot for the rooms<br/>without a line"]
+  end
+
+  subgraph STYLE["assets/css + assets/fonts"]
+    BASE["base.css<br/>tokens, header, footer, ticket"]
+    RIDEC["ride.css + pages.css"]
+    HOMEC["home.css<br/>descent, concourse"]
+    FONTS["fonts.css + two woff2 subsets<br/>Unbounded, Manrope"]
+  end
+
+  subgraph CONTENT["locales"]
+    KK["kk.json"]
+    RU["ru.json"]
+    EN["en.json<br/>also the fallback"]
+  end
+
+  LS[("localStorage<br/>smetro.lang / theme /<br/>ridden / sound")]
+  MAIL["The visitor's own mail client"]
+  HOST["InfinityFree static hosting<br/>HTTPS, no PHP form mail"]
+
+  IDX --> HOME
+  LINEP --> RIDE
+  CONTACTP --> CONTACT
+  QUIET --> STATIC
+  CONTACT --> |"form submit: mailto: + clipboard"| MAIL
+
+  HOME --> CHROME
+  HOME --> I18N
+  HOME --> DATA
+  HOME --> MAP
+  MAP --> I18N
+  MAP --> DATA
+  RIDE --> CHROME
+  RIDE --> I18N
+  RIDE --> DATA
+  STATIC --> CHROME
+  STATIC --> I18N
+  CHROME --> I18N
+  CHROME --> DATA
+  I18N --> DATA
+  I18N --> |"fetch at boot"| KK
+  I18N --> |"fetch at boot"| RU
+  I18N --> |"fetch at boot"| EN
+  I18N <--> LS
+
+  BASE --> IDX
+  RIDEC --> LINEP
+  HOMEC --> IDX
+  FONTS --> BASE
+  HOST --> |"serves the same files"| IDX
+
+  classDef store fill:#16202e,stroke:#63a4ff,color:#f3f0e9;
+  classDef ext fill:none,stroke:#6b7684,stroke-dasharray:4 4,color:#f3f0e9;
+  class LS store;
+  class MAIL,HOST ext;

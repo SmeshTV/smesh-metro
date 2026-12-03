@@ -1,0 +1,52 @@
+%% SMESH METRO - what happens between two stations
+%% Mirrors goTo() and renderCard() in assets/js/ride.js, step for step.
+%% Render: npx @mermaid-js/mermaid-cli -i docs/diagrams/sequence-ride.mmd -o docs/evidence/sequence-ride.svg
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant K as window (keydown / click / touch)
+  participant R as ride.js
+  participant D as data.js
+  participant I as i18n.js
+  participant S as localStorage
+  participant C as chrome.js
+
+  V->>K: presses ArrowRight
+  K->>R: goTo(idx + 1)
+  R->>R: busy = true, calm = reduced()
+
+  alt the system asks for less motion
+    R->>R: idx = target, renderCard() immediately
+  else normal motion
+    R->>R: stage.dataset.doors = "shutting"
+    R-->>V: the doors close for 620 ms
+    R->>R: stage.dataset.doors = "closed"
+    R->>I: t("station.L3-05.name"), t("ui.next")
+    I-->>R: the next station named in the current language
+    R->>R: the LED text flips, dataset.move = "yes", --speed set
+    R-->>V: the tunnel moves for 1000 ms
+    R->>R: dataset.move = "no", idx = target
+    R->>D: LINE.stations[idx]
+    D-->>R: id, icon, kind, state, transfers, repo, stack
+    R->>I: t() for the card title, chips, bullets, link labels
+    R->>R: renderCard() replaces the carriage interior
+    R->>R: updateStrip() moves the train glyph
+  end
+
+  R->>I: markRidden(station.id)
+  I->>S: setItem("smetro.ridden", [...ids])
+  I-->>V: document dispatches sm:ridden
+  C->>I: ridden()
+  I->>S: getItem("smetro.ridden")
+  S-->>I: ids
+  I-->>C: station ids
+  C-->>V: renderTicket() repaints the ticket strip
+  R->>R: history.replaceState(null, "", "#L3-05")
+  R->>C: chime("arrive")
+  C->>I: soundWanted()
+  I-->>C: only on WebAudio if the switch is on
+  C-->>V: a two-tone bell
+  R->>R: dataset.doors = "open", wait 620 ms, then "idle"
+  R->>R: busy = false
+
+  Note over R,S: Nothing in this sequence opens a network request.<br/>The only storage write goes to localStorage on this device.

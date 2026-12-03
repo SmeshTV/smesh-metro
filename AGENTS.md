@@ -63,8 +63,17 @@ node tools/check.cjs
 That gate checks locale key parity, list lengths, empty or untranslated copy,
 every `data-i18n` and `i18n.t()` key, every internal link and asset, alt text and
 aria labels, `lang`, charset and description on each page, secrets and external
-runtime requests, published private data, and the 2 MB size budget of the free
-hosting plan. It must print `ALL CHECKS PASSED`.
+runtime requests, published private data, the 2 MB size budget of the free hosting
+plan, and the shape of each document: one `</body>`, one `</html>`, no duplicate
+`id`, one `<main>`, one `<h1>`. It must print `ALL CHECKS PASSED`.
+
+Then run the browser suite against a local server and keep the recorded output,
+because the gate cannot see what only happens at runtime:
+
+```
+node tools/verify.cjs            # 26 cases, writes docs/evidence/verify.json
+node tools/verify.cjs --only=TC-08
+```
 
 Then look at the pages in a real browser at desktop width and at 390 px, in both
 themes, and check the browser console for errors. A passing gate is not a visual

@@ -1,0 +1,159 @@
+%% SMESH METRO - object model
+%% The site is written without classes, so this diagram describes the shapes the
+%% modules pass to each other and the functions that own them. It is the document
+%% an editor reads, not a UML class hierarchy the code instantiates.
+%% Render: npx @mermaid-js/mermaid-cli -i docs/diagrams/classes.mmd -t docs/diagrams/classes.svg
+classDiagram
+  class Line {
+    +String id
+    +String color
+    +String colorDark
+    +String page
+    +Station[] stations
+    +Boolean building
+  }
+
+  class Station {
+    +String id
+    +Number x
+    +Number y
+    +String icon
+    +String kind
+    +String state
+    +String[] transfers
+    +String repo
+    +String[] stack
+    +Boolean ghost
+  }
+
+  class Walkway {
+    +Number x
+    +Number y1
+    +Number y2
+  }
+
+  class Lang {
+    +String code
+    +String short
+    +String label
+  }
+
+  class DataModule {
+    <<module>>
+    +LINES Line[]
+    +WALKWAYS Walkway[]
+    +LANGS Lang[]
+    +MAP_VIEW mapView
+    +lineById(id) Line
+    +stationById(id) Found
+    +stationIndex(line, id) Number
+  }
+
+  class I18nModule {
+    <<module>>
+    -dict Object
+    +LS keys
+    +detect() String
+    +lang() String
+    +t(key, params) String
+    +tlist(key) String[]
+    +has(key) Boolean
+    +applyChrome() void
+    +setLang(code) Promise
+    +onLang(fn) void
+    +ridden() String[]
+    +markRidden(id) void
+    +clearRidden() void
+    +theme() String
+    +setTheme(value) void
+    +toggleTheme() void
+    +soundWanted() Boolean
+    +setSound(on) void
+    +localeUrl(code) String
+    +init() Promise
+  }
+
+  class ChromeModule {
+    <<module>>
+    +boot(opts) void
+    +setAccent(lineId) void
+    +renderTicket() void
+    +chime(kind) void
+    +reduced() Boolean
+    +hexToRgba(hex, a) String
+    +escapeHtml(s) String
+    +lineStationName(id) String
+  }
+
+  class MapModule {
+    <<module>>
+    +buildMap(svg, opts) void
+    +shortName(id) String
+  }
+
+  class RideModule {
+    <<module>>
+    -idx Number
+    -busy Boolean
+    -D timings
+    +goTo(target) Promise
+    +renderCard() void
+    +buildStrip() void
+    +updateStrip() void
+    +buildList() void
+    +setView(v) void
+    +setHash() void
+  }
+
+  class HomeModule {
+    <<module>>
+    +lineTitle(page) String
+    +wireDescent() void
+    +wireEnter() void
+    +wireHero() void
+    +totalStations() Number
+    +flap(text) void
+    +buildBoard() void
+    +buildCards() void
+    +wireMap() void
+  }
+
+  class ContactModule {
+    <<module>>
+    -TO String
+    -COOLDOWN Number
+    +validate() Fields
+    +subject(v) String
+    +body(v) String
+  }
+
+  class Found {
+    <<tuple>>
+    +Station station
+    +Line line
+  }
+
+  class Fields {
+    <<record>>
+    +String name
+    +String mail
+    +String msg
+  }
+
+  Line "1" --> "2..8" Station : stops in order
+  DataModule o-- Line
+  DataModule o-- Walkway
+  DataModule o-- Lang
+  DataModule --> Found : stationById
+  RideModule --> DataModule : reads the line
+  RideModule --> I18nModule : all visible text
+  RideModule --> ChromeModule : chime, reduced
+  MapModule --> DataModule : coordinates
+  MapModule --> I18nModule : station names
+  HomeModule --> ChromeModule : boot
+  HomeModule --> MapModule : buildMap
+  ChromeModule --> I18nModule : dictionary and state
+  ContactModule --> I18nModule : validation messages
+  ContactModule ..> Fields : produces
+  Station <.. I18nModule : keys station.ID.name
+  Line <.. I18nModule : keys nav.L1..L6

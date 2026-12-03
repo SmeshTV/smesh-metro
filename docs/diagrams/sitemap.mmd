@@ -1,0 +1,37 @@
+%% SMESH METRO - sitemap
+%% Editable source for section 2 of docs/design.md.
+%% Render: npx @mermaid-js/mermaid-cli -i docs/diagrams/sitemap.mmd -t docs/diagrams/sitemap.svg
+flowchart TD
+  STREET["Street level<br/>index.html"] -->|"enter the station"| DESCENT["Descent<br/>escalator, tunnel, concourse"]
+  DESCENT --> MAP["The network map<br/>6 lines, 26 stations"]
+
+  MAP --> L1["L1 Education<br/>education.html<br/>4 stations"]
+  MAP --> L2["L2 Courses<br/>courses.html<br/>6 stations"]
+  MAP --> L3["L3 Projects<br/>projects.html<br/>8 stations"]
+  MAP --> L4["L4 Experience<br/>experience.html<br/>4 stations"]
+  MAP --> L5["L5 Life<br/>life.html<br/>2 stations"]
+  MAP --> L6["L6 Future<br/>future.html<br/>2 stations, under construction"]
+
+  L1 <-->|"interchange"| HUB{{"KBTU<br/>the hub"}}
+  HUB <--> L2
+  HUB <--> L3
+  HUB <--> L4
+  HUB <--> L5
+  HUB <--> L6
+
+  MAP --> CONTACT["contact.html<br/>the ticket office"]
+  MAP --> PRIVACY["privacy.html<br/>the notice board"]
+  MAP -.->|"unknown address"| E404["404.html<br/>wrong station"]
+
+  L1 -->|"terminus"| L2
+  L2 -->|"terminus"| L3
+  L3 -->|"terminus"| L4
+  L4 -->|"terminus"| L5
+  L5 -->|"terminus"| L6
+
+  classDef page fill:#16202e,stroke:#e2453c,color:#f3f0e9;
+  classDef hub fill:#e2453c,stroke:#f3f0e9,color:#fff,font-weight:bold;
+  classDef off stroke-dasharray: 4 4;
+  class STREET,DESCENT,MAP,CONTACT,PRIVACY page;
+  class HUB hub;
+  class E404 off;

@@ -1,0 +1,68 @@
+@startuml SMESH METRO - use cases
+' Editable source for the use-case view of the site.
+' Render locally: java -jar plantuml.jar docs/diagrams/use-cases.puml
+' Or paste into https://www.plantuml.com/plantuml (this file is the source of truth).
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Visitor\n(prospective employer)" as Employer
+actor "Visitor\n(KBTU coursemate)" as Classmate
+actor "Lecturer\nas evaluator" as Teacher
+actor "Me\nas maintainer" as Author
+
+rectangle "Smesh Metro" {
+  usecase "UC1 Descend from street level\nto the concourse" as UC1
+  usecase "UC2 Choose a language\n(kk / ru / en)" as UC2
+  usecase "UC3 Ride a line\nstation by station" as UC3
+  usecase "UC4 Jump to a named station" as UC4
+  usecase "UC5 Transfer at the hub" as UC5
+  usecase "UC6 Read the full text\nwithout animation" as UC6
+  usecase "UC7 Collect ridden stations\non the ticket" as UC7
+  usecase "UC8 Switch to night palette" as UC8
+  usecase "UC9 Compose a message\nto me" as UC9
+  usecase "UC10 Read what is stored\nand how AI was used" as UC10
+  usecase "UC11 Run the quality gate\nand the browser suite" as UC11
+  usecase "UC12 Deploy to free hosting" as UC12
+
+  usecase "UC3.1 Close and open doors" as UC31
+  usecase "UC3.2 Hear the chime" as UC32
+  usecase "UC3.3 Travel with arrow keys\nor a swipe" as UC33
+}
+
+Employer --> UC1
+Employer --> UC3
+Employer --> UC9
+Employer --> UC10
+Classmate --> UC2
+Classmate --> UC4
+Classmate --> UC5
+Classmate --> UC7
+Teacher --> UC2
+Teacher --> UC6
+Teacher --> UC10
+Teacher --> UC4
+Author --> UC11
+Author --> UC12
+Author --> UC8
+
+UC3 ..> UC31 : <<include>>
+UC3 ..> UC33 : <<include>>
+UC3 ..> UC32 : <<extend>>\nonly when sound is on
+UC6 ..> UC3 : <<extend>>
+UC4 ..> UC3 : <<include>>
+UC7 ..> UC4 : <<extend>>
+
+note bottom of UC10
+  UC10 exists because the brief asks for a
+  privacy statement, and because a site about
+  a real person has to say what it publishes.
+end note
+
+note right of UC9
+  No server: the form builds a mailto:
+  and a clipboard copy.
+end note
+
+@enduml
