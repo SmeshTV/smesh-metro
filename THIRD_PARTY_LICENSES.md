@@ -16,7 +16,7 @@ visit never sends a request to another domain.
   [google/fonts/ofl/manrope](https://github.com/google/fonts/tree/main/ofl/manrope).
 - Copyright: `Copyright 2018 The Manrope Project Authors`
   (https://github.com/googlefonts/manrope).
-- License: SIL Open Font License 1.1 — https://openfontlicense.org
+- License: SIL Open Font License 1.1: https://openfontlicense.org
 - What the license requires here: the fonts may be bundled with the site, they
   may not be sold on their own, and the name "Manrope" may not be reused for a
   modified version. Neither rule is broken: the files are unmodified subsets and
@@ -31,7 +31,7 @@ visit never sends a request to another domain.
   [google/fonts/ofl/unbounded](https://github.com/google/fonts/tree/main/ofl/unbounded).
 - Copyright: `Copyright 2022 The Unbounded Project Authors`
   (https://github.com/googlefonts/unbounded). Designed by Studio Koto and NaN.
-- License: SIL Open Font License 1.1 — https://openfontlicense.org
+- License: SIL Open Font License 1.1: https://openfontlicense.org
 
 The full OFL 1.1 text is published by the SIL at the link above; both projects
 ship it in their repository.

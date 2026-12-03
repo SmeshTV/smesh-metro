@@ -39,6 +39,8 @@
   "ui.reduced": "Motion is reduced because your system asks for it. The whole trip still works.",
   "ui.soundOn": "Station chime on",
   "ui.soundOff": "Station chime off",
+  "ui.themeDay": "Switch to the day theme",
+  "ui.themeNight": "Switch to the night theme",
   "ui.notFound": "This station does not exist on any line.",
   "ui.goHome": "Open the map instead",
   "ui.emailSubject": "Subject",

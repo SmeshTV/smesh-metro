@@ -3,7 +3,7 @@
 My student life drawn as a metro system, and built so that you can actually ride
 it. Six lines, twenty-six stations, three languages, no framework.
 
-Live site: <https://REPLACE-FREE-HOST/htdocs/> — published 2026.
+Live site: not published yet; the address is filled in by the deployment commit.
 
 This is a coursework project for *Software Engineering* at KBTU, but it is not a
 PDF portfolio with extra steps. The home page lowers you from street level down

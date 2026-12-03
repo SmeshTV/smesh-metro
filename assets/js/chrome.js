@@ -31,22 +31,25 @@ export function reduced() {
 
 /* ---------- language buttons ---------- */
 function buildLangs(host) {
+  /* The group is rebuilt after every language change, which is also what
+     retranslates its labels: at boot time the dictionary is not loaded yet. */
+  const hadFocus = host.contains(document.activeElement);
   host.innerHTML = '';
   LANGS.forEach((l) => {
     const b = document.createElement('button');
     b.type = 'button';
+    b.dataset.lang = l.code;
     b.textContent = l.short;
     b.title = l.label;
     b.setAttribute('aria-label', i18n.t('ui.language') + ': ' + l.label);
     b.setAttribute('aria-pressed', String(l.code === i18n.lang()));
-    b.addEventListener('click', async () => {
-      await i18n.setLang(l.code);
-      buildLangs(host);
-      const note = host.querySelector('button[aria-pressed="true"]');
-      if (note) note.focus();
-    });
+    b.addEventListener('click', () => i18n.setLang(l.code));
     host.appendChild(b);
   });
+  if (hadFocus) {
+    const active = host.querySelector('button[aria-pressed="true"]');
+    if (active) active.focus();
+  }
 }
 
 /* ---------- theme ---------- */
@@ -56,9 +59,12 @@ const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function buildTheme(btn) {
   const night = i18n.theme() === 'night';
   btn.innerHTML = night ? SUN : MOON;
-  btn.setAttribute('aria-label', (night ? 'Day' : 'Night') + ' / ' + (night ? i18n.t('ui.status.done') : ''));
+  /* The button holds an icon only, so its whole name comes from these two
+     attributes and both have to come from the dictionary. */
+  const label = i18n.t(night ? 'ui.themeDay' : 'ui.themeNight');
+  btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-pressed', String(night));
-  btn.title = night ? 'day' : 'night';
+  btn.title = label;
 }
 
 /* ---------- the ticket strip ---------- */
@@ -98,8 +104,9 @@ export function renderTicket() {
     });
     const clear = document.createElement('button');
     clear.type = 'button';
-    clear.className = 'ticket__stop';
-    clear.style.opacity = '0.7';
+    /* the same chip as a station, with a marker class so a stylesheet or a test
+       can tell the reset control apart from a stop */
+    clear.className = 'ticket__stop ticket__clear';
     clear.textContent = '\u00d7';
     clear.title = i18n.t('ui.ticketClear');
     clear.setAttribute('aria-label', i18n.t('ui.ticketClear'));
@@ -223,12 +230,22 @@ export function boot(opts) {
   renderTicket();
   document.addEventListener('sm:lang', () => {
     renderTicket();
+    const lh = document.getElementById('langs');
+    if (lh) buildLangs(lh);
     if (reduced()) {
       const bar = document.getElementById('reducedNote');
       if (bar) bar.textContent = i18n.t('ui.reduced');
     }
     const sb = document.getElementById('soundBtn');
-    if (sb) sb.setAttribute('aria-label', i18n.soundWanted() ? i18n.t('ui.soundOn') : i18n.t('ui.soundOff'));
+    if (sb) {
+      const on = i18n.soundWanted();
+      sb.setAttribute('aria-label', on ? i18n.t('ui.soundOn') : i18n.t('ui.soundOff'));
+      sb.title = on ? i18n.t('ui.soundOn') : i18n.t('ui.soundOff');
+    }
+    /* Both icon buttons take their whole name from these attributes, so a
+       language change has to rewrite them instead of leaving English behind. */
+    const tb = document.getElementById('themeBtn');
+    if (tb) buildTheme(tb);
   });
   document.addEventListener('sm:ridden', renderTicket);
 }

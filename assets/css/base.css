@@ -242,6 +242,8 @@ main { min-height: 60vh; }
   font-weight: 600; font-size: 12.5px;
 }
 .ticket__stop b { width: 6px; height: 6px; border-radius: 50%; background: var(--sc, var(--lc)); }
+.ticket__clear { opacity: 0.68; }
+.ticket__clear:hover { opacity: 1; }
 .ticket__stop[aria-current='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .ticket__bar { flex: 0 0 auto; width: 62px; height: 20px; }
 .ticket__bar rect { fill: var(--ink); }
