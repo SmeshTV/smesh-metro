@@ -245,8 +245,10 @@ main { min-height: 60vh; }
 .ticket__clear { opacity: 0.68; }
 .ticket__clear:hover { opacity: 1; }
 .ticket__stop[aria-current='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.ticket__bar { flex: 0 0 auto; width: 62px; height: 20px; }
-.ticket__bar rect { fill: var(--ink); }
+.ticket__bar { flex: 0 0 auto; width: 62px; height: 20px; background: var(--hair); border-radius: 3px; overflow: hidden; }
+/* the fill is the accent of the current line, not the text colour: a plain
+   ink-coloured block read as an unfinished element on the dark palette */
+.ticket__bar rect { fill: var(--lc); }
 
 /* ---------- footer ---------- */
 .foot { border-top: 1px solid var(--hair); background: var(--bg-2); margin-top: 40px; }

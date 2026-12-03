@@ -1,9 +1,9 @@
 {
-  "ran": "2026-12-03T05:58:09.568Z",
+  "ran": "2026-12-03T06:29:10.346Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
-  "passed": 26,
-  "total": 26,
+  "passed": 27,
+  "total": 27,
   "results": [
     {
       "id": "TC-01",
@@ -123,7 +123,7 @@
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3002,
+        "elapsed": 3009,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -228,7 +228,7 @@
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 263,
+        "elapsed": 252,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -415,6 +415,22 @@
         "stray": false,
         "title": "Станция қате | Smesh Metro",
         "h1": "Станция қате"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-27",
+      "req": "FR-15",
+      "name": "the privacy page titles its two sections apart",
+      "page": "/privacy.html",
+      "ok": true,
+      "value": {
+        "h2": [
+          "Не жиналмайды",
+          "Қысқаша"
+        ],
+        "raw": false
       },
       "why": "",
       "errors": []

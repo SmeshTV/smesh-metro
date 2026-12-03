@@ -351,6 +351,15 @@ const CASES = [
     pass: (v) => v.tickets === 1 && v.noscript === 1 && v.bodies === 1 && v.mains === 1 &&
       !v.stray && v.title.indexOf('Smesh Metro') > 0 && !/Privacy|Приватность|Құпиялық/.test(v.title) && v.h1.length > 3,
     clean: true
+  },
+  {
+    id: 'TC-27', req: 'FR-15', page: '/privacy.html', name: 'the privacy page titles its two sections apart',
+    probe: `return {
+        h2: [...document.querySelectorAll('main h2')].map((h) => h.textContent.trim()),
+        raw: /privacy\\.|ui\\.mapAria/.test(document.querySelector('main').textContent)
+      };`,
+    pass: (v) => v.h2.length === 2 && new Set(v.h2).size === 2 && v.h2.every((t) => t.length > 2) && !v.raw,
+    clean: true
   }
 ];
 

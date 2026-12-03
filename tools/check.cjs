@@ -301,6 +301,30 @@ const TERMS = ['Smesh Metro', 'cookie', 'cookies', 'tracker', 'online', 'offline
   report('one document per page', problems);
 })();
 
+/* 12. headings say one thing each. A heading that borrows the key of another
+       heading on the same page prints the same words twice, which is what the
+       privacy page did until the short list got its own title. The Kazakh text
+       written into the HTML is what a visitor sees before the dictionary loads,
+       so it has to be the dictionary value, not a paraphrase. */
+(function headings() {
+  const problems = [];
+  const kk = readJson(path.join('locales', 'kk.json'));
+  HTML.forEach((file) => {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const found = [...src.matchAll(/<h[1-4][^>]*\bdata-i18n="([^"]+)"[^>]*>([^<]*)</g)]
+      .map((m) => ({ key: m[1], text: m[2].trim() }));
+    const twice = [...new Set(found.map((h) => h.key).filter((k, i, a) => a.indexOf(k) !== i))];
+    twice.forEach((k) => problems.push(file + ': heading key ' + k + ' used twice'));
+    found.forEach((h) => {
+      if (!Object.prototype.hasOwnProperty.call(kk, h.key)) problems.push(file + ': heading key ' + h.key + ' is not in kk.json');
+      else if (typeof kk[h.key] === 'string' && h.text && h.text !== kk[h.key]) {
+        problems.push(file + ': heading ' + h.key + ' reads "' + h.text + '" in HTML, "' + kk[h.key] + '" in kk.json');
+      }
+    });
+  });
+  report('headings say one thing each', problems);
+})();
+
 console.log('');
 console.log('CHECK'.padEnd(34) + 'RESULT'.padEnd(9) + 'ITEMS');
 rows.forEach((r) => console.log(r.check.padEnd(34) + r.result.padEnd(9) + r.count));

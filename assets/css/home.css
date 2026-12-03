@@ -218,7 +218,7 @@
 /* depth gauge */
 .gauge {
   position: fixed; right: max(10px, 2vw); top: 50%; transform: translateY(-50%);
-  z-index: 25; display: none; align-items: center; gap: 10px;
+  z-index: 25; display: none; align-items: center; gap: 18px;
   font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
 }
 .gauge.on { display: flex; }
