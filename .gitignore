@@ -13,5 +13,8 @@ desktop.ini
 /shots/
 tmp/
 
+# assembled deliverables: the report is generated from docs/ by tools/report.cjs
+/build/
+
 # this site has no build step, so a node_modules folder here would be a mistake
 node_modules/

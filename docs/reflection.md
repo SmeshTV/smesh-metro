@@ -1,7 +1,6 @@
 # Reflection on building this with an AI assistant
 
 Arman Nurmakhanbetov, KBTU, Software Engineering, TSIS #01.
-Between 400 and 600 words, as the brief asks.
 
 I started this project with a plan that was not mine. A month earlier I had used
 Bolt.new for two other coursework builds: it writes a React application, installs a

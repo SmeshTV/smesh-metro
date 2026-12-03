@@ -1,0 +1,65 @@
+SMESH METRO - demo notes
+Software Engineering, TSIS #01. Arman Nurmakhanbetov, KBTU.
+
+LIVE SITE
+  URL:      (filled in after the upload; see README.md, same address)
+  Hosting:  free InfinityFree shared hosting, HTTPS with an automatic certificate
+  Source:   https://github.com/SmeshTV/smesh-metro
+  Tag:      v1.0 on the commit that was uploaded
+  No login, no account, nothing to install.
+
+SIXTY SECONDS
+  1. Open the address. The page is a street: the name, the skyline, a metro sign.
+  2. Scroll down. The page takes you through the entrance, down the shaft, along an
+     escalator and into the concourse. The gauge on the right counts the depth in
+     metres and names the stage you are in.
+  3. Keep scrolling. A map of six lines and twenty-six stations appears, and below it
+     a departures board.
+  4. Click any coloured line on the board or the map. You are on that line.
+  5. Press the right arrow key. The doors close, the tunnel moves past the carriage
+     windows, the announcement strip names the next station, the doors open and a new
+     station card is on screen.
+
+IF YOU HAVE FOUR MINUTES
+  - Press Home and End on a line page: first station, last station.
+  - At the last station the forward control is not dead: it says "next line" and moves
+    you onto the following line.
+  - Click a station dot on the strip map to travel straight there.
+  - Open projects.html#L3-04 in a new tab. That address is a station, not a page: it
+    opens the line at station 4, "BIS Family Budget".
+  - Click "Тізім түрінде" / "List view" on any line page. The same twenty-six stations
+    as plain text, no animation required.
+  - Switch KZ / RU / EN in the header. The whole interface changes, including the
+    generated map, the ticket strip and what a screen reader announces.
+  - Click the moon or sun icon. Both palettes are complete, not a colour filter.
+  - The strip at the bottom of every page is your ticket: every station you have
+    ridden, in order, on the device you rode them on.
+  - Try the contact form with an empty message. Three refusals in the language you are
+    reading. With valid input it composes a mail message and copies it; there is no
+    server to send it to, and the page says so.
+  - Type any wrong address, for example /nothing-here.html. The site's own 404 board
+    appears with one way back.
+
+KEYBOARD
+  Tab       move between controls
+  Enter     open the focused station on the map
+  Left/Right travel one station along the line
+  Home/End  first and last station of the line
+  Escape    close the phone menu
+
+TOUCH
+  A horizontal swipe of more than about 46 px along the carriage moves one station.
+  A smaller gesture is ignored so normal scrolling stays normal.
+
+WHAT IS NOT IN THE DEMO
+  - No visitor counter, no accounts, no analytics, no cookies. The privacy page states
+    what is stored: four keys in your own browser, on this device only.
+  - Line 6 is drawn as under construction and says so. It is the honest state of that
+    part of the story, not a broken page.
+
+KNOWN LIMITATION OF THE FREE HOST
+  The first visit to the domain passes a JavaScript challenge. That redirect rewrites
+  the address and drops the part after #, so a station deep link opened by a brand new
+  visitor lands on the line page instead of the station. The line page still shows a
+  working station, so nothing is broken; the link behaves as intended from the second
+  visit on. This is recorded in docs/deployment.md.
