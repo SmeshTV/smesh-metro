@@ -84,8 +84,8 @@ all 31 frames decoded and the print was still unanswered after 95 seconds; on ea
 it was given 240, 420 and 600
 seconds and answered none of them, and `tools/pdf2.cjs`, which sets A4 explicitly instead of
 asking for the document's page size, also gave up after 240 seconds on this build. The same
-document printed by the headless command line takes about 1.4 seconds and writes 4.42 MB
-into a 74-page PDF, so the report is printed that way:
+document printed by the headless command line takes about 1.4 seconds and writes 4.45 MB
+into a 75-page PDF on the build this pack is submitted from, so the report is printed that way:
 
 ```
 chrome --headless=new --no-pdf-header-footer \
