@@ -59,7 +59,7 @@ Environment of the recorded run:
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
 | Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Six throttled passes of the current build are quoted in section 3b: five in one Chrome instance that presented at 4.2 and 8.4 ms, one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop |
-| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 21:29:17.103Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:04:52.529Z, every one of them against the
+| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 21:29:17.103Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:09:38.969Z, every one of them against the
 tree that carries the 680 vh descent from section 3g |
 | Result | **35/35 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns |
 | Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 469 KB to upload |
