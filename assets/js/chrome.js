@@ -70,9 +70,16 @@ function buildTheme(btn) {
 /* ---------- the ticket strip ---------- */
 /* The strip is fixed over the bottom of the page, so at the top of a short phone
    page it covers the first field the visitor is asked to fill in. It appears once
-   there is something to summarise, which is after the first screen; a page that
-   cannot be scrolled far enough to reach that shows it at once, because there the
-   only thing under it is the footer, and the footer already carries the clearance.
+   there is something to summarise, which is after the first screen.
+
+   The version before this one also showed it at once on any page too short to
+   reach that point, on the argument that only the footer is under it and the
+   footer already carries the clearance. That argument was wrong in its facts: at
+   390x844 on 404.html the whole page is barely taller than the screen, so the
+   footer is on screen while the pill is still at the bottom of the viewport, and
+   the audit measured the strip 20.9 px over the "KBTU Student Support" link with
+   the visitor nowhere scrolled. A page without a descent has nothing for the strip
+   to summarise at all, so it now stays hidden there too.
    The class is only touched when the answer changes: this runs on the same scroll
    stream as the descent, and a style recalculation for nothing is the kind of cost
    the perf harness was built to catch. */
@@ -82,7 +89,7 @@ function armTicketReveal(host) {
   let up = null;
   const sync = () => {
     const room = document.documentElement.scrollHeight - window.innerHeight;
-    const want = room < 200 || window.scrollY > Math.max(120, window.innerHeight * 0.6);
+    const want = room >= 200 && window.scrollY > Math.max(120, window.innerHeight * 0.6);
     if (want === up) return;
     up = want;
     host.classList.toggle('is-up', want);

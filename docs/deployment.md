@@ -14,7 +14,7 @@ database, no paid service. Nothing here was bought.
 ## 1. What gets uploaded
 
 Everything in the repository except `.git`, `docs/`, `tools/` and the dot-files that the
-host ignores. Measured by gate check 10: **448 KB** for the whole site: 10 HTML pages,
+host ignores. Measured by gate check 10: **449 KB** for the whole site: 10 HTML pages,
 3 locale JSON files, 8 JavaScript modules, 5 stylesheets, 12 woff2 font subsets, 1 favicon.
 
 The server needs these paths present:
@@ -89,8 +89,8 @@ is repeated against the live domain with `--base=https://<address>` once the sit
 | `mail()` and outbound PHP mail are disabled | the contact form cannot send from the server | the form composes a `mailto:` and copies the text instead; the page states there is no server |
 | Free HTTPS with automatic certificates | none, this is what I wanted | the address bar |
 | Shared hosting, no Node runtime, no build step | the site is plain files by design | `README.md` |
-| Free tier may sleep or throttle a busy site | a first load can be slower than the 448 KB suggests | reflection in the report |
-| Disk and bandwidth caps on the free plan | 448 KB is well inside them; no images or video are hosted | gate check 10 |
+| Free tier may sleep or throttle a busy site | a first load can be slower than the 449 KB suggests | reflection in the report |
+| Disk and bandwidth caps on the free plan | 449 KB is well inside them; no images or video are hosted | gate check 10 |
 | The host may inject its own ads or notices on some plans | checked after publishing; none observed on my existing two sites | noted here if it changes |
 
 ## 5. Tag and archive

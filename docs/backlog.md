@@ -103,7 +103,8 @@ What this iteration has produced so far, in order:
   description in three languages, added gate check 11 for that class of bug and TC-26 for
   the page itself. The suite went from 25 cases to 26 and still reports 26/26.
 - The screenshot pass produced 26 frames in `docs/evidence/shots/`, listed with captions
-  in `docs/evidence/frames.md`. Reading them found three more defects the suite was blind
+  in `docs/evidence/frames.md`; the appendix is 30 frames now, after the spacing pass added
+  the two header crops. Reading them found three more defects the suite was blind
   to: the ticket progress bar filled with the text colour, which looked like an unfinished
   box on the night palette; the depth number in the gauge sitting on the rail mark; and
   both columns of the privacy page titled `Қысқаша` because they shared one dictionary

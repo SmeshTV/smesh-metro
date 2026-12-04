@@ -553,25 +553,33 @@ function cssRules(src) {
        the two perf evidence files instead of re-running a browser, so it works on
        a machine with no Chrome, and it is the difference between "the descent is
        smooth" as an adjective and as a claim that can fail. Applied to the
-       pre-optimization recording it goes red: there the descent's median frame
-       was 12.5 ms while the same machine, doing nothing but moving clouds, ran at
-       4.2 ms, so the page was spending three frames where it had one.
+       pre-optimization recording it goes red twice over: there the descent's p95
+       frame was 8.4 ms while the same machine, doing nothing but moving clouds,
+       delivered 4.2 ms, and the same trip spent 1561 ms in layout where the
+       ceiling is 300 ms.
        Nothing here is a fixed 16.7 ms. That number is one frame on a 60 Hz panel,
        and this laptop has presented the same page at 240 Hz and at 60 Hz in
        different runs, so a fixed frame time is a rule about the display rather
        than about the page: on a 60 Hz run it failed four scenarios that had
        missed nothing at all (p50 16.7, p95 16.8, worst 17.4, zero frames over
        20 ms, zero milliseconds of layout). The clock therefore comes from the
-       run's own idle scenario, and the two files ask different questions of it:
-       an idle machine must hold a quarter-frame of tolerance at the 95th
-       percentile, a machine four times slower may fall to a two-frame median.
-       The layout and style-recalculation totals are absolute because they measure
-       work, not the refresh rate. */
+       run's own idle scenario.
+       The two files are not judged the same way, and the reason is six passes of
+       the throttled scenario over one afternoon on one build: 16.7, 24.9, 29.2,
+       37.5, 37.6 and 45.8 ms of median frame, hitch shares from 0 % to 28 %, with
+       the machine quiet. A scroll-driven page does a fixed amount of work per
+       input event, so an instance presenting at 240 Hz asks a CPU that has been
+       slowed to a quarter for four times the work per second of a 60 Hz one, and
+       the pipeline saturates. That is not a machine any visitor is on. The
+       throttled run therefore decides work, not cadence: layout and style
+       recalculation are absolute ceilings, and those two columns held inside
+       themselves on every one of the six passes. The cadence decision belongs to
+       the unthrottled run, where it is stable at any refresh rate. */
 (function motionBudget() {
   const problems = [];
   const RUNS = [
-    ['perf.json', { clock: 'idle', limit: 1.25, measure: 'p95ms', layoutMs: 300, recalcMs: 1500 }],
-    ['perf-cpu4.json', { clock: 'idle', limit: 2, measure: 'p50ms', layoutMs: 300, recalcMs: 1500 }]
+    ['perf.json', { clock: 'idle', limit: 1.25, measure: 'p95ms', layoutMs: 300, recalcMs: 1500, hitchShare: 0, cadence: true }],
+    ['perf-cpu4.json', { clock: 'idle', limit: 2, measure: 'p50ms', layoutMs: 300, recalcMs: 1500, hitchShare: 0.1, cadence: false }]
   ];
   const summary = [];
 
@@ -589,12 +597,14 @@ function cssRules(src) {
     const cap = +(clock * budget.limit).toFixed(1);
     doc.rows.forEach((r) => {
       const measured = r[budget.measure];
-      if (measured > cap) problems.push(`${file} ${r.scenario}: ${budget.measure} ${measured}ms is above ${cap}ms, ${budget.limit}x the ${clock.toFixed(1)}ms clock this machine showed while idle`);
+      if (budget.cadence && measured > cap) problems.push(`${file} ${r.scenario}: ${budget.measure} ${measured}ms is above ${cap}ms, ${budget.limit}x the ${clock.toFixed(1)}ms clock this machine showed while idle`);
       if (r.layoutMs > budget.layoutMs) problems.push(`${file} ${r.scenario}: ${r.layoutMs}ms of layout`);
       if (r.recalcMs > budget.recalcMs) problems.push(`${file} ${r.scenario}: ${r.recalcMs}ms of style recalculation`);
+      const share = r.frames ? r.over50 / r.frames : 0;
+      if (budget.cadence && share > budget.hitchShare + 1e-9) problems.push(`${file} ${r.scenario}: ${r.over50} of ${r.frames} frames took more than 50ms, ${(share * 100).toFixed(1)}% of the run below twenty frames a second where the ceiling is ${budget.hitchShare * 100}%`);
     });
     const d = doc.rows.find((r) => r.scenario === 'descent');
-    if (d) summary.push(`${file.replace('.json', '')} descent ${d[budget.measure]}ms against a ${clock.toFixed(1)}ms idle clock (cap ${cap}ms), p95 ${d.p95ms}ms, ${d.over20}/${d.frames} over 20ms`);
+    if (d) summary.push(`${file.replace('.json', '')} descent ${d[budget.measure]}ms against a ${clock.toFixed(1)}ms idle clock (cap ${cap}ms${budget.cadence ? '' : ', cadence reported only'}), p95 ${d.p95ms}ms, ${d.over20}/${d.frames} over 20ms, ${d.over50}/${d.frames} over 50ms, layout ${d.layoutMs}ms, recalc ${d.recalcMs}ms`);
   });
 
   report('measured motion obeys its budget', problems, summary.join(' | '));

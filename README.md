@@ -55,6 +55,9 @@ locales/              kk.json, ru.json, en.json, flat keys, same key set in all
 tools/check.cjs       the automated gate, 17 static checks
 tools/verify.cjs      35 browser cases over Chrome DevTools Protocol
 tools/perf.cjs        measures what the animations cost, writes docs/evidence/perf*.json
+tools/audit.cjs       geometry and motion over every page: 104 reads with its thresholds
+tools/measure.cjs     one question, one element: rect and computed style at one depth
+tools/gaplens.cjs     every visible control and the air between neighbours, no verdict
 tools/serve.cjs       a local server that behaves like the host, including the 404
 tools/shots.cjs       takes one evidence frame: page, viewport, depth, click
 tools/frames.sh       re-takes the whole appendix in docs/evidence/shots in one pass
@@ -72,10 +75,12 @@ docs/                 requirements, stories, design, diagrams, tests, AI log
 ```
 
 The two PDF tools print through a running Chrome. `tools/pdf.cjs` asks the browser to
-prefer the document's own `@page` rule, and on the 56-page report that call never
-returns: it was given 240, 420 and 600 seconds and answered none of them, while the page
-itself reported `complete` with all 26 frames decoded. The same document printed by the
-headless command line takes about twenty seconds, so the report is printed that way:
+prefer the document's own `@page` rule, and on the report that call never returns. It was
+re-run against this build: the page reported `complete` with all 30 frames decoded and the
+print was still unanswered after 95 seconds; on earlier drafts it was given 240, 420 and 600
+seconds and answered none of them. The same document printed by the headless command line
+takes about 1.2 seconds, three runs of this build reading 1.18, 1.13 and 1.15 s and writing
+the same 3,763,772 bytes into a 67-page PDF, so the report is printed that way:
 
 ```
 chrome --headless=new --no-pdf-header-footer \
@@ -84,8 +89,8 @@ chrome --headless=new --no-pdf-header-footer \
 
 It costs the page footer. The page numbers in the earlier draft came from the protocol
 call that now hangs, and Chrome prints no `@page` margin boxes, so the report has no
-numbering. The evidence document, which carries no screenshots, does answer the same call
-and keeps its numbering.
+numbering. The evidence document, which carries no screenshots, does answer the same call,
+in six seconds, and keeps its numbering.
 
 ## What the code does
 

@@ -1,13 +1,13 @@
 {
-  "ran": "2026-12-03T20:09:57.054Z",
+  "ran": "2026-12-04T14:15:53.935Z",
   "node": "v24.15.0",
   "passed": 17,
   "total": 17,
   "measured": {
     "locale key parity": "315 keys x 3 languages",
-    "release size under 2 MB": "448 KB to upload",
+    "release size under 2 MB": "449 KB to upload",
     "no AI design defaults": "3 radius steps, display face Unbounded",
-    "measured motion obeys its budget": "perf descent 16.9ms against a 16.7ms idle clock (cap 20.9ms), p95 16.9ms, 0/239 over 20ms | perf-cpu4 descent 16.7ms against a 16.7ms idle clock (cap 33.4ms), p95 33.4ms, 23/205 over 20ms"
+    "measured motion obeys its budget": "perf descent 4.3ms against a 4.2ms idle clock (cap 5.3ms), p95 4.3ms, 0/947 over 20ms, 0/947 over 50ms, layout 0ms, recalc 500ms | perf-cpu4 descent 20.9ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 50ms, 113/162 over 20ms, 8/162 over 50ms, layout 200ms, recalc 1200ms"
   },
   "rows": [
     {
@@ -68,7 +68,7 @@
       "check": "release size under 2 MB",
       "result": "PASS",
       "count": 0,
-      "detail": "448 KB to upload"
+      "detail": "449 KB to upload"
     },
     {
       "check": "one document per page",
@@ -110,7 +110,7 @@
       "check": "measured motion obeys its budget",
       "result": "PASS",
       "count": 0,
-      "detail": "perf descent 16.9ms against a 16.7ms idle clock (cap 20.9ms), p95 16.9ms, 0/239 over 20ms | perf-cpu4 descent 16.7ms against a 16.7ms idle clock (cap 33.4ms), p95 33.4ms, 23/205 over 20ms"
+      "detail": "perf descent 4.3ms against a 4.2ms idle clock (cap 5.3ms), p95 4.3ms, 0/947 over 20ms, 0/947 over 50ms, layout 0ms, recalc 500ms | perf-cpu4 descent 20.9ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 50ms, 113/162 over 20ms, 8/162 over 50ms, layout 200ms, recalc 1200ms"
     }
   ]
 }

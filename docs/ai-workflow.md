@@ -76,17 +76,31 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E29 | The same pass asked whether the motion still obeys its budget, and the budget said no | The rule itself was the defect. Gate 17 and `tools/perf.cjs` asked for a 95th-percentile frame under 16.7 ms, which is one frame on a 60 Hz panel; the instance had changed clocks between two runs of the same code, and four scenarios went red on a page that had missed nothing (p50 16.7, p95 16.8, worst 17.4, 0 frames over 20 ms, 0 ms of layout). A count of missed frames is the same trap from the other side: at 60 Hz one dropped frame is 33 ms, at 240 Hz five are still under 20 ms. The clock now comes from the run's own idle scenario and every rule is a multiple of it | **Corrected.** Rewritten once before this: the first replacement read each scenario's own median as its clock, which lets a page that is dropping frames define its own budget and pass. Verified against three recordings and one file from git: today green, the committed tree green, the pre-optimization recording red | `tools/perf.cjs`, `tools/check.cjs` check 17, NFR-12, `docs/testing.md` sections 2, 3b, 4c |
 | E30 | The perf evidence file was written to `docs/evidence/docs/evidence/` | I passed `--out=docs/evidence/perf-cpu4.json` to a tool that already joins its `--out` onto `docs/evidence`. The stray folder was deleted; the parameter is meant to name a file, not a path | **Corrected.** The two recordings were re-taken with the default names | `tools/perf.cjs` |
 | E31 | A zoomed crop of the escalator came back blank four times in a row | `Page.captureScreenshot` with a `clip` was being given document coordinates on a page whose visual viewport had moved, and the tool printed `x: null` in its own confirmation, which I read after the fact instead of before. The crops were abandoned: the computed-style and rect answer was already sufficient, and `measure.cjs` is what came out of the detour | **Corrected by giving up on the wrong tool.** Nothing was concluded from a blank picture | `tools/measure.cjs` |
+| E32 | "у тебя на главной странице кнопку очень близко к другой стоит вроде проверь": the buttons on the home page sit very close to another one | Reproduced as three numbers: seven header pills at 8 px, three language chips at 3 px, two round switches at 9 px on a phone. The audit reported zero crowding on that row because its `close` floor was 8 px and the row was built at 8 px, so the threshold equalled the value it was supposed to judge. Raising the floor to 12 px exposed 39 distinct control pairs across ten pages | **Corrected.** Every group re-spaced and re-measured off the painted boxes, the floating ticket strip removed from pages that have nothing to scroll, which cleared the 14 `overlay` pairs the previous run had printed, and the whole row re-checked in three languages at five widths. `tools/gaplens.cjs` was written so a spacing claim in the report traces to pixels instead of to a CSS value | `assets/css/base.css`, `assets/css/ride.css`, `assets/js/chrome.js`, `tools/audit.cjs`, `tools/gaplens.cjs`, `docs/testing.md` section 3e, `docs/design.md` D9, NFR-13 |
+| E33 | The new 12 px floor went green, which is exactly what the old one had done | A green column after a fix is not evidence that the column measures anything. So the same page was run against both thresholds on the fixed tree: at 8 px it prints zero, at 14 px it prints 30 pair-reads, which are the nav row and the hero buttons repeated at every depth and palette. The built value is 14, the floor is 12, so the row can now be broken and noticed | **Accepted as method.** The control belongs in the same section as the fix, not in a footnote, because E32 is the second time this project had a rule that could not fail | `docs/testing.md` sections 3e and 4c |
+| E34 | The throttled motion recording went red three times after a CSS change that moves boxes and nothing else | Each run blamed the page: descent median 45.8, 41.7, 46 ms against an idle clock of 12.5 ms. I explained it: `RobloxPlayerBeta` was burning a core, and a `git stash` of the two stylesheets went green, so the machine looked proven. Six passes later, with the game quiet, a second Chrome instance launched on its own port reproduced the failure, and the same build read 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median frame with hitch shares from 0 to 28 % | **Corrected, and my explanation with it.** The variable was never the process list, it was the refresh rate the instance happened to be given: a scroll-driven page does a fixed amount of work per input event, so a 240 Hz bench on a quarter-speed CPU saturates in a way no visitor's laptop does | `tools/perf.cjs`, `docs/testing.md` section 3b |
+| E35 | A budget that fails a page holding sixty frames a second is not a budget | One of the six passes read median 16.7 ms with 216 frames and not one past 50 ms, and the rule called it over budget because that instance's idle clock was 8.3 ms. Clamping the cap to 16.7 ms fixed that case and left the other five red, which is the answer: the throttled cadence is not a property of the page | **Corrected.** The throttled run now enforces only what it measures reliably (layout and style recalculation) and reports its cadence, while the enforced cadence lives in the unthrottled run. The pre-optimization recording still fails the surviving rule on its own numbers, p95 8.4 ms against a 5.3 ms cap, so the demotion cost the gate no teeth | `tools/perf.cjs`, `tools/check.cjs` check 17, NFR-12, `docs/testing.md` sections 2 and 3b, `docs/design.md` D7 |
 
-That is thirty-one exchanges: nine accepted, eighteen corrected after the assistant was
+That is thirty-five exchanges: ten accepted, twenty-one corrected after the assistant was
 wrong or the code proved the assumption wrong, four rejected outright. Four of them (E16 to
 E19) came from agents I delegated the reading to, and E16 is the round where four of those
-agents returned nothing at all. E21, E24, E25, E27, E29 and E31 are the six where the
+agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34 and E35 are the nine where the
 assistant's own number, its own test, its own caption or its own tool turned out to be the
 thing that needed fixing: a figure that had never been measured, an optimization that was a
 regression, a guard written against a paraphrase of the defect instead of the defect, a
 caption that came from the command that took the picture rather than from the picture, a
-budget that measured my monitor instead of my page, and a lens that returned nothing and was
-nearly believed anyway.
+budget that measured my monitor instead of my page, a lens that returned nothing and was
+nearly believed anyway, a spacing threshold set to the exact distance the layout used, a red
+run I explained by a process I had not ruled out, and the explanation's own successor rule.
+
+Three of those nine are the same mistake wearing different clothes, and it is worth naming
+once instead of three times: **a rule that cannot fail.** A frame budget written as 16.7 ms
+(E29), a crowding floor written as the distance the header happened to use (E32), a brand-band
+guard written against a paraphrase of the markup rather than the markup (E25). Each was green,
+each was believed, and each was only tested by asking it to catch something it had already
+decided to excuse. E34 is the mirror image, and the reason this file records it at length: a
+rule that cannot pass, red on a page that was holding sixty frames a second, which is what a
+threshold looks like when it has quietly started to measure the bench instead of the subject.
 
 ## 4. What the AI did badly, in its own defence report
 
@@ -117,10 +131,21 @@ nearly believed anyway.
   first was also wrong: it read each scenario's own median as its clock, which lets a page
   that is dropping frames set its own budget and pass. Both versions were checked against
   three recordings before the rule was believed.
+- It explained a measurement instead of testing the explanation. Three red throttled runs were
+  attributed to a game using a core, and the attribution survived a `git stash` that made the
+  next run green. It took six more passes, a second browser instance on a second port, and a
+  pass that was red while holding exactly 60 fps to find out that the story had been a
+  comfortable one rather than a checked one (E34), and the rule was then rewritten around what
+  the two runs can actually decide (E35).
 - Its nine geometry columns were green while the escalator looked crooked. Nothing in
   `close`, `out`, `small` or `clipped` asks whether two boxes that do not overlap were meant
   to be one object, so the complaint that produced this round could only be answered by
   writing a new lens and looking at the picture (E28, `docs/testing.md` section 3d).
+- It set a spacing floor to the distance the layout already used. `close` asked for 8 px of
+  air and the header was built at 8 px, so the audit reported a clean page while the row was
+  one visual object, and it did that on every run until the complaint came from a person
+  looking at the screen (E32). The floor is now 12 px against a built value of 14, and both
+  thresholds were run again on the fixed tree so the new green means something (E33).
 - It wrote an evidence file into `docs/evidence/docs/evidence/` by passing a path to a
   parameter that wants a file name, and the tool printed the doubled path at the end as if
   that were the normal result (E30).

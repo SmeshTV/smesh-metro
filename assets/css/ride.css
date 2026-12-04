@@ -8,7 +8,7 @@
 .ride__head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-block: 18px 10px; }
 .ride__head h1 { margin: 0; font-size: clamp(26px, 4.4vw, 46px); }
 .ride__head .lead { margin: 0; font-size: 15.5px; }
-.ride__tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.ride__tools { margin-left: auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
 /* ---------- stage ---------- */
 .stage {

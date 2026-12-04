@@ -161,7 +161,12 @@ button { font: inherit; color: inherit; }
    column can hold, and the compact band below 1366 px takes it to 940. The dots
    go there because once the row is tight they repeat the colour the page is
    already wearing; the non-line pills never show one. */
-.nav { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: 0 1 auto; }
+/* Eight pixels of air between two rounded pills is the exact number the spacing
+   audit used to accept, which is the wrong kind of green: a visitor sees seven
+   buttons merged into a bar. Fourteen is what the same pills need to read as
+   separate destinations, and the row still fits the narrowest window that shows
+   it, measured at 1160 px below the 1150 px drawer breakpoint. */
+.nav { margin-left: auto; display: flex; align-items: center; gap: 14px; flex: 0 1 auto; }
 .nav a {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 7px 11px; border-radius: 999px;
@@ -176,14 +181,14 @@ button { font: inherit; color: inherit; }
 .nav a[aria-current='page'] .dot { box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg) 60%, transparent); }
 .nav__more { display: none; }
 
-.top__tools { display: flex; align-items: center; gap: 10px; margin-left: 10px; flex: 0 0 auto; }
+.top__tools { display: flex; align-items: center; gap: 12px; margin-left: 14px; flex: 0 0 auto; }
 /* Three languages inside one pill with a hairline between them measured 0 px of
    air, which is what a segmented control looks like until the labels are close
    enough to read as one word. The tray now holds three separate chips, so each
    language has an edge of its own and the pressed one is a chip rather than a
    painted-over third of a bar. */
 .langs {
-  display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
   padding: 3px; border: 1px solid var(--hair-strong); border-radius: 999px;
   background: var(--surface-2);
 }
@@ -279,7 +284,7 @@ main { min-height: 60vh; }
   content: ''; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; margin-top: 8px;
   border: 2.5px solid var(--lc); background: var(--surface);
 }
-.card__foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 22px; }
+.card__foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
 
 .grid { display: grid; gap: 18px; }
 .grid--2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -304,7 +309,7 @@ main { min-height: 60vh; }
    Now the tray is the width the pill gives it, the chips scroll inside it, and
    the fade on the right edge is the promise that there is more to swipe. */
 .ticket__stops {
-  display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 0;
   overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
   mask-image: linear-gradient(90deg, #000 0 calc(100% - 26px), transparent calc(100% - 4px));
 }
@@ -352,7 +357,7 @@ main { min-height: 60vh; }
   display: grid; gap: 18px; padding-block: 34px 84px;
   grid-template-columns: 1.4fr 1fr; align-items: start;
 }
-.foot__links { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 14px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 14px 18px; font-size: 14px; }
 .foot__links a { color: var(--ink-2); }
 .foot__meta { font-size: 13px; color: var(--muted); }
 
@@ -399,17 +404,16 @@ main { min-height: 60vh; }
   .roundel__text { display: none; }
   .roundel { gap: 0; }
   .ticket__label { display: none; }
-  .top__in { gap: 8px; }
-  /* Nine px, not the seven this row carried while the header still held nine
-     pills. Two round buttons 7 px apart are told apart by their outlines, but the
-     audit floor for a target a finger aims at is 8, and with two fewer pills in
-     the row there is nothing left paying for the tighter air. */
-  .top__tools { gap: 9px; margin-left: auto; }
-  .langs { gap: 2px; padding: 2px; }
+  .top__in { gap: 12px; }
+  /* Twelve px, the same floor the desktop row is now built to. Nine was chosen
+     against an eight pixel audit floor, which is how a row of round buttons ends
+     up measured as fine and looked as crowded. */
+  .top__tools { gap: 12px; margin-left: auto; }
+  .langs { gap: 4px; padding: 3px; }
   .langs button { padding: 5px 8px; font-size: 11px; min-width: 30px; }
   .iconbtn { width: 32px; height: 32px; }
   .iconbtn svg { width: 15px; height: 15px; }
-  .foot__links a { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 4px; }
+  .foot__links a { display: inline-flex; align-items: center; min-height: 38px; padding: 6px 8px; }
 }
 
 /* NFR-11, the half-uploaded release. If no locale file can be read, every label

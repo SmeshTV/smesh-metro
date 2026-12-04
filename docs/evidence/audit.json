@@ -1,6 +1,6 @@
 {
- "ran": "2026-12-03T19:31:34.588Z",
- "gap": 8,
+ "ran": "2026-12-04T13:40:12.626Z",
+ "gap": 12,
  "fast": 260,
  "rows": [
   {
@@ -169,7 +169,7 @@
    ],
    "small": [],
    "counts": {
-    "controls": 21,
+    "controls": 20,
     "motions": 35
    },
    "page": "index.html",
@@ -255,7 +255,7 @@
    ],
    "small": [],
    "counts": {
-    "controls": 21,
+    "controls": 20,
     "motions": 35
    },
    "page": "index.html",
@@ -341,7 +341,7 @@
    ],
    "small": [],
    "counts": {
-    "controls": 21,
+    "controls": 20,
     "motions": 35
    },
    "page": "index.html",
@@ -427,7 +427,7 @@
    ],
    "small": [],
    "counts": {
-    "controls": 21,
+    "controls": 20,
     "motions": 35
    },
    "page": "index.html",
@@ -476,548 +476,548 @@
    ],
    "small": [],
    "counts": {
-    "controls": 29,
-    "motions": 48
-   },
-   "page": "courses.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 48
-   },
-   "page": "courses.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 50
-   },
-   "page": "courses.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 52
-   },
-   "page": "projects.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 52
-   },
-   "page": "projects.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 54
-   },
-   "page": "projects.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "education.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "education.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 50
-   },
-   "page": "education.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "experience.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "experience.html",
-   "theme": "day",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
+    "controls": 21,
     "motions": 46
    },
+   "page": "courses.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 46
+   },
+   "page": "courses.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 48
+   },
+   "page": "courses.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 50
+   },
+   "page": "projects.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 50
+   },
+   "page": "projects.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 52
+   },
+   "page": "projects.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "education.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "education.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 48
+   },
+   "page": "education.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "experience.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "experience.html",
+   "theme": "day",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 44
+   },
    "page": "experience.html",
    "theme": "day",
    "scroll": 0,
@@ -1064,8 +1064,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 44
+    "controls": 19,
+    "motions": 42
    },
    "page": "future.html",
    "theme": "day",
@@ -1113,8 +1113,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 44
+    "controls": 19,
+    "motions": 42
    },
    "page": "future.html",
    "theme": "day",
@@ -1162,8 +1162,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 42
+    "controls": 17,
+    "motions": 40
    },
    "page": "future.html",
    "theme": "day",
@@ -1211,8 +1211,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 40
+    "controls": 17,
+    "motions": 38
    },
    "page": "life.html",
    "theme": "day",
@@ -1260,8 +1260,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 40
+    "controls": 17,
+    "motions": 38
    },
    "page": "life.html",
    "theme": "day",
@@ -1309,8 +1309,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 42
+    "controls": 17,
+    "motions": 40
    },
    "page": "life.html",
    "theme": "day",
@@ -1381,8 +1381,8 @@
    "loops": [],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 28
+    "controls": 19,
+    "motions": 26
    },
    "page": "404.html",
    "theme": "day",
@@ -1853,548 +1853,548 @@
    ],
    "small": [],
    "counts": {
-    "controls": 29,
-    "motions": 48
-   },
-   "page": "courses.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 48
-   },
-   "page": "courses.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 50
-   },
-   "page": "courses.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 52
-   },
-   "page": "projects.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 52
-   },
-   "page": "projects.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 31,
-    "motions": 54
-   },
-   "page": "projects.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "education.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "education.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 29,
-    "motions": 50
-   },
-   "page": "education.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "arrived"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "experience.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
-    "motions": 44
-   },
-   "page": "experience.html",
-   "theme": "night",
-   "scroll": 0,
-   "state": "travelling"
-  },
-  {
-   "viewport": "1500x950",
-   "horizontalScroll": -15,
-   "close": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "name": "rushfloor",
-     "ms": 1100
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "div.tunnel__strips.anim",
-     "ms": 2600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushx"
-    },
-    {
-     "el": "div.tunnel__floor.anim::after",
-     "ms": 1100,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rushfloor"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 27,
+    "controls": 21,
     "motions": 46
    },
+   "page": "courses.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 46
+   },
+   "page": "courses.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 48
+   },
+   "page": "courses.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 50
+   },
+   "page": "projects.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 50
+   },
+   "page": "projects.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 23,
+    "motions": 52
+   },
+   "page": "projects.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "education.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "education.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 21,
+    "motions": 48
+   },
+   "page": "education.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "arrived"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "experience.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "top"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 42
+   },
+   "page": "experience.html",
+   "theme": "night",
+   "scroll": 0,
+   "state": "travelling"
+  },
+  {
+   "viewport": "1500x950",
+   "horizontalScroll": -15,
+   "close": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "name": "rushfloor",
+     "ms": 1100
+    }
+   ],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "div.tunnel__strips.anim",
+     "ms": 2600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushx"
+    },
+    {
+     "el": "div.tunnel__floor.anim::after",
+     "ms": 1100,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rushfloor"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 19,
+    "motions": 44
+   },
    "page": "experience.html",
    "theme": "night",
    "scroll": 0,
@@ -2441,8 +2441,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 44
+    "controls": 19,
+    "motions": 42
    },
    "page": "future.html",
    "theme": "night",
@@ -2490,8 +2490,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 44
+    "controls": 19,
+    "motions": 42
    },
    "page": "future.html",
    "theme": "night",
@@ -2539,8 +2539,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 42
+    "controls": 17,
+    "motions": 40
    },
    "page": "future.html",
    "theme": "night",
@@ -2588,8 +2588,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 40
+    "controls": 17,
+    "motions": 38
    },
    "page": "life.html",
    "theme": "night",
@@ -2637,8 +2637,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 40
+    "controls": 17,
+    "motions": 38
    },
    "page": "life.html",
    "theme": "night",
@@ -2686,8 +2686,8 @@
    ],
    "small": [],
    "counts": {
-    "controls": 25,
-    "motions": 42
+    "controls": 17,
+    "motions": 40
    },
    "page": "life.html",
    "theme": "night",
@@ -2758,8 +2758,8 @@
    "loops": [],
    "small": [],
    "counts": {
-    "controls": 27,
-    "motions": 28
+    "controls": 19,
+    "motions": 26
    },
    "page": "404.html",
    "theme": "night",
@@ -4080,80 +4080,7 @@
    "viewport": "390x844",
    "horizontalScroll": 0,
    "close": [],
-   "overlay": [
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -12.7,
-     "aw": 164,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "smeshtrend@gmail.com",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -12.7,
-     "aw": 72,
-     "ah": 27,
-     "bw": 134,
-     "bh": 32,
-     "ta": "Құпиялық",
-     "tb": "№130 гимназия"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 53,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "GitHub",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 60,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "LinkedIn",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 67,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "Telegram",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 67,
-     "ah": 27,
-     "bw": 134,
-     "bh": 32,
-     "ta": "Telegram",
-     "tb": "№130 гимназия"
-    }
-   ],
+   "overlay": [],
    "segments": 3,
    "out": [],
    "clipped": [],
@@ -4165,8 +4092,8 @@
    "loops": [],
    "small": [],
    "counts": {
-    "controls": 16,
-    "motions": 16
+    "controls": 13,
+    "motions": 14
    },
    "page": "404.html",
    "theme": "day",
@@ -5478,80 +5405,7 @@
    "viewport": "390x844",
    "horizontalScroll": 0,
    "close": [],
-   "overlay": [
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -12.7,
-     "aw": 164,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "smeshtrend@gmail.com",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -12.7,
-     "aw": 72,
-     "ah": 27,
-     "bw": 134,
-     "bh": 32,
-     "ta": "Құпиялық",
-     "tb": "№130 гимназия"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 53,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "GitHub",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 60,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "LinkedIn",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 67,
-     "ah": 27,
-     "bw": 146,
-     "bh": 32,
-     "ta": "Telegram",
-     "tb": "Жүйелер және IT"
-    },
-    {
-     "a": "a",
-     "b": "button.ticket__stop",
-     "axis": "overlap",
-     "gap": -9.5,
-     "aw": 67,
-     "ah": 27,
-     "bw": 134,
-     "bh": 32,
-     "ta": "Telegram",
-     "tb": "№130 гимназия"
-    }
-   ],
+   "overlay": [],
    "segments": 3,
    "out": [],
    "clipped": [],
@@ -5563,8 +5417,8 @@
    "loops": [],
    "small": [],
    "counts": {
-    "controls": 16,
-    "motions": 16
+    "controls": 13,
+    "motions": 14
    },
    "page": "404.html",
    "theme": "night",

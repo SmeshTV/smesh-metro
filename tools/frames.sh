@@ -55,3 +55,8 @@ $S --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/
 # 62 percent of its own travel instead of a pixel number copied from desktop.
 $S --out=28_phone_escalator.png --w=390 --h=844 --theme=day --script='const w=document.querySelector(".descent");const s=window.scrollY+w.getBoundingClientRect().top;window.scrollTo({top:s+(w.offsetHeight-window.innerHeight)*0.62,behavior:"instant"})' --after=900
 $S --page=contact.html --out=29_phone_form.png --w=390 --h=844 --theme=day --scroll=0
+# 30 and 31 crop the header row itself, because the complaint about the last pass
+# was air between buttons and a full-page frame shrinks a 14 pixel gap into noise.
+# A 250 px tall viewport keeps the whole bar and nothing under it.
+$S --out=30_header_air.png --w=1500 --h=250 --theme=day --scroll=0
+$S --out=31_header_phone.png --w=390 --h=250 --theme=day --scroll=0

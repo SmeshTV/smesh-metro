@@ -51,7 +51,12 @@ for (const a of process.argv.slice(2)) {
 const PORT = argv.port || '9222';
 const BASE = (argv.base || 'http://localhost:8123').replace(/\/$/, '');
 const ROOT = path.resolve(__dirname, '..');
-const GAP = Number(argv.gap || 8);          /* px of clear air a target should have */
+/* Eight pixels used to be the bar, and the header nav sat at exactly eight, so the
+   column came back clean on a row of seven pills that a person reads as one button.
+   A threshold a page can touch without crossing is not a check. Twelve is the number
+   this site is now built to, and it is measured against the painted box, not the
+   layout box, so a background that bleeds out of a control still counts as crowding. */
+const GAP = Number(argv.gap || 12);          /* px of clear air a target should have */
 const FAST = Number(argv.fast || 260);      /* ms below which a motion is a flash */
 const PAGES = argv.page ? [argv.page] : [
   'index.html', 'courses.html', 'projects.html', 'education.html', 'experience.html',

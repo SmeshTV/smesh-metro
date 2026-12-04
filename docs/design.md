@@ -239,14 +239,28 @@ cannot be a claim on its own. The current figures are in `docs/testing.md` secti
 measured twice in the same instance, once against the pre-optimization commit checked out
 into a worktree, and read through the columns that do not saturate: missed frames, p95,
 layout calls. The budget itself is now gate 17: `tools/check.cjs` reads the two recordings,
-takes the frame clock from the run's own idle scenario, and fails if a scenario's 95th
-percentile goes a quarter past that clock, or its median past twice the clock when the CPU is
-throttled four times, or if a scenario spends more than 300 ms in layout or 1500 ms in style
-recalculation. The clock is read from the run instead of being written into the rule because
+takes the frame clock from the run's own idle scenario, and fails an unthrottled run if a
+scenario's 95th percentile goes a quarter past that clock, if any frame passes 50 ms, or if a
+scenario spends more than 300 ms in layout or 1500 ms in style recalculation. The throttled run
+keeps the two work ceilings and records its cadence without judging it, and that retreat is
+itself a result rather than a convenience. Six passes of one build, one command, one laptop,
+read 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median descent frame with hitch shares from 0
+to 28 percent, and the passes were not separated by anything I could change: the game that had
+been blamed for the earlier reds had gone quiet, a second Chrome instance on a second port
+reproduced the same failure, and a `git stash` of the two stylesheets went green and then red
+with the same CSS. One of those passes held exactly one frame at 60 Hz and not a single frame
+past 50 ms, which is a green page by any human reading and a red one by my rule. The reason is
+structural: a scroll-driven page spends a fixed amount of work per input event, so an instance
+presenting at 240 Hz asks a CPU slowed to a quarter for four times the work per second that a
+60 Hz machine asks for, and the pipeline saturates. No visitor is on a 240 Hz screen that is
+also four times slower than mine, so the throttled cadence measures the test bench. The clock
+is read from the run instead of being written into the rule because
 16.7 ms, the figure the first version used, is one frame at 60 Hz: on an instance that had
 dropped to 60 Hz it failed all four scenarios on a page that had missed nothing at all, which
 made it a rule about the display rather than about the site. Running the same gate against the
-pre-optimization recording turns it red, so the rule has teeth on real code. This is NFR-12.
+pre-optimization recording turns it red on its own measurement, p95 8.4 ms against a 5.3 ms cap
+drawn from that run's idle clock, while its layout of 100 ms passes every work ceiling: the rule
+has teeth on real code, and the teeth are in the run that is stable. This is NFR-12.
 
 ### D8. The page was checked against the list of things that mark a generated site
 
@@ -268,6 +282,28 @@ the tunnel lamps became fittings with a wash under them spaced three times furth
 the street sign stacks its two lines, and the depth gauge had to learn the depth so its
 labels stay readable on a black wall in the day palette. Gate 15 in `tools/check.cjs` keeps
 the list from creeping back, but it can only catch the patterns it knows.
+
+### D9. Controls keep twelve pixels of clear air, and the rule was raised to meet it
+
+**Chosen:** the minimum air between two controls is twelve pixels measured between what
+they paint, not between their layout boxes, and the header row, the language tray, the
+ticket chips, the ride tools and the footer links were all rebuilt to that number.
+**Rejected alternative:** keeping eight, which is what the audit asked for until now and
+what the navigation row happened to be built at, so the column could never go red.
+**Why:** a row of rounded pills eight pixels apart is one visual object. The visitor does
+not read seven destinations, they read a bar with writing in it, and the fact that a number
+was passing is exactly the problem: a threshold a layout can touch without crossing is not
+a test. Twelve pixels is the point at which the air between two pills is wider than the
+hairline that draws each of them, so the eye sees edges instead of a strip.
+**What it cost:** thirty-six pixels across the navigation row, which had to be measured
+again at every width that still shows it: one row at 1151, 1200, 1366, 1500 and 1920, no
+wrap and no sideways scroll at any of them, and the drawer takes the row below 1150 anyway.
+The phone header paid three pixels more between the round switches, and the language tray
+went from three to five inside its own border. Raising the floor also exposed thirty-nine
+pairs across the rest of the site that had been passing at eight to eleven, which is the
+table in `docs/testing.md` section 3e; the ticket strip turned out to be lying on a footer
+link on the 404 page at 390 pixels, and a page with nothing to travel now shows no strip at
+all. This is NFR-13.
 
 ## 6. Open questions
 

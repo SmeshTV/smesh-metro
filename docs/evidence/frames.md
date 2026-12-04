@@ -5,10 +5,13 @@ Every frame in this folder was taken from the site itself, served locally at
 throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
-navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 29 frames
-above were re-taken on 2026-12-03 between 19:44Z and 19:50Z against the tree this pack is
-submitted from, after the quality pass in `docs/testing.md` section 3d, so no frame in the
-appendix is older than the code it shows.
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 30 frames
+above were re-taken on 2026-12-04 between 14:04Z and 14:07Z against the tree this pack is
+submitted from, after the spacing pass in `docs/testing.md` section 3e and after the motion
+budget was re-scoped in section 3b, so no frame in the appendix is older than the code it
+shows. For every descent frame the tool printed the depth it actually reached, and the
+readings are the ones in the captions: `at 1063 px, p 4, -1 m`, `at 3058 px, p 62, -15 m`,
+`at 4340 px, p 100, -24 m`.
 
 The numbering has one gap: there is no frame 06. The number was skipped when the descent was
 re-shot in the day palette, and no image was deleted. Every row below is a file that exists
@@ -44,6 +47,8 @@ in this folder, and every file in this folder has a row.
 | `27_nodict_line.png` | projects.html | 1500×950 | day | A line page in the same state: heading, lead and controls from the markup, the parts that are built from keys switched off rather than left empty. |
 | `28_phone_escalator.png` | index.html | 390×844 | day | The escalator at −15 m on a phone, taken with the last quality pass: the depth gauge's fixed rail is switched off below 700 px, so it no longer paints across the concourse sentence under it, and the label sits clear of the treads. |
 | `29_phone_form.png` | contact.html | 390×844 | day | The contact form at the top of the page on a phone: the ticket strip is not there, because it arrives with the scroll. Before this frame the pill covered the `АТЫҢЫЗ` label and 11.5 px of the name field, and the page was already at the top, so nothing uncovered it. |
+| `30_header_air.png` | index.html | 1500×250 | day | The header row alone, cropped by giving the browser a 250 px tall window instead of cutting the image afterwards. Seven destination pills, then the language tray, then the gong and the theme switch, each with 14 px of clear air. Before this pass the pills stood 8 px apart, which is the exact number the spacing rule accepted, so the audit was green on a row that reads as one button. |
+| `31_header_phone.png` | index.html | 390×250 | day | The same row on a phone, where the seven pills become one menu button: the roundel, the menu, the tray and two round switches at 12 px. This is the frame that shows what the 9 px the phone rule used to set looks like under a thumb. |
 
 ## How each frame is taken
 
@@ -81,9 +86,11 @@ node tools/shots.cjs --out=26_nodict_release.png --theme=day --block='*/locales/
 node tools/shots.cjs --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'
 node tools/shots.cjs --out=28_phone_escalator.png --w=390 --h=844 --theme=day --script='const w=document.querySelector(".descent");const s=window.scrollY+w.getBoundingClientRect().top;window.scrollTo({top:s+(w.offsetHeight-window.innerHeight)*0.62,behavior:"instant"})' --after=900
 node tools/shots.cjs --page=contact.html --out=29_phone_form.png --w=390 --h=844 --theme=day --scroll=0
+node tools/shots.cjs --out=30_header_air.png --w=1500 --h=250 --theme=day --scroll=0
+node tools/shots.cjs --out=31_header_phone.png --w=390 --h=250 --theme=day --scroll=0
 ```
 
-Three things in those lines are not decoration.
+Four things in those lines are not decoration.
 
 The scroll numbers are arithmetic, not trial and error. The descent is 3420 px of travel
 at a 950 px viewport and begins 922 px down the page, so a depth of `m` metres is
@@ -120,6 +127,14 @@ until the Page domain is enabled, and the command wrapper used to resolve with `
 when Chrome answered with an error, so the refusal was swallowed and the night frames were
 written from a page that never got the instruction. The wrapper rejects now, and the tool
 enables the domain first.
+
+Frames 30 and 31 are cropped by asking for a short window, `--h=250`, not by cutting a
+1500×950 image afterwards. The reason is that the complaint they answer is 6 px of air
+between two pills: at full height the appendix image is downscaled into the report and a
+gap that size becomes invisible, while a 250 px window keeps the header at one to one and
+shows the row the way a person scrolling into it sees it. The page is not asked to pretend:
+the header is `position: fixed`, so the same bar is drawn at any viewport height, and the
+descent under it simply is not in the picture.
 
 ## What these frames are not
 
