@@ -53,6 +53,14 @@ if it looks better.
   `.reduced` disables the looping animations and the ride jumps instead of travel.
 - Keep the file count boring. A new page needs an entry in `LINES` or in the nav
   of every page, and an entry in the sitemap section of `docs/design.md`.
+- Scroll-driven values belong on the carrier nodes and nowhere else. `--p` is
+  registered in `base.css` with `inherits: false`, on purpose, because writing it
+  once onto the sticky view and letting it inherit restyles a few hundred elements
+  per frame; the consequence is that `var(--p)` inside any descendant of a
+  carrier resolves to its initial value, 0, silently. A transform or an angle written with `var(--p)` on a child of
+  `.descent__escalator` is not stale, it is a constant nobody notices, which took a
+  CDP probe printing the computed `--p` per node to find. The carriers are the
+  selector list in `assets/js/home.js`, near the top of the descent module.
 
 ## Before you say a change is done
 
@@ -119,7 +127,7 @@ verification.
 When the visual change is real, re-take the appendix rather than describing it:
 
 ```
-sh tools/frames.sh      # all 26 frames, one command, docs/evidence/frames.md lists them
+sh tools/frames.sh      # all 31 frames, one command, docs/evidence/frames.md lists them
 ```
 
 `tools/shots.cjs` takes `--page`, `--w/--h`, `--theme`, `--lang`, `--scroll`,
@@ -130,7 +138,7 @@ page after load, so a frame that needs a click carries that click in its command
 `--scroll` is not taken on trust: the tool walks the page to the bottom and back before it
 asks for a position, scrolls with `behavior: "instant"`, and exits non-zero if the pixels it
 asked for were not reached. The line it prints ends with the depth the page itself reports
-(`at 4340 px, p 100, -24 m`), which is where the numbers in `docs/evidence/frames.md` come
+(`at 6436 px, p 100, -24 m`), which is where the numbers in `docs/evidence/frames.md` come
 from. Without that read-back two frames captioned −24 m were being written at −22 m, because
 `html { scroll-behavior: smooth }` turns a programmatic scroll into an animation and the
 document is still growing when the tool first asks.

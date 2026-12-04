@@ -83,7 +83,9 @@
    set by an IntersectionObserver in home.js; without JavaScript the animations
    simply run, which is the same as before. */
 .paused .cloud, .paused .hero__sun, .paused .descent__lights i, .paused .esc__steps i,
-.paused .esc__rail::after, .paused .arrows, .paused .scrollhint span { animation-play-state: paused; }
+.paused .esc__rail::after, .paused .esc__ceil i, .paused .esc__wall i, .paused .stair__flight i,
+.paused .stair__wall i, .paused .esc__glow, .paused .esc__mouth,
+.paused .arrows, .paused .scrollhint span { animation-play-state: paused; }
 
 /* The skyline is drawn with currentColor, and until now it inherited the text
    colour, so on the night palette the buildings came out the colour of white
@@ -147,14 +149,26 @@
 @keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
 
 /* ---------- the descent ---------- */
-.descent { position: relative; height: 460vh; }
+/* 680 vh instead of 460. The shaft is a story told in five beats, and at 460 the
+   visitor covered a metre of depth in 142 px of scroll: about thirty-three wheel
+   notches for the whole descent, and the escalator, which is the one thing worth
+   looking at, carried full ink for 720 px of it (p 0.507 to 0.717 of a 3420 px span,
+   a little over five metres of depth). At 680 vh the same metre costs 229 px, the
+   descent is about fifty-three notches, the escalator carries full ink from p 0.543
+   to 0.82 = 1525 px, which is 6.7 m of depth and fifteen notches of wheel, and it is
+   on screen at some ink from p 0.46 to 0.92 = 2535 px. The staircase got the same
+   treatment: full ink from p 0.29 to 0.46 = 916 px instead of the 331 px the first
+   window gave it. Nothing about the animation itself got faster or slower; the road
+   between the beats got longer, which is the only honest way to slow a scroll-driven
+   scene down without hijacking the wheel or stealing the page from the keyboard. */
+.descent { position: relative; height: 680vh; }
 .descent__view {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 46%, #05080e 100%);
   isolation: isolate;
   /* The shaft is a closed box: nothing inside it may move the page around it.
      Saying so lets the browser keep layout and painting work in this subtree
-     while the visitor scrolls through 460 vh of it. */
+     while the visitor scrolls through 680 vh of it. */
   contain: paint layout style;
 }
 /* The pavement we stand on before going under it. It is a real element rather
@@ -164,7 +178,7 @@
   position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 3;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.25));
   border-top: 2px solid var(--hair-strong);
-  opacity: clamp(0, calc((0.26 - var(--p)) * 6), 1);
+  opacity: clamp(0, calc((0.16 - var(--p)) * 6), 1);
 }
 .descent__layer { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 84px; }
 /* A layer only asks to be promoted while the shaft is actually on screen. Six
@@ -175,7 +189,7 @@
 /* the shaft we sink into: concentric rings that recede */
 .descent__well {
   z-index: 0;
-  opacity: min(clamp(0, calc((var(--p) - 0.10) * 4), 1), clamp(0, calc((0.94 - var(--p)) * 8), 1));
+  opacity: min(clamp(0, calc((var(--p) - 0.08) * 4), 1), clamp(0, calc((0.94 - var(--p)) * 8), 1));
   background:
     repeating-radial-gradient(ellipse 62% 46% at 50% 52%,
       rgba(255, 255, 255, 0.055) 0 3px,
@@ -197,7 +211,7 @@
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 2px, transparent 2px 92px),
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 58px),
     linear-gradient(180deg, #0b111c 0%, #131c2b 46%, #06090f 100%);
-  opacity: calc(max(0, (var(--p) - 0.14)) * 1.7);
+  opacity: calc(max(0, (var(--p) - 0.12)) * 2.2);
 }
 /* The colour the line throws onto the wall. It used to be part of the layer's
    own background, positioned with calc(var(--p)), which meant the browser had to
@@ -210,7 +224,7 @@
 }
 .descent__lights {
   z-index: 2; overflow: hidden;
-  opacity: min(clamp(0, calc((var(--p) - 0.30) * 2.4), 1), 0.6);
+  opacity: min(clamp(0, calc((var(--p) - 0.18) * 2.2), 1), 0.6);
   mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
 }
 /* The lamps overhead are a tile twice as tall as the screen sliding by exactly
@@ -245,22 +259,39 @@
 .descent__street {
   z-index: 4;
   transform: translateY(calc(var(--p) * -120%));
-  opacity: calc(1 - max(0, var(--p) - 0.10) * 5);
+  opacity: calc(1 - max(0, var(--p) - 0.06) * 8);
 }
 .descent__facade {
   z-index: 5;
-  transform: translateY(calc((0.30 - var(--p)) * 55%));
-  opacity: calc(1 - max(0, var(--p) - 0.40) * 5);
+  transform: translateY(calc((0.20 - var(--p)) * 55%));
+  opacity: calc(1 - max(0, var(--p) - 0.20) * 9);
+}
+/* The staircase between the entrance and the escalator hall. It exists because the
+   descent used to jump from the pavilion straight onto the escalator: two beats for
+   eight metres of depth, and nothing in between to look at while the wheel turned.
+   Now there is a flight to walk down, and it is the same trick as the escalator
+   treads: one plane laid down in its own perspective, one tile taller than the
+   plane, and the tile translated by exactly one tile so the loop is a compositor
+   transform rather than a repaint. */
+.descent__stairs {
+  z-index: 6;
+  opacity: min(clamp(0, calc((var(--p) - 0.22) * 14), 1), clamp(0, calc((0.52 - var(--p)) * 16), 1));
+  transform: scale(calc(0.96 + var(--p) * 0.10)) translateY(calc((var(--p) - 0.38) * 12%));
 }
 .descent__escalator {
-  z-index: 6;
-  opacity: min(clamp(0, calc((var(--p) - 0.34) * 6), 1), clamp(0, calc((0.86 - var(--p)) * 7), 1));
-  transform: scale(calc(0.9 + var(--p) * 0.22));
+  z-index: 7;
+  opacity: min(clamp(0, calc((var(--p) - 0.46) * 12), 1), clamp(0, calc((0.92 - var(--p)) * 10), 1));
+  transform: scale(calc(0.90 + var(--p) * 0.20));
 }
 .descent__concourse {
-  z-index: 7;
-  opacity: clamp(0, calc((var(--p) - 0.80) * 7), 1);
-  transform: translateY(calc((1 - min(1, calc((var(--p) - 0.78) * 6))) * 40px));
+  z-index: 8;
+  /* 0.88 with a rate of 8.5, so the number is exactly 1 at p = 1. The first
+     retiming left it at (p - 0.90) * 8, which reaches 0.8 at the bottom of the
+     page and never more: the hall you arrive in was permanently at four fifths
+     ink, and TC-34, which asserts the concourse is whole at the end of the
+     descent, failed on it. */
+  opacity: clamp(0, calc((var(--p) - 0.88) * 8.5), 1);
+  transform: translateY(calc((1 - min(1, calc((var(--p) - 0.88) * 9))) * 40px));
 }
 /* The nameplate hangs in the entrance itself. It has to be gone before the
    escalator appears, otherwise it ghosts over the steps, so it fades on its own
@@ -268,91 +299,373 @@
    first version ran from p 0.215 to 0.465, which left the card at half ink for
    850 px of scroll, and a half-visible title sitting across the dark stair mouth
    is exactly the muddy frame people call crooked. Now it stays solid to p 0.25
-   and is gone at 0.34, the instant the escalator starts to arrive. */
+   and is gone at 0.20, before the stair mouth is the only thing left to read. */
 .descent__facade .plaque {
   transform: translate(-50%, calc(var(--p) * -26%)) scale(calc(0.96 + var(--p) * 0.24));
-  opacity: clamp(0, calc((0.34 - var(--p)) * 11), 1);
+  opacity: clamp(0, calc((0.18 - var(--p)) * 14), 1);
 }
 
-/* escalator: a lit shaft, glass balustrades and treads that actually move */
+/* ---------- the staircase, −5 m to −12 m ---------- */
+.stair {
+  position: relative; width: min(820px, 90vw); height: 440px;
+  perspective: 680px; perspective-origin: 50% 4%;
+}
+/* The landing light at the foot of the flight: the reason to walk down there. */
+.stair__glow {
+  position: absolute; left: 50%; bottom: -6%; width: 74%; height: 40%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 200, 128, 0.34), rgba(255, 200, 128, 0.08) 56%, transparent 82%);
+}
+/* The stairwell. The first version of this beat was a flight floating in a black
+   frame, which is the same complaint the escalator had: measured at -10 m the
+   flight covered 45 percent of the viewport width and there was nothing beside it.
+   Two walls, hinged on the edge nearest the flight and turned away from the
+   visitor, so the shaft closes over the head of the stairs the way it does when
+   you actually walk down. The tile loop is 130 px in 8.6 s, the slowest thing in
+   the descent: a walked flight passes its surroundings at walking pace, and the
+   right wall runs the same tile backwards because its local x is mirrored. */
+.stair__wall {
+  position: absolute; top: -6%; bottom: 2%; width: 34%;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+.stair__wall i {
+  position: absolute; top: 0; bottom: 0; display: block;
+  background: repeating-linear-gradient(90deg,
+    #232e3d 0 62px,
+    #46586f 62px 65px,
+    #1a2331 65px 127px,
+    #33425e 127px 130px);
+  animation: stairwall 8.6s linear infinite;
+}
+.stair__wall--l { left: -22%; transform-origin: 100% 50%; transform: rotateY(-18deg); }
+.stair__wall--r { right: -22%; transform-origin: 0 50%; transform: rotateY(18deg); }
+.stair__wall--l i { left: -130px; right: 0; }
+/* The light on the wall, painted after the tile because the tile is opaque and
+   covers the box completely: a wash written on the parent is a wash nobody sees,
+   which is how the first two versions of both walls read as bare stripes. Three
+   layers in one overlay: the lit cornice line at ceiling height, a warm-to-black
+   fall from that line down into the dark at floor level, and a darker outer half
+   so the wall turns away from the stairwell. The line is at 14 percent rather
+   than at the top because the mask fades the first tenth of the box away, and a
+   cornice drawn inside a fade is a cornice nobody sees. The tile is four steps
+   lighter than the first version for the same reason: at #151d29 the two walls
+   measured as two black columns standing outside the staircase instead of the
+   shaft closing over it. */
+.stair__wall::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  background:
+    linear-gradient(180deg, transparent 0 14%, rgba(255, 226, 186, 0.5) 14% calc(14% + 3px), transparent calc(14% + 3px)),
+    linear-gradient(180deg, transparent, rgba(255, 208, 150, 0.2) 18%, transparent 48%, rgba(0, 0, 0, 0.6)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 62%);
+}
+.stair__wall--r::after {
+  background:
+    linear-gradient(180deg, transparent 0 14%, rgba(255, 226, 186, 0.5) 14% calc(14% + 3px), transparent calc(14% + 3px)),
+    linear-gradient(180deg, transparent, rgba(255, 208, 150, 0.2) 18%, transparent 48%, rgba(0, 0, 0, 0.6)),
+    linear-gradient(270deg, rgba(0, 0, 0, 0.5), transparent 62%);
+}
+.stair__wall--r i { left: 0; right: -130px; animation-direction: reverse; }
+@keyframes stairwall { to { transform: translate3d(-130px, 0, 0); } }
+/* The lower landing, seen at the foot of the flight. It is the destination of this
+   beat, so it carries the light: a plate with a warm edge and a pool behind it,
+   the same pair the escalator hall uses at its own far end. The 26 percent is not
+   a guess. The flight is laid down in its own perspective, so its far edge lands
+   144 px below the top of a 441 px box at -10 m; a plate pinned to the top of the
+   box floated 105 px of black air above the step it is supposed to arrive at. It
+   goes at the edge instead, and the flight, painted after it, overlaps the join. */
+.stair__landing {
+  position: absolute; left: 22%; right: 22%; top: 26%; height: 7%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #26303f, #121822);
+  box-shadow: inset 0 2px 0 rgba(255, 236, 200, 0.26), inset 0 -2px 0 rgba(255, 236, 200, 0.4),
+    0 -14px 26px -18px rgba(255, 190, 110, 0.55);
+}
+.stair__landing::after {
+  content: ''; position: absolute; left: 22%; right: 22%; bottom: 55%; height: 110%;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, 0.2), transparent 74%);
+}
+.stair__flight {
+  position: absolute; left: 15%; right: 15%; top: 8%; bottom: 6%;
+  transform-origin: 50% 100%;
+  transform: rotateX(56deg);
+  border-radius: 3px;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 96%, transparent);
+}
+/* One tread per 46 px of tile: a bright nosing, a metal line, the deck, and the
+   riser in shadow. The tile is 46 px taller than the plane and moves by exactly
+   46 px, so the loop never shows a seam. 3.4 s per 46 px is 13.5 px a second,
+   slower than the escalator's 14.8 on purpose: stairs are walked, escalators are
+   ridden. The first number, 2.6 s, made the flight move faster than the
+   escalator, which is the opposite of the thing it is supposed to say. */
+.stair__flight i {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 46px); display: block;
+  /* Two layers: a stone tread per 46 px, then one shading band across the whole
+     plane so the flight is brighter under the lamp at its middle and darker at the
+     edges. A single repeating gradient over the full width is what makes a CSS
+     staircase look like a ladder pasted onto a black frame. */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42), rgba(255, 255, 255, 0.05) 46%, rgba(0, 0, 0, 0.42)),
+    repeating-linear-gradient(180deg,
+      #d9e1ea 0 2px,
+      #8d99aa 2px 6px,
+      #2c3441 6px 32px,
+      #0e131b 32px 46px);
+  animation: stairwalk 3.4s linear infinite;
+}
+@keyframes stairwalk { to { transform: translate3d(0, -46px, 0); } }
+/* The two sides of the flight: a narrow stone edge rather than a wide translucent
+   wing. At 15 percent they measured 208 px on screen and read as two boards
+   leaning against a staircase that did not need them. */
+.stair__stringer {
+  position: absolute; top: 6%; bottom: 8%; width: 10%;
+  transform-origin: 50% 100%;
+  transform: rotateX(56deg);
+  background: linear-gradient(180deg, rgba(178, 194, 216, 0.14), rgba(130, 150, 180, 0.08) 44%, rgba(104, 124, 154, 0.18));
+  border-radius: 6px;
+}
+.stair__stringer--l { left: 4%; }
+.stair__stringer--r { right: 4%; }
+/* The handrails lie in the same plane as the steps. Standing them up was the
+   first attempt and the frame shows why: two grey poles floating in front of a
+   staircase, with nothing at their feet. A rail that is laid down with the flight
+   reads as the edge you would hold, and it is the same correction the escalator
+   balustrades needed. They do not move: a staircase is not a conveyor. */
+.stair__rail {
+  position: absolute; top: 13%; bottom: 19%; width: 2.8%;
+  transform-origin: 50% 100%;
+  transform: rotateX(56deg);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1c232d, #a2b0c1 42%, #4a5361);
+  box-shadow: 0 10px 22px -14px #000, inset 1px 0 0 rgba(255, 255, 255, 0.34);
+}
+.stair__rail--l { left: 12.6%; }
+.stair__rail--r { right: 12.6%; }
+/* The board sits at the head of the flight, bottom left. Placed at the top it
+   crossed the escalator's own direction board during the handover between the two
+   scenes, and two half-visible boards floating one over the other is the muddy
+   frame the nameplate rule already learned about. */
+.stair__caption {
+  position: absolute; left: -4%; bottom: 2%;
+  padding: 7px 13px; border-radius: 9px;
+  background: rgba(11, 17, 26, 0.72);
+  border: 1px solid rgba(233, 240, 250, 0.14);
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 0; text-transform: none;
+  color: rgba(238, 244, 252, 0.94);
+}
+.stair__caption::after { content: ' \2193'; color: var(--lc); }
+
+/* escalator: the hall, not a grate. The scene used to be a 640 px trapezoid
+   floating in a dark frame: measured at −15 m the flight covered 34 percent of
+   the viewport width, there was nothing on either side of it and nothing over it,
+   which is why even a slow scroll felt empty. It is a hall now: the flight in the
+   middle, a wall on each side turned toward the same vanishing point, a lamp row
+   overhead, and the lit mouth of the lower concourse at the end of it. */
 .esc {
-  position: relative; width: min(640px, 92vw); height: 340px;
-  perspective: 780px; perspective-origin: 50% 6%;
+  position: relative; width: min(1240px, 96vw); height: 520px;
+  perspective: 620px; perspective-origin: 50% 8%;
+}
+/* The lower hall, seen at the foot of the shaft. It is the destination, so it is
+   the brightest thing down there, and it sits at the vanishing point the treads,
+   the walls and the ceiling lamps all converge on: behind the far edge of the
+   flight, not above it. The first version floated a 448x143 ellipse 190 px over
+   the heads of the steps, which measured as a disc in the dark rather than as a
+   hall, so it is a third of the size and it carries the lip of the landing. */
+.esc__mouth {
+  position: absolute; left: 50%; top: 18%; width: 34%; height: 24%;
+  transform: translateX(-50%);
+  background: radial-gradient(52% 56% at 50% 74%, rgba(255, 208, 140, 0.26),
+    rgba(255, 190, 116, 0.08) 50%, transparent 78%);
+}
+/* The lip of the far landing: a band, not a blob. A soft ellipse alone read as
+   smoke over the steps, and what makes it a hall is the line where the lit floor
+   of the lower concourse begins. */
+.esc__mouth::after {
+  content: ''; position: absolute; left: 6%; right: 6%; bottom: 16%; height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 238, 205, 0.72) 22%,
+    rgba(255, 246, 224, 0.86) 50%, rgba(255, 238, 205, 0.72) 78%, transparent);
 }
 .esc__glow {
   position: absolute; left: 50%; bottom: -4%; width: 78%; height: 44%;
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(255, 205, 140, 0.42), rgba(255, 205, 140, 0.10) 58%, transparent 84%);
 }
-.esc__steps {
-  position: absolute; left: 13%; right: 13%; top: 2%; bottom: 4%;
+/* Two lamps that are not quite steady. A metro hall never holds one brightness,
+   and on a plateau this long - 1525 px of scroll at full ink - a static light is
+   the reason the scene reads as a picture instead of a place. Both loops are only
+   opacity, both are over six seconds, and both stop with everything else when the
+   visitor asks for reduced motion or scrolls away. */
+.esc__glow { animation: breathe 6.4s var(--ease) infinite; }
+.esc__mouth { animation: breathe 7.6s var(--ease) infinite reverse; }
+@keyframes breathe { 0%, 100% { opacity: 0.84; } 50% { opacity: 1; } }
+/* The landing plate at the near end. Without it the flight ended in mid-air: the
+   treads stopped 18 px above the bottom of the box and there was nothing for them
+   to arrive at, which is the same floating-object tell the escalator had before
+   the walls went in. */
+.esc::after {
+  content: ''; position: absolute; left: 16%; right: 16%; bottom: -2%; height: 8%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2b333f, #10161e);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 10px 22px -16px #000;
+}
+/* Ceiling lamps, laid down in the plane above the flight, hinged on its far edge
+   so the row recedes to the mouth. One fitting per 104 px of tile, moving by
+   exactly 104 px, at four seconds and a half a fitting: the slowest loop in the
+   descent, because it is the furthest away. */
+.esc__ceil {
+  position: absolute; left: 29%; right: 29%; top: -8%; height: 34%;
   transform-origin: 50% 100%;
-  transform: rotateX(62deg);
+  transform: rotateX(-20deg);
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+}
+.esc__ceil i {
+  position: absolute; left: 0; right: 0; top: -100%; height: 200%; display: block;
+  /* 9 percent wide, not 13: at 84 px across a 645 px plane a fitting is a disc,
+     and two discs stacked in the dark above the mouth is the shape people call
+     generated. Narrow and long reads as a lamp strip on a ceiling. */
+  background-image: radial-gradient(9% 22% at 50% 50%, rgba(255, 250, 234, 0.9),
+    rgba(255, 214, 150, 0.3) 44%, transparent 76%);
+  /* 64 px per fitting, not 118: the plane is only 174 px of local height, so the
+     first tile size put one lamp in the frame for the whole ride. Three fittings
+     at 4.4 s is 14.5 px a second, the slowest loop in the descent. */
+  background-size: 100% 64px;
+  background-repeat: repeat;
+  animation: ceilrun 4.4s linear infinite;
+}
+@keyframes ceilrun { to { transform: translate3d(0, -64px, 0); } }
+/* The two walls. Each is hinged on the edge nearest the flight and turned away
+   from the visitor, so both converge on the mouth. Panels stream toward the far
+   edge, the same direction the treads move, because the camera is the thing going
+   down. The right wall is the left one mirrored, so its local x runs the other
+   way and the same tile loop plays in reverse.
+   The turn is 26 degrees, not 44. At 44 the projected band was 59 px wide on
+   screen: a dark sliver outside the balustrade that read as nothing, while the
+   marble joints are the reason to put a wall there at all. */
+.esc__wall {
+  position: absolute; top: -12%; bottom: 6%; width: 17%;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 92%, transparent);
+}
+.esc__wall i {
+  position: absolute; top: 0; bottom: 0; display: block;
+  background: repeating-linear-gradient(90deg,
+    #1b2431 0 88px,
+    #3d4b60 88px 92px,
+    #131a25 92px 184px,
+    #303d50 184px 188px);
+  animation: wallrun 6.8s linear infinite;
+}
+/* Not calc(var(--p)) here. --p is registered with `inherits: false` in base.css on
+   purpose, because writing one inherited property every frame onto the sticky view
+   invalidates the style of the whole subtree, and that subtree is the descent: at
+   four times CPU throttle the page measured 124 fps with the number on the layers
+   and 41 to 64 with it inherited. So the depth is written onto ten carrier nodes
+   and nowhere else, and anything below a carrier reads the initial value 0. The
+   first version of these two rules asked for a hall that turns as you sink; the
+   probe answered back 17.7 degrees instead of 26, which is the angle the frozen
+   zero produces. Scroll-driven values belong on the carriers, full stop. */
+.esc__wall--l { left: 0; transform-origin: 100% 50%; transform: rotateY(-26deg); }
+.esc__wall--r { right: 0; transform-origin: 0 50%; transform: rotateY(26deg); }
+/* The light on the walls, after the tile for the same reason as the stairwell:
+   the tile is opaque. A lit cornice at ceiling height, a warm-to-black fall, and
+   the outer half turned away from the escalator. Without the first two the joints
+   read as vertical stripes pasted onto the frame rather than as a hall. */
+.esc__wall::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 238, 208, 0.42) 0 3px, rgba(255, 210, 150, 0.12) 3px 7px, transparent 7px) 0 8%/100% 7px no-repeat,
+    linear-gradient(180deg, rgba(255, 214, 160, 0.14), transparent 36%, rgba(0, 0, 0, 0.6)),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 60%);
+}
+.esc__wall--r::after {
+  background:
+    linear-gradient(180deg, rgba(255, 238, 208, 0.42) 0 3px, rgba(255, 210, 150, 0.12) 3px 7px, transparent 7px) 0 8%/100% 7px no-repeat,
+    linear-gradient(180deg, rgba(255, 214, 160, 0.14), transparent 36%, rgba(0, 0, 0, 0.6)),
+    linear-gradient(270deg, rgba(0, 0, 0, 0.5), transparent 60%);
+}
+.esc__wall--l i { left: -188px; right: 0; }
+.esc__wall--r i { left: 0; right: -188px; animation-direction: reverse; }
+@keyframes wallrun { to { transform: translate3d(-188px, 0, 0); } }
+.esc__steps {
+  position: absolute; left: 22%; right: 22%; top: 12%; bottom: 4%;
+  transform-origin: 50% 100%;
+  transform: rotateX(60deg);
   background: linear-gradient(90deg,
-    rgba(255, 206, 60, 0.85) 0 5px,
-    transparent 5px calc(100% - 5px),
-    rgba(255, 206, 60, 0.85) calc(100% - 5px) 100%);
+    rgba(255, 206, 60, 0.85) 0 6px,
+    transparent 6px calc(100% - 6px),
+    rgba(255, 206, 60, 0.85) calc(100% - 6px) 100%);
   border-radius: 3px;
   overflow: hidden;
-  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 94%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 94%, transparent);
 }
 /* The treads are a separate box, one tile taller than the shaft, so their
-   motion is a translate. It stops 5 px short of each side: that is where the
+   motion is a translate. It stops 6 px short of each side: that is where the
    yellow safety edge painted on the parent shows through. Covering the full
-   width, as the first version did, hid the edges completely. */
+   width, as the first version did, hid the edges completely.
+   34 px per 2.3 s instead of 28 px per 1.9 s. The speed is the same 14.8 px a
+   second - a real escalator moves at about 0.75 m/s - but a wider tread is a
+   tread you can read, and the old 28 px tile with a 3 px white nosing every 28 px
+   is what made the flight look like a grate. */
 .esc__steps i {
-  position: absolute; left: 5px; right: 5px; top: 0; height: calc(100% + 28px); display: block;
-  background: repeating-linear-gradient(180deg,
-    #d9e0e9 0 3px,
-    #93a0b0 3px 7px,
-    #2b333f 7px 24px,
-    #171d27 24px 28px);
-  animation: escalator 1.5s linear infinite;
+  position: absolute; left: 6px; right: 6px; top: 0; height: calc(100% + 34px); display: block;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.34), rgba(255, 255, 255, 0.06) 48%, rgba(0, 0, 0, 0.34)),
+    repeating-linear-gradient(180deg,
+      #dbe3ec 0 2px,
+      #97a3b3 2px 7px,
+      #2b333f 7px 27px,
+      #141a24 27px 34px);
+  animation: escalator 2.3s linear infinite;
 }
-@keyframes escalator { to { transform: translate3d(0, -28px, 0); } }
+@keyframes escalator { to { transform: translate3d(0, -34px, 0); } }
 /* Balustrades: the two side bands of the escalator. They are drawn in the same
-   plane as the treads, rotateX(62deg) about the same bottom edge, because the
+   plane as the treads, rotateX about the same bottom edge, because the
    first version leaned them 22 degrees with a 26 degree turn instead and the
    measured result was two tall slabs standing outside the staircase: 25 px of
    air between a panel and the step edge it was supposed to enclose, and a panel
    bottom 20 px nearer the visitor than the bottom tread. Lying them down in the
    steps' own plane makes the four parts read as one object. */
 .esc__panel {
-  position: absolute; top: 2%; bottom: 4%; width: 13%;
+  position: absolute; top: 12%; bottom: 4%; width: 5%;
   background: linear-gradient(180deg, rgba(196, 212, 232, 0.30), rgba(158, 178, 205, 0.10) 34%, rgba(158, 178, 205, 0.22));
   border: 1px solid rgba(196, 212, 232, 0.18);
   border-radius: 8px;
   transform-origin: 50% 100%;
+  transform: rotateX(60deg);
 }
-.esc__panel--l { left: 0; transform: rotateX(62deg); }
-.esc__panel--r { right: 0; transform: rotateX(62deg); }
+.esc__panel--l { left: 17%; }
+.esc__panel--r { right: 17%; }
 /* The handbelt, not an end cap. It runs the whole length of the balustrade in the
    same plane as the treads, so the shading goes across it and the moving dashes
    are stripes that travel up the screen, the same way the treads do, because the
    camera is the thing going down. */
 .esc__rail {
-  position: absolute; top: 2%; bottom: 4%; width: 4.5%;
+  position: absolute; top: 12%; bottom: 4%; width: 3%;
   background: linear-gradient(90deg, #1d242e, #93a1b2 45%, #454e5b);
   border-radius: 999px;
   overflow: hidden;
   transform-origin: 50% 100%;
+  transform: rotateX(60deg);
   box-shadow: 0 12px 26px -14px #000, inset 1px 0 0 rgba(255, 255, 255, 0.3);
 }
 /* the belt's moving dashes, one tile long extra so the loop has no seam */
 .esc__rail::after {
   content: ''; position: absolute; left: 3px; right: 3px; top: 8px; height: calc(100% + 26px);
   background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0 10px, transparent 10px 26px);
-  animation: handrail 1.2s linear infinite;
+  animation: handrail 1.6s linear infinite;
 }
 @keyframes handrail { to { transform: translate3d(0, -26px, 0); } }
-.esc__rail--l { left: 8.6%; transform: rotateX(62deg); }
-.esc__rail--r { right: 8.6%; transform: rotateX(62deg); }
+.esc__rail--l { left: 19%; }
+.esc__rail--r { right: 19%; }
 /* The direction sign at the head of the escalator. It used to be centred letters
    under the steps, which is both a duplicate of the gauge on the right and the
    shape of a template subtitle. Now it is a small board fixed to the wall to the
    side of the shaft, sentence case, with the arrow in the line colour. */
 .esc__caption {
-  position: absolute; left: -4%; top: -21%;
+  position: absolute; left: -1%; top: -8%;
   padding: 7px 13px; border-radius: 9px;
   background: rgba(11, 17, 26, 0.72);
   border: 1px solid rgba(233, 240, 250, 0.14);
@@ -622,7 +935,7 @@
   .board__to, .board__flap { display: none; }
   .hero__name { font-size: clamp(40px, 14vw, 74px); }
   .hero__in { padding-block: 18px 108px; }
-  .descent { height: 400vh; }
+  .descent { height: 540vh; }
   /* The hint is one sentence and an arrow. Its box was set to 90% of the screen
      while the text inside it kept `nowrap`, so the box stayed centred and the
      sentence ran out of both sides of it: at 390 px the audit measured the words
@@ -641,13 +954,20 @@
      of "Станция кіреберісі" off the left edge of a phone. They keep their place
      in the drawing and lose the centring: anchored to the near edge instead,
      where the whole board is readable. */
-  .esc__caption { font-size: 12px; padding: 6px 10px; left: 0; top: -14%; }
+  .esc__caption { font-size: 12px; padding: 6px 10px; left: 2%; top: -12%; }
+  .stair__caption { font-size: 12px; padding: 6px 10px; left: 2%; bottom: 2%; }
   .descent__facade .plaque {
     left: 4px; padding: 8px 14px;
     transform: translate(0, calc(var(--p) * -26%)) scale(calc(0.9 + var(--p) * 0.16));
   }
   .plaque b { font-size: 15px; }
-  .esc { width: min(640px, 84vw); }
+  /* The hall at phone width. The desktop dolly takes the flight from 0.86 to 1.12
+     of its size, which at 1240 px is a move toward the mouth and at 370 px pushes
+     the outer walls and the direction board off the edge of the screen. The phone
+     keeps the same scene with a shallower push and a box that already fits. */
+  .esc { width: min(760px, 94vw); height: 400px; }
+  .descent__escalator { transform: scale(calc(0.94 + var(--p) * 0.10)); }
+  .stair { width: 92vw; height: 320px; }
   .pavilion { width: min(680px, 86vw); }
   .hall__frieze { height: 30px; }
   .hall__lamps i { width: 46px; height: 10px; }
@@ -662,5 +982,15 @@
      goes; the copy then stops short of what is left, rail and number together
      83 px, instead of running under them. */
   .gauge__stage { display: none; }
+  /* ... and the whole gauge moves to the top right corner. Centred at 50 % it sat
+     on the flight: at 390 px the scene is 92 vw wide, so the depth number was
+     drawn across the third tread from the top. Under the header there is nothing
+     to collide with in any of the five beats. */
+  .gauge { top: 76px; transform: none; }
+  /* The rail goes with it. It is a 190 px fixed line at the right edge, and the
+     escalator hall is now 94 vw wide, so the line ran down the right hand side of
+     the treads with a red dot sitting on a moving step. The number carries the
+     depth on its own at this width. */
+  .gauge__rail { display: none; }
   .descent__concourse .in { width: calc(92vw - 96px); }
 }

@@ -64,7 +64,7 @@ requirement behind them, two requirements with no test at all, and one evidence 
 | 7 | TC-06 probes `prevDisabled` but its `pass` predicate ignores it | **Accepted** | The predicate now requires `prevDisabled === true`. Measured in the recorded run: `"prevDisabled":true` |
 | 8 | FR-16, the station chime, has no test anywhere; the case it was credited to reads theme, background and label only | **Accepted.** A requirement I had written and then not proved | TC-28: off by default with nothing stored, on shows `Станция гонгі қосулы` in both the label and the title and writes `smetro.sound`, off again renames itself. The audible part stays in the partner test, where ears are the instrument |
 | 9 | NFR-10 is credited to gate check #7, and check #7 never looks at a `<noscript>` block | **Accepted.** This is the same failure class as row 1: a citation pointing at a tool that cannot see the thing | Gate check #13 written. It found a real defect immediately: the landing page's notice was English inside a Kazakh document while the other nine pages were already honest |
-| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `315 keys x 3 languages` and `449 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
+| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `317 keys x 3 languages` and `469 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
 
 ## 4. What neither agent found
 
@@ -172,4 +172,31 @@ gap into noise. Then the same file got a second column: `plate` measures a borde
 box against the controls it touches, and `assets/css/home.css` moved the hero nameplate 28 px
 below the button row, which is the fix that column now guards. Requirements grew NFR-13, twice,
 and design grew D9 and D10.
+
+## 9. The round where the instruments remembered the design
+
+The next message was about feel, not about boxes: I go down the stairs too fast, make the
+descent longer so a person can actually see the animation. The fix is one number, `.descent`
+from `460vh` to `680vh`, which buys 229 px of scroll per metre of depth instead of 142, about
+fifty-three mouse-wheel notches for the whole trip instead of thirty-three. The interesting
+part is what broke afterwards, and none of it was the page.
+
+| What happened | Why it matters more than the CSS |
+|---|---|
+| The appendix captions and the audit stops were pixel numbers copied from the old descent | `tools/frames.sh` asked for scroll 1063 to photograph −1 m, and after the change −1 m is 1156 px down. Nothing failed. The frames would have gone quietly wrong, caption and picture disagreeing, which is the E27 defect returning through a different door | Both tools now derive their stops from the page: `frames.sh` prints `scroll = 926 + (metres / 24) * 5510` in its own header and the tool prints the depth it actually reached, and `tools/audit.cjs` visits fractions of the travel rather than depths in pixels. The six appendix readings moved with the design (1063→1156, 2059→2304, 3058→4370, 4340→6436), which is the proof that the appendix followed the code instead of being left beside it |
+| The phone audit read `close 28, plate 4, overlay 6` after the change, on a page that had no new crowding | One copied stop had landed past the concourse, into the departures board, where 28 pairs of board cells are close together and are meant to be | Fixed by the same change as the row above. A tool can be right about a scroll position it was never told correctly |
+| Two escalator walls were written as `rotateY(calc(-26deg + var(--p) * 8deg))` and did not turn | The first two guesses were a stale build and a specificity fight. A probe that printed the computed `--p` per node answered `0.6258` on the carrier and `0` on the wall: `base.css` registers `--p` with `inherits: false` on purpose, so a scroll value on a descendant is not late and not overridden, it is silently the initial value. The browser's 17.7° was the static 26° minus a term that had never existed | The cheapest kind of bug to write and the most expensive to see, because the page still looks like a page. The walls went back to static angles, and the convention is written into `AGENTS.md` with the probe that found it, so the next feature reads it before it inherits nothing (E38) |
+| The descent then failed its own motion budget: `p95 8.3ms above the 5.3ms cap`, and on the throttled pass `1900ms of recalculation above 1500` | The page had not got slower. The scenario promised "the whole trip in four seconds", so a 61 percent longer travel became 1378 px a second, about fourteen wheel notches every second, and the second failure was a ceiling written as a total for a sample that had grown | The scenario is now timed at a fixed 900 px a second and lets the trip take 5.8 s, and both work ceilings are the same calibration stated as a rate: 75 ms of layout and 375 ms of recalculation per sampled second, in `tools/perf.cjs` and in gate 17 identically (E39). A budget written as a total is a budget on the length of the test |
+| Six consecutive runs of the finished tree read p95 4.3, 4.4, 4.4, 4.4, 4.5 and 4.5 ms. An earlier bisect of one mask had returned 8.2 and 5.2 for CSS that was byte-identical | A single p95 is a sample, not a measurement. The mask story is in the pack because it is the honest version of it: the effect was real enough to measure twice and unstable enough that I stopped believing one run | The bisect was re-run repeatedly before any conclusion, and every frame figure in the report now carries its spread. The masks stayed: a `mask-image` on a box whose child animates does make the parent a render surface that is re-rasterised every frame, which is worth knowing and was not worth losing the fade for |
+
+What changed in the code, in one line each: the descent got longer; the staircase was rebuilt
+as a scene rather than an object, with two stairwell walls hinged away from the visitor, a lit
+cornice and a landing that carries the light, and its full-ink plateau went from 331 px of
+scroll to 916; the escalator hall got converging walls, receding ceiling fittings and treads
+wide enough to read as steps, with its plateau from 720 px to 1525; both beat windows were
+re-timed so the visitor sits in each scene instead of passing through a frame of it. The
+instruments were repaired as above: `tools/audit.cjs`, `tools/frames.sh`, `tools/perf.cjs`
+and `tools/check.cjs`.
+`AGENTS.md` gained the `--p` convention, and the appendix gained frame 32: the
+staircase on the night palette, at the depth where the walk down actually happens.
 

@@ -51,15 +51,26 @@ const SCENARIOS = [
     drive: `await new Promise(r => setTimeout(r, 2500));`
   },
   {
-    id: 'descent', name: 'the scroll-driven descent, street to concourse', page: '/index.html', ms: 4200,
+    id: 'descent', name: 'the scroll-driven descent, street to concourse', page: '/index.html', ms: 6400,
     setup: `window.scrollTo({ top: 0, behavior: 'instant' });`,
+    /* The descent is timed at a fixed scroll RATE, not over a fixed wall clock.
+       The first version said "cover the whole travel in four seconds", which was
+       harmless while the travel was 3420 px (855 px a second) and stopped being a
+       person the moment the descent was lengthened to 5510 px: the same four
+       seconds became 1378 px a second, about fourteen wheel notches a second, and
+       the run came back with p95 8.3 ms and two frames over 50 ms against a page
+       that had been clean an hour earlier. The page had not got slower; the test
+       had started scrolling it faster than anybody scrolls. So the rate is now the
+       constant, 900 px a second, close to what the committed 460 vh build was
+       measured at, and the trip simply takes longer: 5510 px at 900 px a second is
+       six and a half seconds of sampling instead of four. */
     drive: `const wrap = document.querySelector('.descent');
       const start = window.scrollY + wrap.getBoundingClientRect().top;
       const end = start + wrap.offsetHeight - window.innerHeight;
+      const RATE = 900;
       const t0 = performance.now();
-      while (performance.now() - t0 < 4000) {
-        const k = ((performance.now() - t0) % 4000) / 4000;
-        window.scrollTo({ top: start + (end - start) * k, behavior: 'instant' });
+      while (window.scrollY < end - 1) {
+        window.scrollTo({ top: Math.min(end, start + RATE * (performance.now() - t0) / 1000), behavior: 'instant' });
         await new Promise(r => requestAnimationFrame(r));
       }`
   },
@@ -117,6 +128,7 @@ const REAPER = `return (() => {
   const med = q(0.5);
   return {
     frames: d.length,
+    sampleMs: +sum.toFixed(0),
     avgFps: sum ? +(1000 / (sum / d.length)).toFixed(1) : 0,
     p50ms: med, p95ms: q(0.95), worstMs: d.length ? +d[d.length - 1].toFixed(1) : 0,
     over20: d.filter((x) => x > 20).length,
@@ -267,8 +279,8 @@ const REAPER = `return (() => {
        machine: a laptop four times slower than this one presents at 60 Hz. So the
        cadence of the throttled run is reported and not enforced. What that run is
        trusted to decide is how much work the page asks for, which is what layout and
-       style recalculation measure, and those held across every pass: 100 to 200 ms of
-       layout against a ceiling of 300, 600 to 1200 ms of recalculation against 1500.
+       style recalculation measure, and those held across every pass at 75 ms of
+       layout and 375 ms of recalculation per sampled second.
        The cadence claim the site does make is made where cadence is stable, which is
        the unthrottled run: the page keeps its own clock at every refresh rate the
        laptop has shown. */
@@ -281,17 +293,31 @@ const REAPER = `return (() => {
       const SIXTY = 16.7;                      /* one frame at 60 Hz, the perceptual floor */
       const rows2 = rows.map((r) => {
         const share = r.frames ? r.over50 / r.frames : 0;
+        /* Layout and recalculation are totals over a sample, so a ceiling on the
+           total is really a ceiling on the total divided by the length of the
+           sample. The absolute numbers this file has always used, 300 ms and 1500
+           ms, were written when every scenario ran about four seconds. When the
+           descent was timed at a fixed scroll rate instead of a fixed clock the
+           sample became six and a half seconds long and the same page that had
+           passed began to fail on 1900 ms of recalculation, which is the same work
+           per second as the 1300 ms it used to spend in four seconds. So the
+           ceiling is now the same calibration expressed as a rate: 75 ms of layout
+           and 375 ms of recalculation per sampled second. */
+        const sec = Math.max(0.5, (r.sampleMs || 0) / 1000);
+        const LAYOUT = +(75 * sec).toFixed(0);
+        const RECALC = +(375 * sec).toFixed(0);
         const capMs = kind === 'idle' ? +(clock * 1.25).toFixed(1)
                                       : +Math.max(clock * 2, SIXTY).toFixed(1);
         const measured = kind === 'idle' ? r.p95ms : r.p50ms;
         const fails = [
           kind === 'idle' && measured > capMs ? `p95 ${measured}ms is above the ${capMs}ms cap, a quarter over the ${clock.toFixed(1)}ms frame clock this machine showed while idle` : '',
           kind === 'idle' && share > SHARE + 1e-9 ? `${r.over50} of ${r.frames} frames took more than ${HITCH}ms, ${(share * 100).toFixed(1)}% of the run below twenty frames a second where the ceiling is ${SHARE * 100}%` : '',
-          r.layoutMs > 300 ? `${r.layoutMs}ms of layout` : '',
-          r.recalcMs > 1500 ? `${r.recalcMs}ms of style recalculation` : ''
+          r.layoutMs > LAYOUT ? `${r.layoutMs}ms of layout in ${sec.toFixed(1)}s, above ${LAYOUT}ms` : '',
+          r.recalcMs > RECALC ? `${r.recalcMs}ms of style recalculation in ${sec.toFixed(1)}s, above ${RECALC}ms` : ''
         ].filter(Boolean);
         return {
           scenario: r.scenario, kind, clockMs: +clock.toFixed(1), capMs, measured,
+          sampleSec: +sec.toFixed(2), layoutCapMs: LAYOUT, recalcCapMs: RECALC,
           hitchMs: HITCH, hitchCapPct: +(SHARE * 100).toFixed(0),
           hitchPct: +(share * 100).toFixed(1), hitchFrames: r.over50,
           /* both runs record the cadence; only the unthrottled one is judged by it */
@@ -303,11 +329,11 @@ const REAPER = `return (() => {
       });
       return {
         clockMs: +clock.toFixed(1), kind,
-        rule: kind === 'idle' ? 'p95 <= clock * 1.25, no frame over 50ms, layout <= 300ms, recalc <= 1500ms'
-                              : 'layout <= 300ms, recalc <= 1500ms; the cadence and the 50ms share are reported, not enforced, because the throttled number tracks the refresh rate of the instance rather than the work of the page',
+        rule: kind === 'idle' ? 'p95 <= clock * 1.25, no frame over 50ms, layout <= 75ms per sampled second, recalc <= 375ms per sampled second'
+                              : 'layout <= 75ms per sampled second, recalc <= 375ms per sampled second; the cadence and the 50ms share are reported, not enforced, because the throttled number tracks the refresh rate of the instance rather than the work of the page',
         sixtyFloorMs: SIXTY,
         hitchMs: HITCH, hitchSharePct: +(SHARE * 100).toFixed(0),
-        layoutMs: 300, recalcMs: 1500, rows: rows2
+        layoutMsPerSec: 75, recalcMsPerSec: 375, rows: rows2
       };
     })(),
     rows

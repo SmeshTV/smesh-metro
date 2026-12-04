@@ -85,6 +85,8 @@
   "home.count": "Six lines, {stations} stops, three languages.",
   "home.street": "Street level",
   "home.entrance": "Station entrance",
+  "home.stairs": "Down the stairs",
+  "home.stairsStage": "Stairs",
   "home.escalator": "Going down",
   "home.escalatorStage": "Escalator",
   "home.concourse": "Concourse",

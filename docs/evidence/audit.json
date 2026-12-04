@@ -1,5 +1,5 @@
 {
- "ran": "2026-12-04T19:37:26.362Z",
+ "ran": "2026-12-04T21:29:17.213Z",
  "gap": 12,
  "fast": 260,
  "rows": [
@@ -65,6 +65,15 @@
     },
     {
      "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -85,7 +94,7 @@
    "small": [],
    "counts": {
     "controls": 15,
-    "motions": 36
+    "motions": 37
    },
    "page": "index.html",
    "theme": "day",
@@ -109,20 +118,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -133,51 +203,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 20,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "day",
-   "scroll": 1063,
-   "state": "top"
+   "scroll": 1142,
+   "state": "at p4"
   },
   {
    "viewport": "1500x950",
@@ -196,20 +239,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -220,51 +324,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 20,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "day",
-   "scroll": 2059,
-   "state": "top"
+   "scroll": 2740,
+   "state": "at p33"
   },
   {
    "viewport": "1500x950",
@@ -283,20 +360,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -307,51 +445,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 20,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "day",
-   "scroll": 3058,
-   "state": "top"
+   "scroll": 4393,
+   "state": "at p63"
   },
   {
    "viewport": "1500x950",
@@ -370,20 +481,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -394,51 +566,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 20,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "day",
-   "scroll": 4340,
-   "state": "top"
+   "scroll": 6432,
+   "state": "at p100"
   },
   {
    "viewport": "1500x950",
@@ -1468,6 +1613,15 @@
     },
     {
      "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -1488,7 +1642,7 @@
    "small": [],
    "counts": {
     "controls": 15,
-    "motions": 35
+    "motions": 36
    },
    "page": "index.html",
    "theme": "night",
@@ -1512,20 +1666,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -1536,51 +1751,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 21,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "night",
-   "scroll": 1063,
-   "state": "top"
+   "scroll": 1142,
+   "state": "at p4"
   },
   {
    "viewport": "1500x950",
@@ -1599,20 +1787,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -1623,51 +1872,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 21,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "night",
-   "scroll": 2059,
-   "state": "top"
+   "scroll": 2740,
+   "state": "at p33"
   },
   {
    "viewport": "1500x950",
@@ -1686,20 +1908,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -1710,51 +1993,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 21,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "night",
-   "scroll": 3058,
-   "state": "top"
+   "scroll": 4393,
+   "state": "at p63"
   },
   {
    "viewport": "1500x950",
@@ -1773,20 +2029,81 @@
     }
    ],
    "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
+   "speed": [],
    "fastOnce": [],
    "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
     {
      "el": "i.anim",
      "ms": 3200,
@@ -1797,51 +2114,24 @@
      "prop": "rush"
     },
     {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
      "el": "i.anim",
-     "ms": 1500,
+     "ms": 2300,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 22,
-    "motions": 35
+    "controls": 21,
+    "motions": 43
    },
    "page": "index.html",
    "theme": "night",
-   "scroll": 4340,
-   "state": "top"
+   "scroll": 6432,
+   "state": "at p100"
   },
   {
    "viewport": "1500x950",
@@ -2880,6 +3170,15 @@
     },
     {
      "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -2900,272 +3199,11 @@
    "small": [],
    "counts": {
     "controls": 9,
-    "motions": 24
+    "motions": 25
    },
    "page": "index.html",
    "theme": "day",
    "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "day",
-   "scroll": 1063,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "day",
-   "scroll": 2059,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "day",
-   "scroll": 3058,
    "state": "top"
   },
   {
@@ -3185,23 +3223,452 @@
    "loops": [
     {
      "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 21,
-    "motions": 16
+    "controls": 10,
+    "motions": 29
    },
    "page": "index.html",
    "theme": "day",
-   "scroll": 4340,
-   "state": "top"
+   "scroll": 987,
+   "state": "at p4"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 29
+   },
+   "page": "index.html",
+   "theme": "day",
+   "scroll": 2064,
+   "state": "at p33"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 29
+   },
+   "page": "index.html",
+   "theme": "day",
+   "scroll": 3178,
+   "state": "at p63"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    },
+    {
+     "el": "div.arrows.anim",
+     "ms": 1800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "bob"
+    },
+    {
+     "el": "div.esc__rail.esc__rail--l::after",
+     "ms": 1600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "handrail"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 27
+   },
+   "page": "index.html",
+   "theme": "day",
+   "scroll": 4552,
+   "state": "at p100"
   },
   {
    "viewport": "390x844",
@@ -4231,6 +4698,15 @@
     },
     {
      "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -4251,272 +4727,11 @@
    "small": [],
    "counts": {
     "controls": 9,
-    "motions": 23
+    "motions": 24
    },
    "page": "index.html",
    "theme": "night",
    "scroll": 0,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "night",
-   "scroll": 1063,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "night",
-   "scroll": 2059,
-   "state": "top"
-  },
-  {
-   "viewport": "390x844",
-   "horizontalScroll": 0,
-   "close": [],
-   "plate": [],
-   "overlay": [],
-   "segments": 3,
-   "out": [],
-   "clipped": [],
-   "fast": [],
-   "driven": [
-    {
-     "el": "span.gauge__mark",
-     "ms": 100
-    }
-   ],
-   "fastLoop": [],
-   "speed": [
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "name": "handrail",
-     "ms": 1200
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "name": "handrail",
-     "ms": 1200
-    }
-   ],
-   "fastOnce": [],
-   "loops": [
-    {
-     "el": "i.anim",
-     "ms": 3200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "rush"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "i.anim",
-     "ms": 1500,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "escalator"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--r::after",
-     "ms": 1200,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
-    }
-   ],
-   "small": [],
-   "counts": {
-    "controls": 10,
-    "motions": 23
-   },
-   "page": "index.html",
-   "theme": "night",
-   "scroll": 3058,
    "state": "top"
   },
   {
@@ -4536,23 +4751,452 @@
    "loops": [
     {
      "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
      "name": "animation",
      "fn": "linear",
      "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
     }
    ],
    "small": [],
    "counts": {
-    "controls": 21,
-    "motions": 16
+    "controls": 10,
+    "motions": 29
    },
    "page": "index.html",
    "theme": "night",
-   "scroll": 4340,
-   "state": "top"
+   "scroll": 987,
+   "state": "at p4"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 29
+   },
+   "page": "index.html",
+   "theme": "night",
+   "scroll": 2064,
+   "state": "at p33"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    },
+    {
+     "el": "div.arrows.anim",
+     "ms": 1800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "bob"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 28
+   },
+   "page": "index.html",
+   "theme": "night",
+   "scroll": 3178,
+   "state": "at p63"
+  },
+  {
+   "viewport": "390x844",
+   "horizontalScroll": 0,
+   "close": [],
+   "plate": [],
+   "overlay": [],
+   "segments": 3,
+   "out": [],
+   "clipped": [],
+   "fast": [],
+   "driven": [],
+   "fastLoop": [],
+   "speed": [],
+   "fastOnce": [],
+   "loops": [
+    {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
+     "el": "div.esc__mouth.anim",
+     "ms": 7600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
+     "el": "div.esc__glow.anim",
+     "ms": 6400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 4400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "ceilrun"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3400,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwalk"
+    },
+    {
+     "el": "i.anim",
+     "ms": 3200,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "rush"
+    },
+    {
+     "el": "i.anim",
+     "ms": 2300,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "escalator"
+    },
+    {
+     "el": "div.arrows.anim",
+     "ms": 1800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "cubic-bezier(0.22",
+     "prop": "bob"
+    },
+    {
+     "el": "div.esc__rail.esc__rail--l::after",
+     "ms": 1600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "handrail"
+    }
+   ],
+   "small": [],
+   "counts": {
+    "controls": 10,
+    "motions": 27
+   },
+   "page": "index.html",
+   "theme": "night",
+   "scroll": 4552,
+   "state": "at p100"
   },
   {
    "viewport": "390x844",

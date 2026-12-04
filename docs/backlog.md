@@ -22,7 +22,7 @@ file, which is described in `docs/ai-workflow.md`.
 | 3 | Ride engine: doors, travel, card swap, announcement | FR-07 | M | done | iteration 1 |
 | 4 | Strip map in real pixels, keyboard and click targets | FR-08, NFR-03 | M | done | iteration 1 |
 | 5 | Station deep links through the URL fragment | FR-09 | M | done | iteration 1 |
-| 6 | Street-to-concourse descent with a depth gauge | FR-03 | M | done | iteration 1 |
+| 6 | Street-to-concourse descent with a depth gauge | FR-03 | M | done | iteration 1; lengthened to 680 vh and rebuilt as five scenes, 2026-12-04 |
 | 7 | Departures board and line cards | FR-04 | S | done | iteration 1 |
 | 8 | Contact, privacy and 404 pages | FR-12, FR-13, FR-15 | M | done | iteration 1 |
 | 9 | Ticket strip remembering ridden stations | FR-06 | S | done | iteration 1 |
@@ -103,8 +103,9 @@ What this iteration has produced so far, in order:
   description in three languages, added gate check 11 for that class of bug and TC-26 for
   the page itself. The suite went from 25 cases to 26 and still reports 26/26.
 - The screenshot pass produced 26 frames in `docs/evidence/shots/`, listed with captions
-  in `docs/evidence/frames.md`; the appendix is 30 frames now, after the spacing pass added
-  the two header crops. Reading them found three more defects the suite was blind
+  in `docs/evidence/frames.md`; the appendix is 31 frames now, after the spacing pass added
+  the two header crops and the descent pass added the staircase on the night palette.
+  Reading them found three more defects the suite was blind
   to: the ticket progress bar filled with the text colour, which looked like an unfinished
   box on the night palette; the depth number in the gauge sitting on the rail mark; and
   both columns of the privacy page titled `Қысқаша` because they shared one dictionary
@@ -194,7 +195,7 @@ generated, and the clouds are crooked.
   TC-35 proves the tunnel rushes and slows for the direction of travel) and the gate from 14
   checks to 17. The size gate was also corrected: it had been counting six repository files
   that never get uploaded, so it disagreed with `tools/package.cjs` by 18 KB. Both now
-  report 437 KB for the same 41 files.
+  report 469 KB for the same 41 files.
 
 ## Items cut and why
 

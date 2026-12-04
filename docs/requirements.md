@@ -37,7 +37,7 @@ Priority scale: **M** must, **S** should, **C** could.
 | ID | Priority | Requirement | Proof |
 |----|----------|-------------|-------|
 | NFR-01 | M | No dependency, no build step and no runtime request leaves the host: fonts are self-hosted subsets, all artwork is inline SVG. | check.cjs #1 and #8, TC-01 |
-| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 449 KB in 41 files. | check.cjs #10 |
+| NFR-02 | M | The whole site stays below 2 MB and uploads as plain files. Measured: 469 KB in 41 files. | check.cjs #10 |
 | NFR-03 | M | Usable from 320 px up: the header never overflows and the page never scrolls sideways. | TC-13 |
 | NFR-04 | S | Both themes are readable, and colour alone never carries the only meaning of a control. | TC-05, manual review |
 | NFR-05 | M | `prefers-reduced-motion` is honoured: the descent and the ride deliver the same content without travelling. | TC-02 (control), TC-14 |

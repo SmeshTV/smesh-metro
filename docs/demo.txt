@@ -10,9 +10,12 @@ LIVE SITE
 
 SIXTY SECONDS
   1. Open the address. The page is a street: the name, the skyline, a metro sign.
-  2. Scroll down. The page takes you through the entrance, down the shaft, along an
-     escalator and into the concourse. The gauge on the right counts the depth in
-     metres and names the stage you are in.
+  2. Scroll down, at the pace you would walk it. The page takes you from the street to
+     the entrance pavilion at minus one metre, down a lit stairwell, along the escalator
+     hall and into the concourse at minus twenty-four. Twenty-four metres costs about
+     fifty wheel notches, so each scene is a beat you sit in rather than a frame you
+     pass. The gauge on the right counts the depth in metres and names the stage you
+     are in.
   3. Keep scrolling. A map of six lines and twenty-six stations appears, and below it
      a departures board.
   4. Click any coloured line on the board or the map. You are on that line.

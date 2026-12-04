@@ -85,6 +85,8 @@
   "home.count": "Алты сызық, {stations} станция, үш тіл.",
   "home.street": "Көше деңгейі",
   "home.entrance": "Станция кіреберісі",
+  "home.stairs": "Сатымен түсеміз",
+  "home.stairsStage": "Саты",
   "home.escalator": "Төмен түсеміз",
   "home.escalatorStage": "Эскалатор",
   "home.concourse": "Вестибюль",

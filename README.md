@@ -34,7 +34,9 @@ behaviour needs a server that does the same.
 ## Layout
 
 ```
-index.html            the descent from the street into the network
+index.html            the descent from the street into the network: pavilion,
+                      staircase, escalator hall, concourse, 680 vh of scroll for
+                      24 metres of depth
 education.html        L1 - schools and university
 courses.html          L2 - what I studied
 projects.html         L3 - what I built
@@ -78,11 +80,12 @@ docs/                 requirements, stories, design, diagrams, tests, AI log
 The two PDF tools print through a running Chrome. `tools/pdf.cjs` asks the browser to
 prefer the document's own `@page` rule, and on the report that call never returns. It was
 re-run against this build and against the one before it: the page reported `complete` with
-all 30 frames decoded and the print was still unanswered after 95 seconds; on earlier drafts
+all 31 frames decoded and the print was still unanswered after 95 seconds; on earlier drafts
 it was given 240, 420 and 600
-seconds and answered none of them. The same document printed by the headless command line
-takes about 1.2 seconds, three runs of this build reading 1.18, 1.17 and 1.15 s and writing
-the same 3,820,898 bytes into a 71-page PDF, so the report is printed that way:
+seconds and answered none of them, and `tools/pdf2.cjs`, which sets A4 explicitly instead of
+asking for the document's page size, also gave up after 240 seconds on this build. The same
+document printed by the headless command line takes about 1.4 seconds and writes 4.42 MB
+into a 75-page PDF, so the report is printed that way:
 
 ```
 chrome --headless=new --no-pdf-header-footer \
@@ -92,7 +95,7 @@ chrome --headless=new --no-pdf-header-footer \
 It costs the page footer. The page numbers in the earlier draft came from the protocol
 call that now hangs, and Chrome prints no `@page` margin boxes, so the report has no
 numbering. The evidence document, which carries no screenshots, does answer the same call,
-in six seconds, and keeps its numbering.
+in under a second, and keeps its numbering.
 
 ## What the code does
 

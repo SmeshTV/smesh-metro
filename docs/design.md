@@ -18,7 +18,7 @@ Kazakh, Russian and English.
 The editable version is `docs/diagrams/sitemap.mmd`.
 
 ```
-                    index.html  (the descent: street -> entrance -> escalator -> tunnel -> concourse)
+                    index.html  (the descent: street -> pavilion -> staircase -> escalator hall -> concourse)
                         |
             +-----------+------------+
             |   the network map      |  departures board, line cards
@@ -51,12 +51,16 @@ and every line passes through x=620 where the two transfer walkways are drawn.
 +--------------------------------------------------------------+
       (scroll)
 +--------------------------------------------------------------+
-|            escalator well, treads moving, handrails           |
-|              -8 m   descending                                 |
+|        entrance pavilion: canopy arcs, nameplate, mouth       |
+|              -1 m   the well closes over it at -6 m          |
 +--------------------------------------------------------------+
+|      staircase: lit stairwell walls, treads walking down,     |
+|      handrails in the plane of the flight, landing alight     |
+|              -7 m to -11 m, the beat holds its ink            |
 +--------------------------------------------------------------+
-|            tunnel: lights rushing past, -16 m                 |
-+--------------------------------------------------------------+
+|   escalator hall: walls converge on the mouth, ceiling        |
+|   fittings recede, treads with yellow edges, lamps breathing  |
+|              -13 m to -20 m                                   |
 +--------------------------------------------------------------+
 |   concourse: tiled wall, lamp row, six-colour mosaic  -24 m   |
 |  +--------------------------------------------------------+   |
@@ -129,7 +133,11 @@ Motion: doors 620 ms, travel 1000 ms, opening 620 ms, the strip fill 700 ms, all
 from one `--ease` variable. The descent is driven by a single `--p` number written once
 per frame onto the ten nodes that read it, so every layer in it is a CSS expression of the
 same progress instead of four scroll listeners. The lamps overhead run on one painted tile
-translated by exactly one tile; the escalator treads and handrails on the same trick.
+translated by exactly one tile; the escalator treads and handrails, the staircase flight and
+the two stairwell walls on the same trick. The descent is 680 vh of scroll for 24 metres of
+depth, which at a 950 px viewport is 229 px per metre, about fifty-three notches of a mouse
+wheel; that number is the design, not the `vh`, because the `vh` only decides how much scroll
+a metre costs, and a metre that costs 142 px is a metre a visitor does not see.
 
 ## 5. Decisions and what they cost
 
@@ -241,7 +249,11 @@ into a worktree, and read through the columns that do not saturate: missed frame
 layout calls. The budget itself is now gate 17: `tools/check.cjs` reads the two recordings,
 takes the frame clock from the run's own idle scenario, and fails an unthrottled run if a
 scenario's 95th percentile goes a quarter past that clock, if any frame passes 50 ms, or if a
-scenario spends more than 300 ms in layout or 1500 ms in style recalculation. The throttled run
+scenario spends more than 75 ms in layout or 375 ms in style recalculation per sampled second.
+Those two ceilings were absolute totals, 300 ms and 1500 ms, until the descent got longer and a
+six-second sample failed on a page spending the same work per second as the four-second sample
+that had passed, which is what telling a total from a rate means in practice (section 3g of
+`docs/testing.md`). The throttled run
 keeps the two work ceilings and records its cadence without judging it, and that retreat is
 itself a result rather than a convenience. Six passes of one build, one command, one laptop, read
 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median descent frame with hitch shares from 0

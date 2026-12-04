@@ -5,16 +5,19 @@ Every frame in this folder was taken from the site itself, served locally at
 throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
-navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 30 frames
-above were re-taken on 2026-12-04 between 19:41Z and 19:44Z against the tree this pack is
-submitted from, after the spacing pass in `docs/testing.md` section 3e, after the motion
-budget was re-scoped in section 3b, and after the hero nameplate was moved off the button row
-in section 3f, so no frame in the appendix is older than the code it shows. For every descent
-frame the tool printed the depth it actually reached, and the readings are the ones in the
-captions: `at 1063 px, p 4, -1 m`, `at 3058 px, p 62, -15 m`, `at 4340 px, p 100, -24 m`. The
-nameplate added 28 px to the hero column and moved nothing else: the same four scroll numbers
-still print the same four depths, which is the check that the descent did not shift under the
-appendix.
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 31 frames
+above were re-taken on 2026-12-04 between 21:23Z and 21:26Z against the tree this pack is
+submitted from, except `03_well.png`, which was re-taken at 21:45Z after a stylesheet
+cleanup touched the same scene, after the descent was lengthened from 460 vh to 680 vh and after the
+staircase and the escalator hall were rebuilt as scenes rather than objects, so no frame in
+the appendix is older than the code it shows. Frame 32 is new: it is the staircase beat on
+the night palette, the set the descent is actually performed in. For every descent frame the
+tool printed the depth it actually reached, and the readings are the ones in the
+captions: `at 1156 px, p 4, -1 m`, `at 2304 px, p 25, -6 m`, `at 3222 px, p 42, -10 m`,
+`at 4370 px, p 63, -15 m`, `at 4828 px, p 71, -17 m`, `at 6436 px, p 100, -24 m`. The
+lengthening moved every one of those numbers, which is the check that the appendix followed
+the code instead of being left beside it: the same four depths are now 1156, 2304, 4370 and
+6436 px of scroll where they used to be 1063, 2059, 3058 and 4340.
 
 The numbering has one gap: there is no frame 06. The number was skipped when the descent was
 re-shot in the day palette, and no image was deleted. Every row below is a file that exists
@@ -23,9 +26,9 @@ in this folder, and every file in this folder has a row.
 | Frame | Page | Viewport | Theme | What it shows |
 |-------|------|----------|-------|---------------|
 | `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the two buttons, the entrance sign standing 28 px below them instead of on their bottom edge, four clouds in the sky, the skyline, the scroll plate. |
-| `02_entrance.png` | index.html | 1500×950 | night | The pavilion at −1 m, its nameplate standing to one side of the stair mouth, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
-| `03_well.png` | index.html | 1500×950 | night | −8 m: the shaft closes over the entrance plate, the first lamps not yet lit. |
-| `04_escalator.png` | index.html | 1500×950 | night | −15 m: one escalator, not two objects. Steps with yellow safety edges, the glass panels and the handbelts rotated into the treads' own plane, the direction board on the wall above them. |
+| `02_entrance.png` | index.html | 1500×950 | night | −1 m: the entrance pavilion, its glass canopy lit from inside, the `SMESH` nameplate on the arch and the stage card `Станция кіреберісі −1 м` standing to one side of the mouth, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
+| `03_well.png` | index.html | 1500×950 | night | −6 m: the same pavilion seen from the stair side, the two canopy arcs closing over the mouth and the red chevron on the lip, gauge label `СТАНЦИЯ КІРЕБЕРІСІ`. |
+| `04_escalator.png` | index.html | 1500×950 | night | −15 m: the escalator hall, not a grate. One flight with yellow safety edges and the handbelts rotated into the treads' own plane, two walls hinged away from the visitor with a lit cornice at their head, and ceiling fittings receding over the flight. |
 | `05_concourse.png` | index.html | 1500×950 | night | −24 m: the concourse hall, lamp row, the six-colour mosaic band, `Вестибюль` on the page grid. |
 | `07_board.png` | index.html | 1500×950 | night | Departures board: six lines, station counts, terminus tiles. |
 | `08_cards.png` | index.html | 1500×950 | night | Six line cards with their strip previews, plus the two rooms off the network: contact and privacy. |
@@ -42,8 +45,8 @@ in this folder, and every file in this folder has a row.
 | `19_en_line.png` | education.html | 1500×950 | day | The same line after one click on `EN`: heading, nav, card and controls all in English. |
 | `20_ride_moving.png` | education.html | 1500×950 | day | Mid-travel: doors shut, tunnel ribs past the windows, strip announcing the next station. |
 | `21_entrance_day.png` | index.html | 1500×950 | day | −3 m: the pavilion on the day palette, nameplate and stair mouth both readable. |
-| `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: stairs down, the entrance plate fading behind it. |
-| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the same escalator on the day palette, gauge labels light enough to read on the black wall, and the caption board clear of the handbelt it used to sit on. |
+| `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: the staircase on the day palette, the flight laid down in its own perspective, the two stairwell walls hinged away from the visitor with a lit cornice at their head, and the lower landing carrying the light at the far edge of the last tread. |
+| `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator hall on the day palette, the treads wide enough to read as steps rather than as a grate, the ceiling fittings receding over the flight, gauge labels light enough to read on the black wall, and the caption board clear of the handbelt it used to sit on. |
 | `24_concourse_day.png` | index.html | 1500×950 | day | −24 m: the concourse on the day palette, the network section beginning under it. |
 | `25_map_day.png` | index.html | 1500×950 | day | The network schema on the day palette with the ridden counter `Жүрілген: 5 / 26`. |
 | `26_nodict_release.png` | index.html | 1500×950 | day | The same page with every locale file blocked at the network: the notice in Kazakh, the markup text intact, no dictionary key anywhere. TC-33. |
@@ -52,6 +55,7 @@ in this folder, and every file in this folder has a row.
 | `29_phone_form.png` | contact.html | 390×844 | day | The contact form at the top of the page on a phone: the ticket strip is not there, because it arrives with the scroll. Before this frame the pill covered the `АТЫҢЫЗ` label and 11.5 px of the name field, and the page was already at the top, so nothing uncovered it. |
 | `30_header_air.png` | index.html | 1500×250 | day | The header row alone, cropped by giving the browser a 250 px tall window instead of cutting the image afterwards. Seven destination pills, then the language tray, then the gong and the theme switch, each with 14 px of clear air. Before this pass the pills stood 8 px apart, which is the exact number the spacing rule accepted, so the audit was green on a row that reads as one button. |
 | `31_header_phone.png` | index.html | 390×250 | day | The same row on a phone, where the seven pills become one menu button: the roundel, the menu, the tray and two round switches at 12 px. This is the frame that shows what the 9 px the phone rule used to set looks like under a thumb. |
+| `32_stairs_night.png` | index.html | 1500×950 | night | −10 m on the night palette, the set the descent is actually performed in: the flight at full ink, which it holds from p 0.29 to p 0.46, that is 916 px of scroll, so the walk down is a beat a visitor sits in rather than a frame they pass through. |
 
 ## How each frame is taken
 
@@ -62,10 +66,10 @@ depth and about what was clicked.
 
 ```sh
 node tools/shots.cjs --out=01_street.png --theme=night --scroll=0
-node tools/shots.cjs --out=02_entrance.png --theme=night --scroll=1063
-node tools/shots.cjs --out=03_well.png --theme=night --scroll=2059
-node tools/shots.cjs --out=04_escalator.png --theme=night --scroll=3058
-node tools/shots.cjs --out=05_concourse.png --theme=night --scroll=4340
+node tools/shots.cjs --out=02_entrance.png --theme=night --scroll=1156
+node tools/shots.cjs --out=03_well.png --theme=night --scroll=2304
+node tools/shots.cjs --out=04_escalator.png --theme=night --scroll=4370
+node tools/shots.cjs --out=05_concourse.png --theme=night --scroll=6436
 node tools/shots.cjs --out=07_board.png --theme=night --script='document.querySelector("#board").scrollIntoView({block:"center",behavior:"instant"})' --after=700
 node tools/shots.cjs --out=08_cards.png --theme=night --script='document.querySelector("#lines").closest("section").scrollIntoView({block:"start",behavior:"instant"})' --after=700
 node tools/shots.cjs --page=education.html --out=09_ride_open.png --theme=day --script='document.getElementById("nextBtn").click()' --after=4600
@@ -80,10 +84,10 @@ node tools/shots.cjs --page=privacy.html --out=17_privacy.png --theme=day
 node tools/shots.cjs --page=404.html --out=18_404.png --theme=day
 node tools/shots.cjs --page=education.html --out=19_en_line.png --theme=day --lang=en --script='document.querySelector("#langs [data-lang=en]").click()' --after=900
 node tools/shots.cjs --page=education.html --out=20_ride_moving.png --theme=day --script='document.getElementById("nextBtn").click()' --after=1400
-node tools/shots.cjs --out=21_entrance_day.png --theme=day --scroll=1348
-node tools/shots.cjs --out=22_stairs_day.png --theme=day --scroll=2346
-node tools/shots.cjs --out=23_escalator_day.png --theme=day --scroll=3342
-node tools/shots.cjs --out=24_concourse_day.png --theme=day --scroll=4340
+node tools/shots.cjs --out=21_entrance_day.png --theme=day --scroll=1615
+node tools/shots.cjs --out=22_stairs_day.png --theme=day --scroll=3222
+node tools/shots.cjs --out=23_escalator_day.png --theme=day --scroll=4828
+node tools/shots.cjs --out=24_concourse_day.png --theme=day --scroll=6436
 node tools/shots.cjs --out=25_map_day.png --theme=day --script='document.querySelector("#network").scrollIntoView({block:"center",behavior:"instant"})' --after=700
 node tools/shots.cjs --out=26_nodict_release.png --theme=day --block='*/locales/*'
 node tools/shots.cjs --page=projects.html --out=27_nodict_line.png --theme=day --block='*/locales/*'
@@ -91,27 +95,34 @@ node tools/shots.cjs --out=28_phone_escalator.png --w=390 --h=844 --theme=day --
 node tools/shots.cjs --page=contact.html --out=29_phone_form.png --w=390 --h=844 --theme=day --scroll=0
 node tools/shots.cjs --out=30_header_air.png --w=1500 --h=250 --theme=day --scroll=0
 node tools/shots.cjs --out=31_header_phone.png --w=390 --h=250 --theme=day --scroll=0
+node tools/shots.cjs --out=32_stairs_night.png --theme=night --scroll=3222
 ```
 
 Four things in those lines are not decoration.
 
-The scroll numbers are arithmetic, not trial and error. The descent is 3420 px of travel
-at a 950 px viewport and begins 922 px down the page, so a depth of `m` metres is
-`922 + (m / 24) * 3420`. That is how −1 m, −8 m, −15 m and −24 m became 1063, 2059, 3058
-and 4340, and why the caption can name a depth it did not choose by eye.
+The scroll numbers are arithmetic, not trial and error. The descent is 5510 px of travel
+at a 950 px viewport and begins 926 px down the page, so a depth of `m` metres is
+`926 + (m / 24) * 5510`. That is how −1 m, −6 m, −10 m, −15 m, −17 m and −24 m became
+1156, 2304, 3222, 4370, 4828 and 6436, and why the caption can name a depth it did not
+choose by eye. Those two numbers are the whole appendix's dependence on one CSS line: the
+travel is the descent's 680 vh minus the viewport, and the start is where the sticky wrap
+begins. When the descent was lengthened from 460 vh to 680 vh every one of the six numbers
+moved, which is why `tools/frames.sh` prints the formula in its own header and why the
+depths below are readings rather than constants.
 
 The arithmetic was right and the frames were not, which took a probe to find out. Two
 things stand between a number and the shutter. The page is taller after it has been looked
 at than when it is first asked: the descent reveals its stages and the network section is
-built once the dictionary arrives, so at 2.6 s the document cannot yet be scrolled to 4340.
-And `html { scroll-behavior: smooth }` in `base.css` turns a programmatic scroll into an
-animation, so `scrollTo(0, 4340)` is a request that takes time to arrive rather than a
-position. Put together, a frame captioned −24 m was being written at scrollY 4090, where
-the gauge reads −22 m, and nothing in the pipeline noticed, because the caption came from
-the command line and not from the page. `tools/shots.cjs` now walks the page to the bottom
+built once the dictionary arrives, so at 2.6 s the document cannot yet be scrolled to the
+bottom of the descent. And `html { scroll-behavior: smooth }` in `base.css` turns a
+programmatic scroll into an animation, so `scrollTo(0, 6436)` is a request that takes time
+to arrive rather than a position. Put together, on the build before this one a frame
+captioned −24 m was being written at scrollY 4090, where the gauge read −22 m, and nothing
+in the pipeline noticed, because the caption came from the command line and not from the
+page. `tools/shots.cjs` now walks the page to the bottom
 and back before it asks for a shutter position, asks for `behavior: "instant"`, refuses to
 write a frame whose pixels it did not reach, and prints the depth the page itself reports:
-`at 4340 px, p 100, -24 m`. The depths in the captions above are those readings.
+`at 6436 px, p 100, -24 m`. The depths in the captions above are those readings.
 
 The arithmetic was right at a 950 px viewport and wrong at 844, because the descent's
 travel is measured from the sticky wrap and the viewport is subtracted from it: the same

@@ -16,9 +16,10 @@ function lineTitle(page) {
 
 const STAGES = [
   [0.0, 'home.street'],
-  [0.22, 'home.entrance'],
-  [0.48, 'home.escalatorStage'],
-  [0.8, 'home.concourse']
+  [0.12, 'home.entrance'],
+  [0.30, 'home.stairsStage'],
+  [0.54, 'home.escalatorStage'],
+  [0.90, 'home.concourse']
 ];
 
 function wireDescent() {
@@ -30,13 +31,13 @@ function wireDescent() {
   const num = gauge && gauge.querySelector('.gauge__num');
   const stage = gauge && gauge.querySelector('.gauge__stage');
   /* Every element whose CSS reads var(--p). The depth number is written onto these
-     nine nodes and not onto the sticky view: an inherited custom property makes the
+     ten nodes and not onto the sticky view: an inherited custom property makes the
      browser recompute the style of the whole subtree, which is a few hundred
      elements here, sixty times a second. */
   const carriers = [
     '.descent__pave', '.descent__well', '.descent__tunnel', '.descent__lights',
-    '.descent__street', '.descent__facade', '.descent__escalator', '.descent__concourse',
-    '.descent__facade .plaque'
+    '.descent__street', '.descent__facade', '.descent__stairs', '.descent__escalator',
+    '.descent__concourse', '.descent__facade .plaque'
   ].map((sel) => view.querySelector(sel)).filter(Boolean);
 
   /* Geometry is measured once and kept. Asking the page for a bounding rectangle

@@ -85,6 +85,8 @@
   "home.count": "Шесть линий, {stations} станций, три языка.",
   "home.street": "Уровень улицы",
   "home.entrance": "Вход в станцию",
+  "home.stairs": "Спускаемся по лестнице",
+  "home.stairsStage": "Лестница",
   "home.escalator": "Спускаемся",
   "home.escalatorStage": "Эскалатор",
   "home.concourse": "Вестибюль",

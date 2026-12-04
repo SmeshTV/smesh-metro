@@ -434,20 +434,29 @@ async function main() {
         });
         await send('Page.navigate', { url: BASE + '/' + page });
         await sleep(2200);
-        /* the descent only exists where the visitor has scrolled to it, and the
-           ride only moves where the visitor has asked it to, so the geometry is
-           read at three depths as well as at the top */
-        const stops = page === 'index.html' ? [0, 1063, 2059, 3058, 4340] : [0];
+        /* The descent only exists where the visitor has scrolled to it, so the
+           geometry is read at four depths as well as at the top. The depths are
+           fractions of the descent's own travel, not pixels: the travel is 5510 px
+           at a 950 px viewport and 3714 px at 844, so a fixed pixel list that
+           samples the escalator on a desktop lands a phone in the departures board
+           instead - which is exactly what an earlier version of this file did, and
+           the read it produced was filed as fourteen overlaps. */
+        const stops = page === 'index.html' ? [0, 0.04, 0.33, 0.63, 1] : [0];
         /* the ride only moves when the visitor has asked it to, so the line pages
            are read once more with a trip running */
         const moving = /projects|education|experience|future|life|courses/.test(page);
-        for (const y of stops) {
-          if (y) {
+        for (const f of stops) {
+          let y = 0;
+          if (f) {
+            y = await ev('(function(){var w=document.querySelector(".descent"),' +
+              'v=document.querySelector(".descent__view");return Math.round(' +
+              'w.getBoundingClientRect().top + (window.scrollY || 0) + ' +
+              '(w.offsetHeight - v.offsetHeight) * ' + f + ');})()');
             await ev('window.scrollTo({top: ' + y + ', behavior: "instant"})');
             await sleep(450);
           }
-          const reads = [{ tag: '', probe: await ev(PROBE) }];
-          if (moving && y === 0) {
+          const reads = [{ tag: f ? ' at p' + Math.round(f * 100) : '', probe: await ev(PROBE) }];
+          if (moving && !f) {
             await ev('document.getElementById("nextBtn") && document.getElementById("nextBtn").click()');
             await sleep(500);
             reads.push({ tag: ' travelling', probe: await ev(PROBE) });

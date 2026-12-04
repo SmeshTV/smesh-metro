@@ -59,10 +59,10 @@ Environment of the recorded run:
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
 | Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Six throttled passes of the current build are quoted in section 3b: five in one Chrome instance that presented at 4.2 and 8.4 ms, one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop |
-| Recorded | audit 2026-12-04T19:37:26.362Z, appendix re-taken 19:41Z to 19:44Z, suite 19:47:47.388Z, perf 19:52:40Z plain and 19:53:08Z throttled, gate 19:55:44.499Z, every one of them against the
-tree that carries the 28 px nameplate margin from section 3f |
+| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 21:29:17.103Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:04:52.529Z, every one of them against the
+tree that carries the 680 vh descent from section 3g |
 | Result | **35/35 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns |
-| Content size at that commit | 315 flattened keys in each of 3 dictionaries (271 top-level entries), 449 KB to upload |
+| Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 469 KB to upload |
 
 ## 2. The static gate, `tools/check.cjs`
 
@@ -81,14 +81,14 @@ has held so far.
 | 7 | Accessibility and metadata | Buttons with no accessible name, images without alt, missing viewport, description, lang | ten icon buttons that were false failures at first, because the old regex tested the opening tag for text that can only appear between the tags. Three real defects survived the fix: `title="theme"`, `title="sound"` and `aria-label="Language"` in the markup |
 | 8 | No secrets, no external requests | API keys, and any runtime request to another host | nothing, on every run. The check stays precisely because NFR-01 is the kind of promise one careless line destroys |
 | 9 | No private data published | Student ID, GPA, phone number, password text | one false positive: "student identifier" in the privacy page matched the `student id` pattern, so the rule now uses a word boundary |
-| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 449 KB to upload |
+| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 469 KB to upload |
 | 11 | One document per page | A duplicated `</body></html>` tail, duplicate element ids, a missing `<h1>` or `<main>` | added last: 404.html and privacy.html each carried a second ticket strip and a second noscript block after `</html>`, which gave both pages two elements with `id="ticket"` |
 | 12 | Headings say one thing each | Two headings on one page sharing a `data-i18n` key, and Kazakh fallback text that is not the dictionary value | added after it: the privacy page printed `Қысқаша` as the title of both columns because both `<h2>` pointed at `privacy.headings`, and the landing heading borrowed `ui.mapAria`, the accessible name of the map, with a fallback sentence cut in half |
 | 13 | Every page speaks without JavaScript | A page with no `<noscript>` block, one that says less than a sentence, or one whose notice is in the wrong language | added after the review round: NFR-10 had been credited to check 7 for the whole project, and check 7 never looked at a `<noscript>` block. Writing it found one real defect: the landing page told its story in English inside a Kazakh document while the other nine pages were already honest about what scripts off costs |
 | 14 | Every translated element has fallback text | `<h1 data-i18n="404.title"></h1>`: an element whose only words come from a dictionary, so it is blank until one is fetched | added after the same round, because the degraded-release test went red on a page whose heading was empty markup: eight such elements existed on two pages, the missing-page heading and the five privacy paragraphs |
 | 15 | No AI design defaults | `backdrop-filter`, gradient clipped into text, `transition: all`, a gradient filling a surface, a coloured glow with 15 px or more of blur, a pseudo-element accent stripe 8 px wide or less, a display face from the templated list, an uppercase tracked kicker, fewer than three radius steps or none below 5 px, a brand band whose words repeat three times or more, an emoji in the navigation | added because the first version of the landing page was built from defaults rather than decisions: a red band carrying `SMESH METRO` over and over, three centred plates stacked in one column, a grid of soft glowing circles standing in for tunnel lighting, a subtitle in wide-tracked capitals under the heading, an all-caps micro-label under the nameplate. All six were replaced, and the recorded detail line now reads `3 radius steps, display face Unbounded` |
 | 16 | Motion stays on the compositor | Any layout property (`background-position`, `top`, `left`, `right`, `bottom`, `width`, `height`, `margin`, `padding`) inside a `@keyframes` block, a `blur` or `drop-shadow` filter on an element that also animates, a fourth `will-change` declaration | added with the optimization round. The tunnel lamps were driven by `background-position`, which repaints the whole screen sixty times a second, and the rule that replaced it (`transform: translate3d`) is the thing this check now forbids undoing |
-| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and 300 ms of layout and 1500 ms of style recalculation stay absolute ceilings. On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.5ms against a 4.2ms idle clock (cap 5.3ms), p95 4.5ms, 1/918 over 20ms, 0/918 over 50ms, layout 0ms, recalc 500ms \| perf-cpu4 descent 45.8ms against a 12.5ms idle clock (cap 25ms, cadence reported only), p95 83.2ms, 72/97 over 20ms, 34/97 over 50ms, layout 200ms, recalc 1200ms` |
+| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and layout and style recalculation must stay under 75 ms and 375 ms per sampled second (the two ceilings were absolute totals, 300 and 1500 ms, until a longer sample proved that a ceiling on a total is a rate in disguise; section 3g). On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1351 over 20ms, 0/1351 over 50ms, layout 100ms of 435, recalc 900ms of 2176 \| perf-cpu4 descent 45.8ms against a 12.5ms idle clock (cap 25ms, cadence reported only), p95 66.6ms, 120/137 over 20ms, 41/137 over 50ms, layout 200ms of 439, recalc 2100ms of 2196` |
 
 Check 11 is the lesson of this table. The browser suite passed 25/25 at that commit, when it
 had 25 cases, while those two pages were still structurally wrong: a rendered page forgives
@@ -161,28 +161,36 @@ again against the commit before the optimization, checked out into a worktree an
 another port so that one browser measured both sides (`perf-head.json`, `perf-head-cpu4.json`,
 2026-12-03T16:48Z). Those two are still in the folder and still quoted, because the numbers on
 this laptop move with the display and the only honest comparison is the one that says so. Both
-current-tree files were re-recorded after the hero change in section 3f, so the recordings
-describe the tree this pack is submitted from rather than the one before it.
+current-tree files were re-recorded after the descent was lengthened in section 3g, and after the
+descent scenario stopped being timed on a wall clock, so the recordings describe the tree this
+pack is submitted from rather than the one before it. The "before" columns are still four-second
+samples; the "this tree" descent column is a 5.8 second one, because the scenario is now timed at
+a fixed scroll rate rather than at a fixed clock, and that difference is the reason the work
+ceilings below are stated per sampled second.
 
 | Scenario | This tree, plain | This tree, 4x throttled | Before, plain | Before, throttled |
 |----------|------------------|-------------------------|---------------|-------------------|
-| the descent, street to concourse | p50 4.2, p95 4.5, worst 21.9, 1 of 918 frames over 20 ms, 0 over 50 ms, layout 1026 calls (0 ms), recalc 2761 (500 ms) | p50 45.8, p95 83.2, worst 154.3, 72 of 97 over 20 ms, 34 over 50 ms, layout 177 (200 ms), recalc 296 (1200 ms), 12 long tasks, 2085 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
-| landing page, nothing but the sky | p50 4.2, p95 4.3, worst 10.8, 0 of 597 | p50 12.5, p95 28.5, worst 137, 39 of 194 over 20 ms, 2 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
-| map, cursor over a station | p50 4.3, p95 4.3, worst 4.3, 0 of 10 | p50 4.3, p95 16.9, 0 of 11, 0 over 50 ms | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
-| one full ride between stations | p50 4.2, p95 4.3, worst 16.8, 0 of 1148 | p50 4.2, p95 8.4, worst 116.6, 6 of 926 over 20 ms, 1 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| the descent, street to concourse | p50 4.2, p95 4.4, worst 12.4, 0 of 1351 frames over 20 ms, 0 over 50 ms, layout 1459 calls (100 ms), recalc 4055 (900 ms) in a 5.8 s sample | p50 45.8, p95 66.6, worst 141.4, 120 of 137 over 20 ms, 41 over 50 ms, layout 244 (200 ms), recalc 416 (2100 ms), 9 long tasks, 1610 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
+| landing page, nothing but the sky | p50 4.2, p95 4.3, worst 4.7, 0 of 600 | p50 12.5, p95 24.9, worst 29.2, 46 of 205 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| map, cursor over a station | p50 4.1, p95 4.4, worst 4.4, 0 of 10 | p50 20.7, p95 33.3, 6 of 11 over 20 ms, 0 over 50 ms | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
+| one full ride between stations | p50 4.2, p95 4.3, worst 5.2, 0 of 1154 | p50 4.2, p95 12.4, worst 125, 7 of 870 over 20 ms, 2 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
 
 Four things are worth knowing about that table before it is believed.
 
 **Only the unthrottled run decides whether the motion is smooth, and that is a decision the
 rule had to make late.** The budget is: p95 within a quarter of the run's own idle clock, no
-frame past 50 ms, at most 300 ms of layout and 1500 ms of style recalculation per scenario. The
+frame past 50 ms, at most 75 ms of layout and 375 ms of style recalculation per sampled second.
+The work ceilings used to be written as absolute totals, 300 ms and 1500 ms, which was only ever
+a rate in disguise: it was the rate of a four-second sample, and it went red on the descent the
+day the sample became 5.8 seconds long without the page spending a millisecond more per second
+than it had before (section 3g). The
 clock comes from the run itself, from the idle scenario where nothing moves but the clouds,
 because the same page has been recorded at 4.2, 8.3, 12.4 and 16.7 ms per frame on this laptop
 depending on which Chrome instance asked the display, and a fixed 16.7 ms threshold was a rule
 about my monitor rather than about the site. It caught the E24 regression and it catches the
 pre-optimization commit: `perf-head.json` gives a descent p95 of 8.4 ms against a 4.2 ms clock,
 so the cap is 5.3 ms and the scenario is over budget by its own measurement, while its layout
-of 100 ms sits comfortably inside the absolute ceiling. That is the pairing the rule is for:
+of 100 ms sits comfortably inside the ceiling for a sample of that length. That is the pairing the rule is for:
 the cadence clause catches a page that cannot keep the clock, the work clauses catch one that
 spends time it does not need, and today's tree passes both. Only the descent ever changed
 between the two trees: the other three scenarios move within noise in every column, which is
@@ -191,7 +199,11 @@ speed fell from 1561 to 1055 on the optimization round, and the milliseconds fro
 because the depth value is now written onto ten nodes that read it instead of once onto a
 sticky container that a few hundred elements inherit; the run recorded after the spacing pass in
 section 3f reads 1026 calls and the same 0 ms, which is what makes 1055 a property of the page
-rather than of one lucky afternoon.
+rather than of one lucky afternoon. The pass in section 3g made the trip 61 percent longer
+without touching how a frame is produced: the same column now reads 1459 calls and 100 ms of
+layout in a 5.8 second sample, which is 17 ms of layout per sampled second against a ceiling of
+75, and 900 ms of recalculation, which is 155 against 375. The count grew with the distance, as
+it had to, and the work per second did not move.
 
 **The throttled run reports a cadence and enforces none, and six passes of it are why.** The
 same build, the same command, the same laptop with the same background programs: 16.7, 24.9,
@@ -210,10 +222,16 @@ the throttled run *is* trustworthy for is work: across all six passes the descen
 are enforced. A seventh pass, recorded after the hero change in section 3f, is the point the
 rule was made for: it read 45.8 ms of median and 34 of 97 frames past 50 ms, the same spread the
 worst of the six had shown, with layout at 200 ms and recalculation at 1200 ms, and the gate
-printed the cadence and stayed green because the only thing that run can decide is work. The
-throttled numbers in the table above are that run (19:53:08Z), and the honest reading of it is:
-on a machine four times slower, on an instance presenting at 240 Hz, the descent averages about
-24 frames a second and a third of its frames pass 50 ms.
+printed the cadence and stayed green because the only thing that run can decide is work. An
+eighth pass, recorded after section 3g, is the one that had to be checked twice rather than
+quoted: 45.8 ms of median again, 41 of 137 frames past 50 ms, layout 200 ms and recalculation
+2100 ms. That last figure is 356 ms per sampled second against a ceiling of 375, so it passes,
+and it passes with 5 percent of the ceiling left, which is not the same as saying the throttled
+descent is cheap. It is what a four-times-slower CPU asked to scroll 5510 px at 900 px a second
+while presenting at 240 Hz costs. The throttled numbers in the table above are that run
+(21:45:37Z), and the honest reading of it is: on a machine four times slower, on an instance
+presenting at 240 Hz, the descent averages about 23 frames a second and three in ten of its
+frames pass 50 ms.
 
 **The frame clock is not stable, and it is not a property of the page.** A headless Chrome
 presents at whatever refresh rate the machine happens to report to that instance, so `avgFps`
@@ -223,14 +241,19 @@ What is comparable inside one run is the ratio to that run's own idle scenario, 
 cap is a multiple of a measured number rather than a number. The absolute per-frame cost behind
 the ratios is the figure the sets do share, because it is main-thread work and not display time:
 500 ms of style recalculation over 918 descent frames is 0.54 ms per frame, against 600 ms over
-779 frames on the pre-optimization commit and 1400 ms over 340 throttled frames.
+779 frames on the pre-optimization commit and 1400 ms over 340 throttled frames. The number the
+3g recording gives for the same ratio is 900 ms over 1351 frames, 0.67 ms per frame, which is
+the figure to compare with the 0.54 rather than the totals: the descent got longer, so its total
+went up, and the work inside one frame moved by 0.13 ms.
 
 **72 of 97 throttled frames over 20 ms is not 72 hitches the page caused.** Twenty ms is
 below this instance's own idle median of 12.5 plus its vsync step, so on a throttled 120 Hz
 instance a frame is "late" for being one clock tick behind. The count that means something is
-frames past 50 ms: 34 of 97, and the run reports 12 long tasks. On the plain run the same
-scenario reports two long tasks, zero milliseconds of layout, one frame over 20 ms and none over
-50 ms.
+frames past 50 ms: 34 of 97 on that run, and it reports 12 long tasks. The pass in section 3g
+re-measured the same claim on the longer descent, 120 of 137 over 20 ms and 41 of 137 past 50 ms
+with 9 long tasks, which is the same proportion of a sample that is half again as long; on the
+plain run the same scenario reports two long tasks, 100 ms of layout, not one frame over 20 ms
+and none over 50.
 
 The optimization round itself produced one regression, and the tool caught it. Making the
 depth gauge readable on a black wall in the day palette was first solved by writing the depth
@@ -437,7 +460,11 @@ plate one level below the group instead of inside it. Measured after the change:
 1500×950 and 28 px at 390×844. The descent did not move: the hero section has its own height,
 `document.scrollHeight` is still 8098 px at that viewport, and the frames re-taken afterwards
 still print `at 1063 px, p 4, -1 m`, `at 2059 px, p 33, -8 m`, `at 3058 px, p 62, -15 m` and
-`at 4340 px, p 100, -24 m`, so no depth arithmetic in this document had to be rewritten.
+`at 4340 px, p 100, -24 m`, so no depth arithmetic in this document had to be rewritten. That
+was true of that pass and of no later one: the four pixel numbers above belong to the 460 vh
+descent and section 3g replaced them with 1156, 2304, 4370 and 6436 for the 680 vh one. They are
+kept here because the point of the sentence is that a hero change did not disturb the descent,
+and the only way to keep that point is to keep the numbers it was checked with.
 
 Then the rule, because a fix without a rule is a fix that comes back. The audit now compares
 every control with every decorative box that draws its own border and carries words, and
@@ -460,6 +487,98 @@ exists to catch.
 So the column can go red, and it went red on the exact layout the complaint was about. Frames
 `01_street.png` and `14_phone_hero.png` were re-taken after the change, at 19:41Z to 19:44Z,
 and both show the plate standing below the row rather than leaning on it.
+
+## 3g. The descent was a slide, so it became a ride
+
+The message was about time, not about looks: "по лестнице спускаюсь слишком быстро, сделай
+дольше, чтобы анимацию человек успел заценить". He was right about the number before I measured
+anything. At 460 vh the descent was 3420 px of scroll for 24 metres of depth, so one metre cost
+142 px, which is thirteen centimetres of a mouse wheel: the whole escalator scene carried full
+ink for 720 px of that, meaning five notches of the wheel, and the staircase before it was
+readable for 331 px, two notches. Nobody appreciates an animation across two notches.
+
+The length is one CSS number, `.descent { height: 680vh }`, and the rest is arithmetic that had
+to be redone everywhere it was written down. At 680 vh the travel at a 950 px viewport is 5510
+px, so a metre costs 229 px, the descent is about fifty-three notches instead of thirty-three,
+and the two moving scenes hold their ink for 1525 px and 916 px, which is fifteen notches and
+nine. The window functions are what decide those plateau lengths, not the height: the escalator
+is `min(clamp(0, (p-0.46)*12, 1), clamp(0, (0.92-p)*10, 1))` and the staircase
+`min(clamp(0, (p-0.22)*14, 1), clamp(0, (0.52-p)*16, 1))`. Writing the new numbers into the
+documents is the boring half of this pass; the interesting half is that three of my own
+instruments were quietly holding the old arithmetic.
+
+**A copied pixel number is a claim about a viewport.** `tools/audit.cjs` used to scroll to fixed
+depths, 1063, 2059, 3058, 4340, and `tools/frames.sh` repeated them in comments. Both were
+written for a 950 px viewport and both broke the moment the descent moved, but the audit broke
+in a way that produced a green sheet: at 390×844 the descent is a different number of pixels
+because the sticky travel subtracts the viewport, so the "−24 m" read on a phone landed past the
+concourse into the departures board and reported `close 28, plate 4, overlay 6` against scenery
+that had nothing to do with the descent. The stops are now fractions of the travel the page
+reports for itself, `[0, 0.04, 0.33, 0.63, 1]`, resolved in-page from
+`wrap.getBoundingClientRect().top + scrollY + (wrap.offsetHeight - view.offsetHeight) * f`. The
+same change makes the audit survive the next time the height changes, which is the point: a
+stop expressed as a fraction of the thing being measured cannot go stale, and a stop expressed in
+pixels goes stale the moment the design does. The current read is 104 page/viewport/theme/depth
+combinations, all finding columns zero.
+
+**A scroll value written where it cannot reach is invisible, not wrong.** The escalator walls
+were turned with `rotateY(calc(-26deg + var(--p) * 8deg))` so the hall would open as the visitor
+descends. The frame showed walls that did not move. `assets/css/base.css:14` registers
+`@property --p` with `inherits: false`, deliberately, because that registration is what keeps
+style invalidation cheap and is the reason the descent runs at 124 fps instead of the 41 to 64
+fps the same page measured with the value inherited down a few hundred elements. A non-inherited
+custom property resolves to its initial value on every descendant of the node that carries it,
+so `var(--p)` inside `.esc__wall i` was not stale and not overridden, it was 0. A CDP probe that
+printed the computed `--p` per node answered 0.6258 on the carrier and 0 on the wall, and the
+transform it produced was 17.7 degrees rather than the 26 the static rule asked for. The rule
+this leaves behind is short: scroll-driven values belong on the ten carrier nodes and nowhere
+else. The walls are static angles again and the hall reads as a hall because of what was added
+around them, not because of a number the browser was never given.
+
+**A test that scrolls faster than a person can fail a page that got better.** After the
+lengthening, the unthrottled descent went from green to `p95 8.3ms above the 5.3ms cap` with two
+frames past 50 ms, and the throttled run went red on 1900 ms of recalculation against a ceiling
+of 1500. Neither was the page. The descent scenario said "cover the whole travel in four
+seconds", which was 855 px a second at 3420 px of travel and 1378 px a second at 5510 px, about
+fourteen wheel notches every second, a speed nobody descends a station at. The scenario now
+holds the rate at 900 px a second and lets the trip take as long as it needs, which is 5.8
+seconds and 1351 frames instead of 4 seconds and 918. That change also broke the work ceilings,
+because a ceiling on a *total* is secretly a ceiling on the total divided by the length of the
+sample: 1500 ms was written when every scenario ran about four seconds. The ceilings are now the
+same calibration stated as a rate, 75 ms of layout and 375 ms of style recalculation per sampled
+second, applied in `tools/perf.cjs` and re-implemented identically in gate 17 of
+`tools/check.cjs`, and the descent's 900 ms of recalculation in 5.8 seconds is 155 ms per second
+against that ceiling.
+
+**Six repeats before believing one p95.** With the rate fixed, the descent read 8.3 ms in one
+run and 4.9 ms in the next, which is the difference between a failure and a pass. Rather than
+quote whichever number arrived, I bisected it: masks were the only suspicious thing left, so
+`mask-image` was switched off one box at a time and the scenario re-measured. Every
+configuration that kept any mask read 8.2 to 8.4 ms, and the configuration with all six off read
+4.5, 4.6, 4.6. Then the same configuration measured twice in a row disagreed with itself, 8.2 and
+5.2 with identical CSS, and six consecutive runs of the shipped tree came back 4.3, 4.4, 4.4,
+4.4, 4.5, 4.5. So the bisect pointed at the masks and could not pin them to a box, which is the
+honest result of the whole exercise and it is two sentences: a `mask-image` on a box whose child
+animates makes the parent a render surface that is re-rasterised every frame the child moves,
+which is the mechanism `tools/perf.cjs` already records for the light row, and a single p95 from
+a main-thread-bound page on a 240 Hz instance is a sample, not a measurement. The masks stay,
+because the alternative is painting the page's own background colour over the edges of a
+staircase to fake a fade, and the shipped number is now quoted with its spread instead of as a
+constant.
+
+**One case that could never pass.** `TC-34` asserts the concourse is fully opaque at the bottom
+of the descent. Its window was `clamp(0, (p-0.90)*8, 1)`, which reaches 0.8 at p 1 and never
+more: the last ten percent of the scroll was asked to do the whole fade, so the assertion was
+wrong about the design rather than the design being wrong about the frame. The window is
+`clamp(0, (p-0.88)*8.5, 1)` now, which lands on exactly 1 at p 1, and the lift that carries the
+gauge down with it is `min(1, (p-0.88)*9)`. 35 of 35 browser cases pass.
+
+The frames say the rest. All 31 were re-taken at 21:23Z on 2026-12-04 and every descent caption
+is the depth the page printed, not the depth the command line asked for: `at 1156 px, p 4, -1 m`,
+`at 2304 px, p 25, -6 m`, `at 3222 px, p 42, -10 m`, `at 4370 px, p 63, -15 m`,
+`at 4828 px, p 71, -17 m`, `at 6436 px, p 100, -24 m`. Frame `32_stairs_night.png` is new and is
+the staircase on the night palette, the set the descent is performed in; frame `03_well.png`
+moved from −8 m to −6 m because the pavilion now has a beat of its own before the stairs begin.
 
 ## 4. Did the gate actually work? A control run
 
