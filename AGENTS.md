@@ -57,10 +57,17 @@ if it looks better.
   registered in `base.css` with `inherits: false`, on purpose, because writing it
   once onto the sticky view and letting it inherit restyles a few hundred elements
   per frame; the consequence is that `var(--p)` inside any descendant of a
-  carrier resolves to its initial value, 0, silently. A transform or an angle written with `var(--p)` on a child of
-  `.descent__escalator` is not stale, it is a constant nobody notices, which took a
-  CDP probe printing the computed `--p` per node to find. The carriers are the
-  selector list in `assets/js/home.js`, near the top of the descent module.
+  carrier resolves to its initial value, 0, silently. A transform or an angle
+  written with `var(--p)` on a child of `.descent__escalator` is not stale, it is
+  a constant nobody notices, which took a CDP probe printing the computed `--p`
+  per node to find. The carriers are the selector list in `assets/js/home.js`,
+  near the top of the descent module.
+- A CDP harness attaches to a tab of the site or to no tab at all. Never fall back
+  to "any page target": targets are shared with the screenshot and PDF helpers, and
+  one of them navigates the site tab into `build/01_Report.pdf` while it works. The
+  suite then runs inside the PDF viewer, prints a confident number about a document
+  about the site, and looks like a regression in the tree. `tools/verify.cjs` opens
+  its own tab when there is no site tab; do not soften that into a guess.
 
 ## Before you say a change is done
 

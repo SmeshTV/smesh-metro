@@ -59,10 +59,30 @@ Environment of the recorded run:
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
 | Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Six throttled passes of the current build are quoted in section 3b: five in one Chrome instance that presented at 4.2 and 8.4 ms, one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop |
-| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 21:29:17.103Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:09:38.969Z, every one of them against the
+| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 22:24:52.225Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:09:38.969Z, every one of them against the
 tree that carries the 680 vh descent from section 3g |
 | Result | **35/35 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns |
 | Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 469 KB to upload |
+
+One recorded run was wrong for a reason that had nothing to do with the site. To check that
+`build/02_Source.zip` is usable rather than merely present, I extracted it and ran the suite
+from the extracted copy: it answered 29/35, with six failures, four of them ride cases and two
+of them descent cases. The tree was not the variable. `tools/verify.cjs` attaches to a Chrome
+tab, and its rule was "a tab on this base URL, otherwise any tab" — and a tab holding
+`build/01_Report.pdf` was open, because a screenshot helper had navigated the site tab into the
+PDF a minute earlier. The suite therefore ran inside the PDF viewer and failed the six cases
+that need a real page, while the twenty-nine that mostly assert text found the text of a
+document about the site. The same tree then read 35/35 with the PDF tab closed, which is the
+whole diagnosis.
+
+The fallback is gone rather than narrowed: `tools/verify.cjs` now attaches only to a tab whose
+URL starts with the base URL and, if there is none, opens one itself and refuses to run if
+Chrome will not give it one. The guard was tested the way every guard here is tested, by
+recreating the trap. With the only site tab navigated to the report PDF again, the hardened
+runner opened its own tab and reported 35/35 at 22:24:52Z, the run quoted above, where the
+previous version of the same line reported 29/35. Exchange E40 in `docs/ai-workflow.md`, and
+the rule is written into `AGENTS.md` because the failure was invisible in exactly the way the
+E27 caption was: the tool printed a confident number about something it was not looking at.
 
 ## 2. The static gate, `tools/check.cjs`
 

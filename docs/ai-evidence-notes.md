@@ -189,14 +189,16 @@ part is what broke afterwards, and none of it was the page.
 | The descent then failed its own motion budget: `p95 8.3ms above the 5.3ms cap`, and on the throttled pass `1900ms of recalculation above 1500` | The page had not got slower. The scenario promised "the whole trip in four seconds", so a 61 percent longer travel became 1378 px a second, about fourteen wheel notches every second, and the second failure was a ceiling written as a total for a sample that had grown | The scenario is now timed at a fixed 900 px a second and lets the trip take 5.8 s, and both work ceilings are the same calibration stated as a rate: 75 ms of layout and 375 ms of recalculation per sampled second, in `tools/perf.cjs` and in gate 17 identically (E39). A budget written as a total is a budget on the length of the test |
 | Six consecutive runs of the finished tree read p95 4.3, 4.4, 4.4, 4.4, 4.5 and 4.5 ms. An earlier bisect of one mask had returned 8.2 and 5.2 for CSS that was byte-identical | A single p95 is a sample, not a measurement. The mask story is in the pack because it is the honest version of it: the effect was real enough to measure twice and unstable enough that I stopped believing one run | The bisect was re-run repeatedly before any conclusion, and every frame figure in the report now carries its spread. The masks stayed: a `mask-image` on a box whose child animates does make the parent a render surface that is re-rasterised every frame, which is worth knowing and was not worth losing the fade for |
 
+| The archive I built for the submission reported `29/35` when the repository had reported `35/35` twenty minutes earlier | I ran the suite from inside the extracted `02_Source.zip` to prove the archive is usable rather than merely present. The tree was not the variable: the runner chose a tab by "a tab on this base URL, otherwise any tab", and a screenshot helper had navigated that tab into `build/01_Report.pdf`, so the six cases that need a real page failed inside a PDF about the site while twenty-nine text assertions passed against it | The fallback is deleted, not narrowed: the runner attaches only to a site tab, opens one when there is none, and exits rather than guessing. Then the trap was rebuilt on purpose, and the hardened line read 35/35 where the old one read 29/35 (E40) |
+
 What changed in the code, in one line each: the descent got longer; the staircase was rebuilt
 as a scene rather than an object, with two stairwell walls hinged away from the visitor, a lit
 cornice and a landing that carries the light, and its full-ink plateau went from 331 px of
 scroll to 916; the escalator hall got converging walls, receding ceiling fittings and treads
 wide enough to read as steps, with its plateau from 720 px to 1525; both beat windows were
 re-timed so the visitor sits in each scene instead of passing through a frame of it. The
-instruments were repaired as above: `tools/audit.cjs`, `tools/frames.sh`, `tools/perf.cjs`
-and `tools/check.cjs`.
-`AGENTS.md` gained the `--p` convention, and the appendix gained frame 32: the
+instruments were repaired as above: `tools/audit.cjs`, `tools/frames.sh`, `tools/perf.cjs`,
+`tools/check.cjs` and `tools/verify.cjs`. `AGENTS.md` gained the `--p` convention and the rule
+about which tab a browser harness is allowed to drive, and the appendix gained frame 32: the
 staircase on the night palette, at the depth where the walk down actually happens.
 

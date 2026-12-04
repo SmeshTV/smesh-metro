@@ -571,9 +571,23 @@ const CASES = [
 /* ------------------------------------------------------------------ runner */
 async function main() {
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
-  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE)) || list.find((t) => t.type === 'page');
+  /* Attach only to a tab that is actually serving this site. The fallback used
+     to be "any page tab", and on 2026-12-04 that meant a tab another tool had
+     just navigated to build/01_Report.pdf: the suite ran inside the PDF viewer,
+     reported 29/35, and every one of the six failures was a case that needs a
+     real page. A green run and a red run from the same tree, decided by which
+     tab happened to be open, is not a result, so there is no fallback any more:
+     if no tab holds the site, the runner opens one. */
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE));
   if (!target) {
-    target = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`)).json();
+    const opened = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${BASE}/index.html`,
+      { method: 'PUT' })).json();
+    target = opened;
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  if (!target || !target.webSocketDebuggerUrl) {
+    console.log('NO TARGET: no tab on ' + BASE + ' and Chrome refused a new one');
+    process.exit(1);
   }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });

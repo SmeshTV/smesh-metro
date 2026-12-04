@@ -85,11 +85,13 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E38 | The escalator walls were turned with `rotateY(calc(-26deg + var(--p) * 8deg))` and the frame showed walls that did not move | First instinct was a stale build, then a specificity problem. Neither: a CDP probe that printed the computed `--p` of each node answered 0.6258 on the carrier and 0 on the wall, because `base.css` registers `--p` with `inherits: false` on purpose, so a scroll value used on a descendant is not overridden and not late, it is silently the initial value. The angle the browser produced, 17.7 degrees, was the static rule's 26 minus a term that never existed | **Corrected, and the rule written down where the next feature will read it.** Scroll-driven values belong on the ten carrier nodes and nowhere else; the walls are static angles again and the hall reads as a hall because of what was added around them. `AGENTS.md` gained the convention, with the reason and the probe that found it | `assets/css/base.css`, `assets/css/home.css`, `AGENTS.md`, `docs/testing.md` section 3g |
 | E39 | The same page, measured an hour after it passed, failed its own motion budget twice over: `p95 8.3ms above the 5.3ms cap` and `1900ms of recalculation above 1500` | The page had not got slower. The descent scenario said "cover the whole travel in four seconds", so a 61 percent longer travel became 1378 px a second, about fourteen wheel notches every second, and the ceilings on layout and recalculation were totals from an era when every sample ran four seconds | **Corrected.** The scenario is now timed at a fixed 900 px a second and lets the trip take 5.8 seconds, and the two work ceilings are the same calibration stated as a rate, 75 ms and 375 ms per sampled second, implemented identically in `tools/perf.cjs` and in gate 17 of `tools/check.cjs`. Six consecutive runs of the shipped tree then read p95 4.3 to 4.5 ms, which is why the number in the report is quoted with its spread: an earlier bisect of the masks had returned 8.2 and 5.2 for identical CSS, and a single p95 from one run proved not to be a measurement | `tools/perf.cjs`, `tools/check.cjs`, `docs/evidence/perf.json`, `docs/evidence/perf-cpu4.json`, `docs/testing.md` sections 2, 3b and 3g |
 
-That is thirty-nine exchanges: eleven accepted, twenty-four corrected after the assistant was
+| E40 | "continue": the last thing outstanding was proof that `build/02_Source.zip` is usable rather than merely present, so the archive was extracted and the suite run from inside it | The extracted tree answered `29/35` with six failures, four of them ride cases and two of them descent cases, against a repository that had reported 35/35 twenty minutes earlier. The tree was not the variable. `tools/verify.cjs` chose a Chrome tab by the rule "a tab on this base URL, otherwise any tab", and a screenshot helper had spent that interval navigating the site tab into `build/01_Report.pdf`. The suite ran inside the PDF viewer: the six cases that need a real page failed, and the twenty-nine that assert text found the text of a document about the site | **Corrected.** The fallback is gone rather than narrowed, so the runner attaches only to a site tab, opens one when there is none, and exits instead of guessing. The guard was tested by recreating the trap: with the only site tab sent to the report PDF again, the hardened runner opened its own tab and read 35/35, where the line of code it replaced read 29/35. `AGENTS.md` now carries the rule, because this is the E27 shape again, a tool printing a confident number about something it was not looking at | `tools/verify.cjs`, `AGENTS.md`, `docs/testing.md` section 1, `docs/evidence/verify.json` |
+
+That is forty exchanges: eleven accepted, twenty-five corrected after the assistant was
 wrong or the code proved the assumption wrong, four rejected outright. Four of them (E16 to
 E19) came from agents I delegated the reading to, and E16 is the round where four of those
-agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34, E35, E36, E37, E38
-and E39 are the thirteen where the assistant's own number, its own test, its own caption or
+agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34, E35, E36, E37, E38,
+E39 and E40 are the fourteen where the assistant's own number, its own test, its own caption or
 its own tool turned out to
 be the thing that needed fixing: a figure that had never been measured, an optimization that
 was a regression, a guard written against a paraphrase of the defect instead of the defect, a
@@ -99,10 +101,11 @@ nearly believed anyway, a spacing threshold set to the exact distance the layout
 run I explained by a process I had not ruled out, the explanation's own successor rule, a
 spacing rule that only compared controls and reported a clean sheet over a plate leaning on a
 button, two instruments that had quietly memorised a design number, a custom property that
-resolves to zero on a descendant without telling anybody, and a motion test that scrolled the
-page faster than anybody scrolls it.
+resolves to zero on a descendant without telling anybody, a motion test that scrolled the
+page faster than anybody scrolls it, and a browser suite that ran in whichever tab happened to
+be on top.
 
-Four of those thirteen are the same mistake wearing different clothes, and it is worth naming
+Four of those fourteen are the same mistake wearing different clothes, and it is worth naming
 once instead of four times: **a rule that cannot fail.** A frame budget written as 16.7 ms
 (E29), a crowding floor written as the distance the header happened to use (E32), a brand-band
 guard written against a paraphrase of the markup rather than the markup (E25), and a crowding
@@ -115,7 +118,10 @@ E39 is the same shape two days later and twice over: the descent got longer, so 
 that promised "the whole trip in four seconds" began scrolling it at fourteen wheel notches a
 second, and a ceiling written as a total turned out to be a ceiling on a four-second sample.
 Neither was the page, and both were only visible because the numbers were re-measured rather
-than retyped.
+than retyped. E40 is the same shape a third time and cheaper to fall into than either: a
+browser suite that picks "any tab" when it cannot find its own tab measures whichever document
+Chrome happens to be showing, and it measures it with the same confidence, in the same format,
+on the same line of output as the run that was real.
 
 ## 4. What the AI did badly, in its own defence report
 
@@ -171,6 +177,10 @@ than retyped.
 - It wrote an evidence file into `docs/evidence/docs/evidence/` by passing a path to a
   parameter that wants a file name, and the tool printed the doubled path at the end as if
   that were the normal result (E30).
+- It attached its browser suite to whichever Chrome tab was on top and reported `29/35` from
+  inside a PDF of its own report, in the same format and with the same confidence as the run
+  that was looking at the site. The number looked like a regression in the code, and the code
+  had not changed (E40).
 - It spent four blank screenshots on a crop that printed `x: null` in its own confirmation
   before admitting the crop was the wrong tool (E31). The measured answer was already
   available and was what the fix actually used.

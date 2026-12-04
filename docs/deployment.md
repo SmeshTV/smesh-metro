@@ -118,6 +118,13 @@ git tag -a v1.0-submission -m "TSIS #01 submission build, published at <address>
 git archive --format=zip -o ../SmeshMetro_v1.0.zip HEAD
 ```
 
+The archive is checked by using it, not by listing it. Extracted to a scratch folder it holds
+134 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
+`node tools/verify.cjs` answers 35/35 against a server started from the same extraction. That
+is also the run that found the harness defect in `docs/testing.md` section 1: the first time,
+the suite answered 29/35 because it had attached to a PDF tab, and the number was about the
+bench rather than the build.
+
 The archive goes into the submission folder together with the report. The repository is
 pushed to GitHub only after I approve it, and the commit hash of the published build is
 written into `README.md` here so the report, the tag and the live site name the same
