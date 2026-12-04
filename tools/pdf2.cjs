@@ -8,7 +8,7 @@
  * Why this exists: tools/pdf.cjs asks Chrome to prefer the CSS page size, and on this
  * document that call never comes back. It was 55 A4 pages with 26 embedded frames when
  * this tool was written and printed in 3.1 MB by the headless command line in 25 seconds;
- * it is 75 pages with 31 frames in 4.42 MB in about 1.4 seconds now, and re-run against
+ * it is 74 pages with 31 frames in 4.42 MB in about 1.4 seconds now, and re-run against
  * each of those builds the protocol call was still unanswered: after 240, 420 and 600
  * seconds once, after 95 seconds once, and after 240 seconds again on this build. That
  * says the layout is fine and the
