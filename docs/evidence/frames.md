@@ -6,12 +6,15 @@ throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
 navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 30 frames
-above were re-taken on 2026-12-04 between 14:04Z and 14:07Z against the tree this pack is
-submitted from, after the spacing pass in `docs/testing.md` section 3e and after the motion
-budget was re-scoped in section 3b, so no frame in the appendix is older than the code it
-shows. For every descent frame the tool printed the depth it actually reached, and the
-readings are the ones in the captions: `at 1063 px, p 4, -1 m`, `at 3058 px, p 62, -15 m`,
-`at 4340 px, p 100, -24 m`.
+above were re-taken on 2026-12-04 between 19:41Z and 19:44Z against the tree this pack is
+submitted from, after the spacing pass in `docs/testing.md` section 3e, after the motion
+budget was re-scoped in section 3b, and after the hero nameplate was moved off the button row
+in section 3f, so no frame in the appendix is older than the code it shows. For every descent
+frame the tool printed the depth it actually reached, and the readings are the ones in the
+captions: `at 1063 px, p 4, -1 m`, `at 3058 px, p 62, -15 m`, `at 4340 px, p 100, -24 m`. The
+nameplate added 28 px to the hero column and moved nothing else: the same four scroll numbers
+still print the same four depths, which is the check that the descent did not shift under the
+appendix.
 
 The numbering has one gap: there is no frame 06. The number was skipped when the descent was
 re-shot in the day palette, and no image was deleted. Every row below is a file that exists
@@ -19,7 +22,7 @@ in this folder, and every file in this folder has a row.
 
 | Frame | Page | Viewport | Theme | What it shows |
 |-------|------|----------|-------|---------------|
-| `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the entrance sign, four clouds in the sky, the skyline, the scroll plate. |
+| `01_street.png` | index.html | 1500×950 | night | Street level: the name, the tagline, `Алты сызық, 26 станция, үш тіл`, the two buttons, the entrance sign standing 28 px below them instead of on their bottom edge, four clouds in the sky, the skyline, the scroll plate. |
 | `02_entrance.png` | index.html | 1500×950 | night | The pavilion at −1 m, its nameplate standing to one side of the stair mouth, gauge reading `КӨШЕ ДЕҢГЕЙІ`. |
 | `03_well.png` | index.html | 1500×950 | night | −8 m: the shaft closes over the entrance plate, the first lamps not yet lit. |
 | `04_escalator.png` | index.html | 1500×950 | night | −15 m: one escalator, not two objects. Steps with yellow safety edges, the glass panels and the handbelts rotated into the treads' own plane, the direction board on the wall above them. |

@@ -55,7 +55,8 @@ locales/              kk.json, ru.json, en.json, flat keys, same key set in all
 tools/check.cjs       the automated gate, 17 static checks
 tools/verify.cjs      35 browser cases over Chrome DevTools Protocol
 tools/perf.cjs        measures what the animations cost, writes docs/evidence/perf*.json
-tools/audit.cjs       geometry and motion over every page: 104 reads with its thresholds
+tools/audit.cjs       geometry and motion over every page: 104 reads with its thresholds,
+                      including the one that measures a drawn plate against a control
 tools/measure.cjs     one question, one element: rect and computed style at one depth
 tools/gaplens.cjs     every visible control and the air between neighbours, no verdict
 tools/serve.cjs       a local server that behaves like the host, including the 404
@@ -76,11 +77,12 @@ docs/                 requirements, stories, design, diagrams, tests, AI log
 
 The two PDF tools print through a running Chrome. `tools/pdf.cjs` asks the browser to
 prefer the document's own `@page` rule, and on the report that call never returns. It was
-re-run against this build: the page reported `complete` with all 30 frames decoded and the
-print was still unanswered after 95 seconds; on earlier drafts it was given 240, 420 and 600
+re-run against this build and against the one before it: the page reported `complete` with
+all 30 frames decoded and the print was still unanswered after 95 seconds; on earlier drafts
+it was given 240, 420 and 600
 seconds and answered none of them. The same document printed by the headless command line
-takes about 1.2 seconds, three runs of this build reading 1.18, 1.13 and 1.15 s and writing
-the same 3,763,772 bytes into a 67-page PDF, so the report is printed that way:
+takes about 1.2 seconds, three runs of this build reading 1.18, 1.17 and 1.15 s and writing
+the same 3,820,898 bytes into a 71-page PDF, so the report is printed that way:
 
 ```
 chrome --headless=new --no-pdf-header-footer \

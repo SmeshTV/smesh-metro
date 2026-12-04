@@ -243,13 +243,17 @@ takes the frame clock from the run's own idle scenario, and fails an unthrottled
 scenario's 95th percentile goes a quarter past that clock, if any frame passes 50 ms, or if a
 scenario spends more than 300 ms in layout or 1500 ms in style recalculation. The throttled run
 keeps the two work ceilings and records its cadence without judging it, and that retreat is
-itself a result rather than a convenience. Six passes of one build, one command, one laptop,
-read 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median descent frame with hitch shares from 0
+itself a result rather than a convenience. Six passes of one build, one command, one laptop, read
+16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median descent frame with hitch shares from 0
 to 28 percent, and the passes were not separated by anything I could change: the game that had
 been blamed for the earlier reds had gone quiet, a second Chrome instance on a second port
 reproduced the same failure, and a `git stash` of the two stylesheets went green and then red
-with the same CSS. One of those passes held exactly one frame at 60 Hz and not a single frame
-past 50 ms, which is a green page by any human reading and a red one by my rule. The reason is
+with the same CSS. A seventh pass, recorded after the plate fix in D10 and separated from the six
+by nothing I could point at, read 45.8 ms of median again with 35 percent of its frames past
+50 ms, a worse share than any of the six, while layout held at 200 ms and recalculation at
+1200 ms: the ceilings caught it, the cadence said nothing. One of those passes held exactly one
+frame at 60 Hz and not a single frame past 50 ms, which is a green page by any human reading and
+a red one by my rule. The reason is
 structural: a scroll-driven page spends a fixed amount of work per input event, so an instance
 presenting at 240 Hz asks a CPU slowed to a quarter for four times the work per second that a
 60 Hz machine asks for, and the pipeline saturates. No visitor is on a 240 Hz screen that is
@@ -304,6 +308,30 @@ pairs across the rest of the site that had been passing at eight to eleven, whic
 table in `docs/testing.md` section 3e; the ticket strip turned out to be lying on a footer
 link on the 404 page at 390 pixels, and a page with nothing to travel now shows no strip at
 all. This is NFR-13.
+
+### D10. The spacing rule reads ink, not roles
+
+**Chosen:** the audit compares every real control with every decorative box that draws its
+own border and carries words, and reports those pairs in a `plate` column with no exemption
+for height.
+**Rejected alternatives:** leaving the rule to interactive elements, which is what it did and
+what made it blind to the defect; and taking the border off the nameplate, which would have
+changed the page to satisfy the tool instead of changing the thing the visitor complained
+about.
+**Why:** the next crowding complaint was the street nameplate in the hero, `aria-hidden`
+decoration, standing with 0 px of air under the enter button. No control pair was too close
+there, so the green column was honest and useless: the pair is not two targets a thumb might
+miss, it is two objects an eye reads as one, because the plate carries the same radius, the
+same 2 px border and the same shadow as the button above it. A rule about roles cannot catch
+a defect about appearance.
+**What it cost:** twenty-eight pixels in the hero column, a re-taken appendix, and a
+definition of "plate" that has to exclude scenery. A box is asked about only when it draws a
+border, contains words, contains no control, is not a backdrop larger than a quarter of the
+viewport, and belongs to the same layer as the target it is measured against; otherwise the
+sky and the tunnel wall start reporting defects. The rule was proved the way the last one
+was: with the margin written back to zero the same command prints `plate 6` on the home page
+at both widths and both palettes, and at twenty-eight pixels it prints nothing anywhere, over
+all 104 reads. This is NFR-13 again, one class wider.
 
 ## 6. Open questions
 

@@ -148,7 +148,8 @@ object. That is why the appendix frames are in the pack and not only the tables.
 ## 8. The round where the test was the bug
 
 The next message named one thing instead of four: the buttons on the home page sit very close
-to another one, check it. That is E32 to E35. The fix was two lines of CSS per group, and the
+to another one, check it. That is E32 to E35, and the message that came after the fix, the
+nameplate is on top of the button, is E36. The fix was two lines of CSS per group, and the
 interesting part is that the site already had a test for exactly this complaint, running on
 exactly this row, on every pass for weeks.
 
@@ -159,11 +160,16 @@ exactly this row, on every pass for weeks.
 | Raising the floor to 12 px found 39 distinct pairs and 467 pair-reads. Fourteen of them were the floating ticket strip lying on a footer link on a page nobody scrolls | Loosening a rule is not the same as fixing a defect. Half of what a stricter rule reports is real, and the way to tell is to fix the group rather than to lower the bar back down |
 | After the fixes the new floor went green, so both thresholds were run again on the fixed tree: at 8 px the page prints zero, at 14 px it prints 30 | A fix needs the same proof as a fault. If the column cannot go red at one pixel above the built value, the green means nothing, which is the second time in this project I had to ask a passing test to fail on purpose |
 | The throttled motion recording went red three times after CSS edits that move boxes and nothing else, and I blamed a game for it | The blame did not survive six passes. With the game quiet and a second Chrome instance launched on a second port for the comparison, the same build read 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median descent frame, and one of the passes held exactly one frame at 60 Hz with not one frame past 50 ms while the rule still called it a failure. A 240 Hz bench on a quarter-speed CPU is a machine nobody visits, so the cadence half of the throttled budget is now reported rather than enforced, and the pre-optimization recording still goes red under what is left of the rule (E34, E35) |
+| The next message was the same screen again: the nameplate with the roundel is on top of the `Войти на станцию` button. `close` was green, and it was right, because the plate is decoration and not a control | A rule about roles cannot catch a defect about appearance. The eye compares a rounded, bordered, shadowed box with the button above it and sees one object; the markup had no opinion about that, so the test had none either. The plate's top edge equalled the button row's bottom edge at 1500 px and at 390 px, 0 px of air, on every palette and in every language (E36) |
+| The gap chosen was 28 px where the floor is 12 | Sizing the fix to the threshold rather than to the perception would have left the plate inside the group: at the row's own 12 px rhythm it still reads as a third button. The new `plate` column was then run at both values, 6 red reads with the margin written back to 0 and nothing at 28 over all 104 reads, so the rule that replaced the blind spot is testable in the same way the last one had to be |
 
 What changed in the code, in one line each: the header row, the tool cluster, the card footer,
 the ride tools, the ticket chips, the footer links and both phone rows were re-spaced; the
 ticket strip stopped appearing on pages with nothing to travel; `tools/audit.cjs` got a 12 px
 floor and `tools/gaplens.cjs` got written so the numbers in the report can be re-read from the
 screen; two appendix frames were taken as a 250 px window because a full frame shrinks a 14 px
-gap into noise. Requirements grew NFR-13, design grew D9.
+gap into noise. Then the same file got a second column: `plate` measures a bordered decorative
+box against the controls it touches, and `assets/css/home.css` moved the hero nameplate 28 px
+below the button row, which is the fix that column now guards. Requirements grew NFR-13, twice,
+and design grew D9 and D10.
 

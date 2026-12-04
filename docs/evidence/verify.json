@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-04T13:40:07.708Z",
+  "ran": "2026-12-04T19:47:47.388Z",
   "base": "http://localhost:8123",
   "browser": "Chrome over CDP",
   "passed": 35,
@@ -157,7 +157,7 @@
       "page": "/projects.html",
       "ok": true,
       "value": {
-        "elapsed": 3011,
+        "elapsed": 3002,
         "doorsSeen": "shutting",
         "no": "2",
         "hash": "#L3-02",
@@ -262,7 +262,7 @@
       "page": "/education.html",
       "ok": true,
       "value": {
-        "elapsed": 263,
+        "elapsed": 261,
         "no": "2",
         "doors": "idle",
         "reduced": true
@@ -306,7 +306,9 @@
         "page": true
       },
       "why": "",
-      "errors": []
+      "errors": [
+        "console: Not allowed to launch 'mailto:smeshtrend@gmail.com?subject=%D0%A2%D0%B0%D2%9B%D1%8B%D1%80%D1%8B%D0%BF%3A%20Test%20Visitor%20(kk)&body=I%20ro"
+      ]
     },
     {
       "id": "TC-17",

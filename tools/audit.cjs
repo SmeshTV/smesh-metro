@@ -27,6 +27,15 @@
  * the escalator handrail, live on a pseudo-element that a walk over real nodes
  * never reaches.
  *
+ * A seventh read is not about controls at all. Any aria-hidden box that draws its
+ * own border and carries words is compared with every real target and counted as
+ * `plate`, because the complaint that started the spacing pass was the hero
+ * nameplate standing 0 px under the enter button: rounded, bordered and shadowed,
+ * it is read as a button by the eye whatever the stylesheet calls it. Those pairs
+ * get no exemption for height, since a tall plate touching a target is exactly the
+ * false button, and no pair is reported across layers, since the ticket bar floats
+ * by design. Backdrops are excluded by area, so the sky is scenery.
+ *
  * Two exceptions are named in the output rather than folded silently into a
  * threshold. `speed` lists the loops that run under the 1400 ms floor because
  * their cycle is the speed of a vehicle and the ink that moves is a 2 px stripe at
@@ -195,6 +204,46 @@ const PROBE = `(() => {
     }
   }
 
+  /* A drawn plate is not a control, so the loop above is blind to it, and it was
+     blind to the defect that started this whole section: the street nameplate in
+     the hero sat with 0 px of air under the enter button. That pair is not two
+     targets the thumb might miss, it is two objects the eye reads as one, because
+     the plate is rounded, bordered and shadowed like a button. So the rule here is
+     about ink, not about hit areas: any aria-hidden box that draws its own border
+     and carries text may not come closer to a real control than the air floor, and
+     unlike the control pairs above it gets no exemption for being tall, because a
+     tall plate touching a button is exactly the false button this is meant to catch. */
+  const plateSet = [...document.querySelectorAll('[aria-hidden="true"]')].filter((el) => {
+    if (el.querySelector('a[href], button, input, select, textarea, [tabindex]')) return false;
+    if (el.tagName.indexOf('SVG') === 0 || el.tagName === 'G') return false;
+    const s = getComputedStyle(el);
+    if (!(parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none')) return false;
+    if (!(el.textContent || '').trim()) return false;
+    const r = vis(el);
+    if (!r) return false;
+    /* a box this wide is a backdrop, not an object standing next to something */
+    return r.width * r.height < window.innerWidth * window.innerHeight * 0.25;
+  }).map((el) => ({ el, paint: box(el.getBoundingClientRect()), float: underFixed(el) }));
+
+  const plate = [];
+  for (const c of controls) {
+    for (const p of plateSet) {
+      if (p.el.contains(c.el) || c.el.contains(p.el) || p.float !== c.float) continue;
+      const a = c.paint, b = p.paint;
+      const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      let gap = null, axis = null;
+      if (overlapX > 4 && overlapY > 4) { gap = -Math.min(overlapX, overlapY); axis = 'overlap'; }
+      else if (overlapX > 4) { gap = Math.max(a.top - b.bottom, b.top - a.bottom); axis = 'stacked'; }
+      else if (overlapY > 4) { gap = Math.max(a.left - b.right, b.left - a.right); axis = 'beside'; }
+      else continue;
+      if (gap >= ${GAP}) continue;
+      plate.push({ a: label(c.el), b: 'plate ' + (p.el.className || p.el.tagName).toString().split(' ')[0],
+        axis, gap: +gap.toFixed(1), aw: Math.round(a.width), ah: Math.round(a.height),
+        bw: Math.round(b.width), bh: Math.round(b.height), ta: text(c.el), tb: text(p.el).slice(0, 24) });
+    }
+  }
+
   /* Boxes that stick out of the page. The first version measured every layout
      box and reported 707 defects, of which almost all were scenery: the rails
      run past the tunnel mouth on purpose, the doors stand a whole width off
@@ -331,6 +380,7 @@ const PROBE = `(() => {
     viewport: W + 'x' + H,
     horizontalScroll: document.documentElement.scrollWidth - W,
     close: close.sort((x, y) => x.gap - y.gap).slice(0, 40),
+    plate: plate.sort((x, y) => x.gap - y.gap).slice(0, 20),
     overlay: overlay.sort((x, y) => x.gap - y.gap).slice(0, 10),
     segments,
     out: out.sort((x, y) => y.over - x.over).slice(0, 20),
@@ -408,12 +458,12 @@ async function main() {
           const row = JSON.parse(r.probe);
           row.page = page; row.theme = theme; row.scroll = y; row.state = r.tag.trim() || 'top';
           report.rows.push(row);
-          const bad = row.horizontalScroll > 2 || row.close.length || row.out.length ||
+          const bad = row.horizontalScroll > 2 || row.close.length || row.plate.length || row.out.length ||
             row.clipped.length || row.fastLoop.length || row.fastOnce.length || row.small.length;
           console.log([
             page, w + 'x' + h, theme, r.tag, y ? 'at ' + y : '',
             'sideways ' + row.horizontalScroll,
-            'close ' + row.close.length, 'out ' + row.out.length,
+            'close ' + row.close.length, 'plate ' + row.plate.length, 'out ' + row.out.length,
             'clipped ' + row.clipped.length,
             'fastLoop ' + row.fastLoop.length, 'fastOnce ' + row.fastOnce.length,
             'small ' + row.small.length, 'overlay ' + row.overlay.length,
@@ -421,6 +471,10 @@ async function main() {
           ].filter(Boolean).join('  ') + (bad ? '' : '   clean'));
           for (const c of row.close.slice(0, 8)) {
             console.log('    gap ' + c.gap + 'px ' + c.axis + ': ' + c.a + ' "' + c.ta + '"  /  ' +
+              c.b + ' "' + c.tb + '"  [' + c.aw + 'x' + c.ah + ' vs ' + c.bw + 'x' + c.bh + ']');
+          }
+          for (const c of row.plate.slice(0, 6)) {
+            console.log('    plate ' + c.gap + 'px ' + c.axis + ': ' + c.a + ' "' + c.ta + '"  /  ' +
               c.b + ' "' + c.tb + '"  [' + c.aw + 'x' + c.ah + ' vs ' + c.bw + 'x' + c.bh + ']');
           }
           for (const c of row.overlay.slice(0, 2)) {
@@ -440,11 +494,12 @@ async function main() {
   fs.mkdirSync(path.join(ROOT, 'docs', 'evidence'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'docs', 'evidence', 'audit.json'), JSON.stringify(report, null, 1));
   const sum = report.rows.reduce((a, r) => ({
-    close: a.close + r.close.length, out: a.out + r.out.length, clipped: a.clipped + r.clipped.length,
+    close: a.close + r.close.length, plate: a.plate + r.plate.length, out: a.out + r.out.length,
+    clipped: a.clipped + r.clipped.length,
     fastLoop: a.fastLoop + r.fastLoop.length, fastOnce: a.fastOnce + r.fastOnce.length,
     snap: a.snap + r.fast.length, small: a.small + r.small.length, overlay: a.overlay + r.overlay.length,
     sideways: a.sideways + (r.horizontalScroll > 2 ? 1 : 0)
-  }), { close: 0, out: 0, clipped: 0, fastLoop: 0, fastOnce: 0, snap: 0, small: 0, overlay: 0, sideways: 0 });
+  }), { close: 0, plate: 0, out: 0, clipped: 0, fastLoop: 0, fastOnce: 0, snap: 0, small: 0, overlay: 0, sideways: 0 });
   console.log('\nTOTAL over ' + report.rows.length + ' page/viewport/theme/depth reads:', JSON.stringify(sum));
   console.log('written to docs/evidence/audit.json');
   await send('Emulation.clearDeviceMetricsOverride');

@@ -80,23 +80,27 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E33 | The new 12 px floor went green, which is exactly what the old one had done | A green column after a fix is not evidence that the column measures anything. So the same page was run against both thresholds on the fixed tree: at 8 px it prints zero, at 14 px it prints 30 pair-reads, which are the nav row and the hero buttons repeated at every depth and palette. The built value is 14, the floor is 12, so the row can now be broken and noticed | **Accepted as method.** The control belongs in the same section as the fix, not in a footnote, because E32 is the second time this project had a rule that could not fail | `docs/testing.md` sections 3e and 4c |
 | E34 | The throttled motion recording went red three times after a CSS change that moves boxes and nothing else | Each run blamed the page: descent median 45.8, 41.7, 46 ms against an idle clock of 12.5 ms. I explained it: `RobloxPlayerBeta` was burning a core, and a `git stash` of the two stylesheets went green, so the machine looked proven. Six passes later, with the game quiet, a second Chrome instance launched on its own port reproduced the failure, and the same build read 16.7, 24.9, 29.2, 37.5, 37.6 and 45.8 ms of median frame with hitch shares from 0 to 28 % | **Corrected, and my explanation with it.** The variable was never the process list, it was the refresh rate the instance happened to be given: a scroll-driven page does a fixed amount of work per input event, so a 240 Hz bench on a quarter-speed CPU saturates in a way no visitor's laptop does | `tools/perf.cjs`, `docs/testing.md` section 3b |
 | E35 | A budget that fails a page holding sixty frames a second is not a budget | One of the six passes read median 16.7 ms with 216 frames and not one past 50 ms, and the rule called it over budget because that instance's idle clock was 8.3 ms. Clamping the cap to 16.7 ms fixed that case and left the other five red, which is the answer: the throttled cadence is not a property of the page | **Corrected.** The throttled run now enforces only what it measures reliably (layout and style recalculation) and reports its cadence, while the enforced cadence lives in the unthrottled run. The pre-optimization recording still fails the surviving rule on its own numbers, p95 8.4 ms against a 5.3 ms cap, so the demotion cost the gate no teeth | `tools/perf.cjs`, `tools/check.cjs` check 17, NFR-12, `docs/testing.md` sections 2 and 3b, `docs/design.md` D7 |
+| E36 | "это штука (M SMESH METRO Уровень улицы) поверх этой штуки (Войти на станцию ↓)": the nameplate is on top of the button | The `close` column had just been re-tuned to 12 px and it printed nothing here, and it was right about what it measures: the pair is a control and an `aria-hidden` plate, and the rule only compared controls with controls. Reading the boxes directly gave the complaint its number: the plate's top edge equalled the bottom edge of the button row, 0 px of air at 1500×950 and at 390×844, in both palettes and all three languages, on a plate that carries the same radius, the same 2 px border and the same shadow as the buttons beside it, which is why it reads as a third one | **Corrected.** `.hero__in .sign` stands 28 px below the row, chosen because 12 px is the floor for a thumb and this is a question for the eye: at or below the row's own 12 px rhythm the plate still belongs to the group. `tools/audit.cjs` gained a `plate` column that measures drawn decoration against real targets, with scenery excluded by area and containers excluded by containment, and it was proved the way E33 demanded: written back to 0 px it prints 6 reads on the landing page, at 28 px it prints nothing over all 104 reads | `assets/css/home.css`, `tools/audit.cjs`, `docs/testing.md` section 3f, `docs/design.md` D10, NFR-13 |
 
-That is thirty-five exchanges: ten accepted, twenty-one corrected after the assistant was
+That is thirty-six exchanges: ten accepted, twenty-two corrected after the assistant was
 wrong or the code proved the assumption wrong, four rejected outright. Four of them (E16 to
 E19) came from agents I delegated the reading to, and E16 is the round where four of those
-agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34 and E35 are the nine where the
-assistant's own number, its own test, its own caption or its own tool turned out to be the
-thing that needed fixing: a figure that had never been measured, an optimization that was a
-regression, a guard written against a paraphrase of the defect instead of the defect, a
+agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34, E35 and E36 are the ten
+where the assistant's own number, its own test, its own caption or its own tool turned out to
+be the thing that needed fixing: a figure that had never been measured, an optimization that
+was a regression, a guard written against a paraphrase of the defect instead of the defect, a
 caption that came from the command that took the picture rather than from the picture, a
 budget that measured my monitor instead of my page, a lens that returned nothing and was
 nearly believed anyway, a spacing threshold set to the exact distance the layout used, a red
-run I explained by a process I had not ruled out, and the explanation's own successor rule.
+run I explained by a process I had not ruled out, the explanation's own successor rule, and a
+spacing rule that only compared controls, which reported a clean sheet over a plate leaning on
+a button.
 
-Three of those nine are the same mistake wearing different clothes, and it is worth naming
-once instead of three times: **a rule that cannot fail.** A frame budget written as 16.7 ms
+Four of those ten are the same mistake wearing different clothes, and it is worth naming
+once instead of four times: **a rule that cannot fail.** A frame budget written as 16.7 ms
 (E29), a crowding floor written as the distance the header happened to use (E32), a brand-band
-guard written against a paraphrase of the markup rather than the markup (E25). Each was green,
+guard written against a paraphrase of the markup rather than the markup (E25), and a crowding
+floor whose scope was the class of element that was not in the complaint (E36). Each was green,
 each was believed, and each was only tested by asking it to catch something it had already
 decided to excuse. E34 is the mirror image, and the reason this file records it at length: a
 rule that cannot pass, red on a page that was holding sixty frames a second, which is what a
@@ -137,7 +141,7 @@ threshold looks like when it has quietly started to measure the bench instead of
   pass that was red while holding exactly 60 fps to find out that the story had been a
   comfortable one rather than a checked one (E34), and the rule was then rewritten around what
   the two runs can actually decide (E35).
-- Its nine geometry columns were green while the escalator looked crooked. Nothing in
+- Its geometry columns were green while the escalator looked crooked. Nothing in
   `close`, `out`, `small` or `clipped` asks whether two boxes that do not overlap were meant
   to be one object, so the complaint that produced this round could only be answered by
   writing a new lens and looking at the picture (E28, `docs/testing.md` section 3d).
@@ -146,6 +150,13 @@ threshold looks like when it has quietly started to measure the bench instead of
   one visual object, and it did that on every run until the complaint came from a person
   looking at the screen (E32). The floor is now 12 px against a built value of 14, and both
   thresholds were run again on the fixed tree so the new green means something (E33).
+- It then wrote that rule about controls and never asked what else the eye compares them to.
+  The next crowding complaint was a decorative nameplate standing on the bottom edge of the
+  enter button, and every column stayed green because a plate is not a control: the tool was
+  correct about its scope and blind about the page. `plate` now measures ink rather than
+  roles, and the fix was sized for the eye rather than for the threshold, 28 px where the floor
+  is 12, because at the row's own rhythm the plate still reads as part of the row (E36,
+  `docs/testing.md` section 3f).
 - It wrote an evidence file into `docs/evidence/docs/evidence/` by passing a path to a
   parameter that wants a file name, and the tool printed the doubled path at the end as if
   that were the normal result (E30).
