@@ -59,7 +59,7 @@ Environment of the recorded run:
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
 | Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Twelve throttled passes of this build are quoted in section 3b: the six that made the rule, five in one Chrome instance that presented at 4.2 and 8.4 ms and one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop, then one pass recorded after each of sections 3f, 3g, 3h and 3i, then two more for the tree this pack ships from, taken eleven minutes apart in the same Chrome instance, which is the widest the cadence has ever moved between two runs of one command |
-| Recorded | suite 2026-12-05T15:28:12.144Z, gate 15:32:35.410Z, perf 15:32:08.154Z plain and 15:32:34.900Z throttled, audit 15:28:12.775Z, every one of them against the tree that carries both the station card of section 3i and the Kazakh stage label of the last commit. The appendix frames in `docs/evidence/shots/` were re-shot from this same tree between 15:23Z and 15:26Z, so no frame can show a build older than the numbers beside it; none of them catches the card open, because a card exists only while a pointer is on a station. The four commands were run a second time against the deployed site at 14:53Z, and those recordings are `live-verify.json`, `live-audit.json` and `perf-live.json`, written up in `docs/deployment.md` section 3 |
+| Recorded | suite 2026-12-05T15:28:12.144Z, gate 15:32:35.410Z, perf 15:32:08.154Z plain and 15:32:34.900Z throttled, audit 15:28:12.775Z, every one of them against the tree that carries both the station card of section 3i and the Kazakh stage label of the last commit. The gate was run again at 2026-12-05T21:16:42.663Z, after the manual test filled `docs/partner-test.md` and the traceability table was regenerated: 17 of 17 passed, and `docs/evidence/check.json` carries that later run, because the only gates that could move with a documentation edit are the ones that read documentation. The suite, the audit and both perf recordings were not re-run, because not one byte under `assets/`, `locales/` or an HTML page changed. The appendix frames in `docs/evidence/shots/` were re-shot from this same tree between 15:23Z and 15:26Z, so no frame can show a build older than the numbers beside it; none of them catches the card open, because a card exists only while a pointer is on a station. The four commands were run a second time against the deployed site at 14:53Z, and those recordings are `live-verify.json`, `live-audit.json` and `perf-live.json`, written up in `docs/deployment.md` section 3 |
 | Result | **36/36 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns, four perf scenarios inside their budget on both the plain and the throttled run |
 | Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 485 KB to upload |
 
@@ -919,10 +919,18 @@ the gate is red on code I actually shipped a week earlier rather than on a hand-
 
 The suite cannot tell me whether a stranger understands the metaphor, it cannot hear the
 chime, and section 3b measures frames on my machine rather than on anyone else's. The brief
-asks for one manual test with a real participant, and I have not run
-it yet: it needs a second person, so it is the one open item in this report. The protocol,
-the twelve tasks and the signature block are written out in `docs/partner-test.md`. Nothing
-is claimed there until someone has actually done it and I have recorded what they said.
+asks for one manual test with a real participant, and it was run on 2026-12-06 with one
+participant on their own phone. The sheet is
+`docs/partner-test.md`: their answers are quoted with their spelling, three findings came out
+of it (P-01 thin station content, P-02 the interchange dot on the schema was never the route
+they reached for, P-03 the mail-app handoff felt wrong on a phone). Four of the twelve tasks
+came back passed or partial, one came back a failure, and seven returned nothing: keyboard
+travel, the terminus hand-over, the chime, a pasted station address, a deliberate thumb flick,
+the reduced-motion setting and JavaScript switched off. Five of those seven cannot be done
+remotely on someone's phone at all, and two were simply not reported. It was run by message
+rather than by watching a screen, so the sheet records what the participant reported and not
+what I observed, and it says so at the top. Nothing was claimed before it happened, and the one
+part of this report that no command can confirm is now the smallest part of it.
 
 ## 6. What testing does *not* cover
 
@@ -950,35 +958,37 @@ requirement therefore shows up here as a gap instead of as a claim.
 
 | Requirement | Automated | Manual or documentary |
 |-------------|-----------|-----------------------|
+| Requirement | Automated | Manual or documentary |
+|-------------|-----------|-----------------------|
 | FR-01 network of six lines | TC-01, TC-06 | sitemap diagram |
 | FR-02 line page | TC-01, TC-06, TC-20 | wireframe in design.md |
 | FR-03 the descent | TC-02, TC-34 | screenshots |
 | FR-04 departures board | TC-03 | screenshot |
-| FR-05 language switch | TC-04, TC-25, TC-30 | partner test step 2 |
+| FR-05 language switch | TC-04, TC-25, TC-30 | step 2: tray found, switch not reported |
 | FR-06 local state | TC-05, TC-12, TC-22, TC-35 | privacy page inventory |
 | FR-07 the ride sequence | TC-07, TC-14 | frames 09 and 20, taken mid-ride |
-| FR-08 clickable map | TC-08, TC-29, TC-36 | partner test step 3 |
+| FR-08 clickable map | TC-08, TC-29, TC-36 | step 7 failed: the schema was not reached, P-02 |
 | FR-09 station addresses | TC-09 | README link table |
-| FR-10 terminus hands over | TC-10 | partner test step 4 |
-| FR-11 list view | TC-11 | frame 13 |
-| FR-12 contact form | TC-15, TC-16 | partner test step 5 |
+| FR-10 terminus hands over | TC-10 | step 4: not confirmed remotely |
+| FR-11 list view | TC-11 | frame 13; step 1 and the content gap P-01 |
+| FR-12 contact form | TC-15, TC-16 | step 5: the mail app opened, P-03 |
 | FR-13 own 404 page | TC-18, TC-26, TC-32 | hosting note in deployment.md |
-| FR-14 swipe | TC-23, TC-24 | partner test step 9, a thumb |
+| FR-14 swipe | TC-23, TC-24 | step 9: not covered remotely |
 | FR-15 privacy page | TC-17, TC-27 | content-privacy.md |
-| FR-16 station chime | TC-28 | partner test step 6, ears |
+| FR-16 station chime | TC-28 | step 6: not covered, no ears on this side |
 | NFR-01 no dependencies | gate #1, #8, TC-01 | THIRD_PARTY_LICENSES.md |
 | NFR-02 size | gate #10 | deployment.md |
 | NFR-03 small screens | gate #11, TC-13, TC-36 | phone screenshots |
 | NFR-04 two themes | TC-05 | screenshots of both |
-| NFR-05 reduced motion | TC-02, TC-34, TC-07, TC-14, TC-35 | partner test step 10 |
+| NFR-05 reduced motion | TC-02, TC-34, TC-07, TC-14, TC-35 | step 10: not covered remotely |
 | NFR-06 complete translations | gate #2-#5, TC-04, TC-17, TC-21, TC-22 | copy review by a native reader |
-| NFR-07 keyboard | TC-07, TC-10, TC-19, TC-29 | partner test step 3 |
+| NFR-07 keyboard | TC-07, TC-10, TC-19, TC-29 | step 3: not covered, phone only |
 | NFR-08 no private data | gate #9, TC-20 | content-privacy.md |
 | NFR-09 accessible names | gate #7, TC-19, TC-25 | screenshot of the menu open |
-| NFR-10 without JavaScript | gate #13, #14, TC-33 | partner test step 11 |
+| NFR-10 without JavaScript | gate #13, #14, TC-33 | step 11: not covered on a phone |
 | NFR-11 graceful dictionary failure | gate #14, TC-31, TC-33 | frames 26 and 27 |
-| NFR-12 motion measured, not admired | gate #16, #17 | perf evidence, partner test step 12 |
-| NFR-13 controls and drawn plates have air between them | `tools/audit.cjs` `close`, `overlay` and `plate` columns | frames 30 and 31, partner test step 4, section 3f |
+| NFR-12 motion measured, not admired | gate #16, #17 | perf evidence; step 12 gave one smooth report on a phone |
+| NFR-13 controls and drawn plates have air between them | `tools/audit.cjs` `close`, `overlay` and `plate` columns | frames 30 and 31, section 3f; step 4 gave no human report of a crowded control |
 
 Sixteen functional and thirteen non-functional requirements, thirty-six automated cases,
 seventeen static checks, three control runs that turn the guards red on purpose, and one

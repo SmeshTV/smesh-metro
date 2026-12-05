@@ -254,10 +254,14 @@ login with its captcha and the mail itself, stayed with me.
   clean over 104 reads, four scenarios inside every budget plain and throttled, and all 31
   appendix frames re-taken between 15:23Z and 15:26Z, so the Kazakh in the pictures matches the
   Kazakh on the host.
-- What this round did not do and cannot: the partner test with a second person, my own look at the
-  live site as a visitor rather than as a test harness, and the mail with the four attachments.
+- What this round did not do and cannot: my own look at the live site as a visitor rather than
+  as a test harness, and the mail with the four attachments. The partner test did happen on
+  2026-12-06, remotely, with one participant on their own phone: `docs/partner-test.md` holds
+  their words, three findings, and the seven tasks a message cannot cover.
 
 | 28 | Any change to a release file means the byte sweep and the live rig have to be re-run | FR-13, NFR-12 | S | open, documented | `docs/deployment.md` section 3 |
+| 29 | The station card reads thin next to the descent: «информации на станциях мало» | FR-11 | M | open, from the partner test | `docs/partner-test.md` P-01 |
+| 30 | A visitor crosses lines with the forward control and never reaches the interchange dot | FR-08, FR-10 | S | open, from the partner test | `docs/partner-test.md` P-02 |
 
 ## Iteration 6, 2026-12-05 14:25 to 15:45 local
 

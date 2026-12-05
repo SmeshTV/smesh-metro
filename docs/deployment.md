@@ -195,5 +195,6 @@ section 3 from inside that same browser. I did not click through the file manage
 this document says so rather than implying I did.
 
 What is still mine, and cannot be delegated to a tool: opening the live address as a visitor and
-deciding whether it feels right, the partner test in `docs/partner-test.md`, and the mail with the
-four attachments.
+deciding whether it feels right, and the mail with the four attachments. The partner test in
+`docs/partner-test.md` happened on 2026-12-06 with a real person on their own phone, and it is
+recorded there with the seven tasks it could not cover.

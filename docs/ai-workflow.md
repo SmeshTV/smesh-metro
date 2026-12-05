@@ -230,7 +230,12 @@ text assertion and no motion case at all.
 - It cannot decide what is true about me. Every factual claim about the Mastercard
   competition, ORTAQ 2026, the projects and the courses came from my own notes, and the
   rule the assistant worked under was: if a claim cannot be checked in my repositories or
-  in `docs/`, it does not go on the site.
+  in `docs/`, it does not go on the site. The one place this actually cost something was the
+  manual test: the request was to write the participant's answers instead of finding a
+  person, and the answer was no, because that sheet ends in a signature line and the pack is
+  submitted under my name. The test therefore stayed empty for a day and was then run for
+  real by message with one participant on their own phone, which is why
+  `docs/partner-test.md` has seven tasks marked not covered instead of twelve plausible notes.
 
 ## 5. Who did what
 
@@ -243,7 +248,7 @@ text assertion and no motion case at all.
 | Review of the finished source | Four agents returned nothing, two returned findings with file and line | Verified each one myself, accepted fourteen, rejected the two listener leaks and the inferred contact bug, then broke the code on purpose to check the new guards could actually fail |
 | Kazakh and Russian copy | Drafted from the dictionaries | Decided the staircase wording, `Баспалдақ` and `Баспалдақпен түсеміз`, over two candidates the assistant offered; a full native proofread before submission is still open |
 | Deployment to free hosting | Built the archive, added the third subdomain and drove the file manager upload in the browser after the login, then fetched all 41 release files back from the live host and compared them byte for byte | Logs into the panel and solves the captcha, chooses the name of the subdomain, and decides that the address is public enough to put on the submission |
-| The manual partner test | Wrote the sheet | Must actually run it with a person |
+| The manual partner test | Wrote the sheet, drafted the seven questions, refused to author the answers | Found the person, sent the address, brought back their words. Ran 2026-12-06 by message on a Redmi 13 |
 | These documents | Wrote them | Owns them, and the reflection in the report |
 
 ## 6. Disclosure
