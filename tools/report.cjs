@@ -124,7 +124,12 @@ function frames() {
   const rows = src.split('\n').filter((l) => /^\|\s*`/.test(l));
   return rows.map((r) => {
     const c = r.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map((x) => x.trim());
-    return { file: c[0].replace(/`/g, ''), page: c[1], size: c[2], theme: c[3], shows: c[4] };
+    /* frames.md holds two tables now: the appendix frames from the local rig and
+       the eight frames taken from the published address. The file names say which
+       is which, and the folder has to come from the name or the live frames get
+       looked for in the shots folder and printed as broken images. */
+    const file = c[0].replace(/`/g, '');
+    return { file, dir: /_live_/.test(file) ? 'live' : 'shots', page: c[1], size: c[2], theme: c[3], shows: c[4] };
   });
 }
 
@@ -192,7 +197,7 @@ function build() {
   const shots = frames().map((f) => {
     const jpg = f.file.replace(/\.png$/, '.jpg');
     const src = fs.existsSync(path.join(BUILD, 'shots', jpg))
-      ? 'shots/' + jpg : '../docs/evidence/shots/' + f.file;
+      ? 'shots/' + jpg : '../docs/evidence/' + f.dir + '/' + f.file;
     return '<figure><img src="' + src + '" alt="' + esc(f.shows) + '">' +
     '<figcaption><b>' + esc(f.file) + '</b> &middot; ' + esc(f.page) + ' &middot; ' +
     esc(f.size) + ' &middot; ' + esc(f.theme) + ' &mdash; ' + esc(f.shows) + '</figcaption></figure>';
@@ -220,9 +225,11 @@ function build() {
     '<li>Screenshots</li></ol></section>\n' +
     body +
     '<section class="part" id="shots"><h1>Screenshots</h1>' +
-    '<p>Every frame below was captured from the site itself over the Chrome DevTools ' +
-    'protocol, from a local server, in a throwaway browser profile. The captions repeat ' +
-    'the page, the viewport, the palette and what the frame is meant to show.</p>' +
+    '<p>The first 31 frames were captured from the site itself over the Chrome DevTools ' +
+    'protocol, from a local server, in a throwaway browser profile. The last eight were taken ' +
+    'from the published address, in a real browser tab, on 2026-12-05; their captions name the ' +
+    'path on that host instead of a file in the repository. Every caption repeats the page, the ' +
+    'viewport, the palette and what the frame is meant to show.</p>' +
     '<div class="shots">' + shots + '</div></section>\n' +
     '</body>\n</html>\n';
 

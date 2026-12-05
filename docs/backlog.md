@@ -238,7 +238,10 @@ login with its captcha and the mail itself, stayed with me.
   `tools/shots.cjs` now bring their tab forward, refuse to run on a tab that reports itself hidden,
   and no longer count a page under `/build/` as the site. The frame tool additionally refuses to
   write a depth frame whose descent reports `p` below 1, which is what a frozen-but-scrolled page
-  looks like from the outside.
+  looks like from the outside. The four tools that share the channel but not the evidence chain,
+  `tools/measure.cjs`, `tools/gaplens.cjs`, `tools/lag.cjs` and `tools/shrink.cjs`, had the same
+  "any page" line and got the same rule, and `tools/shrink.cjs` gained `--src=` so the eight live
+  frames get PDF copies the way the 31 appendix frames always did.
 - One of my own checks was wrong first: the asset sweep called all ten HTML pages missing, because
   the rule it used, "an asset answered as `text/html` is not there", is a rule about assets. It was
   replaced by the byte comparison above. A Git Bash argument also became a filesystem path and
@@ -248,7 +251,7 @@ login with its captcha and the mail itself, stayed with me.
   sentence is `Баспалдақпен түсеміз`, and the instrumental ending was checked against the shape of
   the word rather than guessed.
 - The chain was re-run on the tree that ships: 17 static checks, 36 of 36 browser cases, the audit
-  clean over 104 reads, four scenarios inside every budget plain and throttled, and all 32
+  clean over 104 reads, four scenarios inside every budget plain and throttled, and all 31
   appendix frames re-taken between 15:23Z and 15:26Z, so the Kazakh in the pictures matches the
   Kazakh on the host.
 - What this round did not do and cannot: the partner test with a second person, my own look at the

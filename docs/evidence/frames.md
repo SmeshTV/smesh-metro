@@ -5,8 +5,8 @@ Every frame in this folder was taken from the site itself, served locally at
 throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
-navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 32 frames
-above were re-taken on 2026-12-05 between 15:23Z and 15:26Z against the tree this pack is
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 31 frames
+above, numbered 01 to 32 with 06 left out, were re-taken on 2026-12-05 between 15:23Z and 15:26Z against the tree this pack is
 submitted from, the same tree the suite, the gate, the audit and the two perf recordings
 describe; the pass before this one was the same afternoon at 10:41Z, and the one before that
 2026-12-04 at 21:23Z, after the descent was lengthened

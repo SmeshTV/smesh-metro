@@ -90,7 +90,7 @@ const DRIVE = (a, b) => `
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
   /* Same rule the suite follows: a tab of this site or a tab of our own making,
      never "whichever tab is on top". See E40 in docs/ai-workflow.md. */
-  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE));
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
   if (!target) {
     target = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${BASE}${PAGE}`, { method: 'PUT' })).json();
     await sleep(1500);
@@ -125,6 +125,17 @@ const DRIVE = (a, b) => `
   };
 
   await send('Page.enable');
+  /* E47: Chrome runs no animation frames in a tab it considers hidden, so a lens
+     that attaches to one measures a frozen page and prints a confident number
+     about it. Take the foreground, or refuse to run. */
+  await send('Page.bringToFront').catch(() => {});
+  await sleep(400);
+  if (String(await evalIn('return document.visibilityState;')) !== 'visible') {
+    console.log('NO FOREGROUND TAB: the page does not report itself visible, so this run would measure a tab Chrome has stopped animating.');
+    clearInterval(keep);
+    ws.close();
+    process.exit(2);
+  }
   await send('Runtime.enable');
   await send('Performance.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: DSF, mobile: false });

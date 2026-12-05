@@ -67,8 +67,19 @@ const PROBE = [
 
 (async () => {
   const list = await (await fetch('http://127.0.0.1:' + PORT + '/json/list')).json();
-  const target = list.find((t) => t.type === 'page');
-  if (!target) throw new Error('no page target; start Chrome with --remote-debugging-port=' + PORT);
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
+  if (!target) {
+    /* E47: a tab of this site, or a tab of my own making, never whatever is on
+       top; and never a page under /build/, which the same local server happens to
+       serve but which is not the site. */
+    target = await (await fetch('http://127.0.0.1:' + PORT + '/json/new?' + BASE + '/' + PAGE,
+      { method: 'PUT' })).json();
+    await sleep(1500);
+  }
+  if (!target || !target.webSocketDebuggerUrl) {
+    console.log('NO TARGET: start Chrome with --remote-debugging-port=' + PORT);
+    process.exit(2);
+  }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0; const pend = new Map();
@@ -84,6 +95,17 @@ const PROBE = [
     return r.result && r.result.value;
   };
   await send('Page.enable');
+  /* E47: Chrome runs no animation frames in a tab it considers hidden, so a lens
+     that attaches to one measures a frozen page and prints a confident number
+     about it. Take the foreground, or refuse to run. */
+  await send('Page.bringToFront').catch(() => {});
+  await sleep(400);
+  if (String(await ev('document.visibilityState')) !== 'visible') {
+    console.log('NO FOREGROUND TAB: the page does not report itself visible, so this run would measure a tab Chrome has stopped animating.');
+    
+    ws.close();
+    process.exit(2);
+  }
   await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: W < 500 });
   await send('Page.navigate', { url: BASE + '/' + PAGE });

@@ -96,7 +96,10 @@ Closing those tabs and re-running gave 36/36 with the same code, and the fix is 
 `tools/verify.cjs`, `tools/perf.cjs`, `tools/audit.cjs` and `tools/shots.cjs` now call
 `Page.bringToFront` on the tab they attach to, refuse to run if the tab still reports
 `visibilityState` other than `visible`, and no longer accept a tab under `/build/` as a tab of the
-site. `tools/shots.cjs` additionally refuses to write a depth frame whose page reports `p` below
+site. The same rule then went to the four tools that share the debugging channel but are not part
+of the evidence chain, `tools/measure.cjs`, `tools/gaplens.cjs`, `tools/lag.cjs` and
+`tools/shrink.cjs`, each of which still picked "whichever page is on top"; all four were run once
+after the change to prove it costs nothing. `tools/shots.cjs` additionally refuses to write a depth frame whose page reports `p` below
 1, because a throttled frame does not look broken, it looks like the street captioned as minus ten
 metres. Exchange E47 in `docs/ai-workflow.md`. The mechanism was then measured rather than
 asserted: `build/visprobe.cjs` runs one `requestAnimationFrame` counter on this very page and
