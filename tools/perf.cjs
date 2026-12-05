@@ -80,10 +80,16 @@ const SCENARIOS = [
     drive: `const hits = [...document.querySelectorAll('#network g.hit')].slice(0, 12);
       for (const h of hits) {
         const r = h.getBoundingClientRect();
-        h.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, clientX: r.x + 4, clientY: r.y + 4 }));
-        h.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, clientX: r.x + 4, clientY: r.y + 4 }));
+        const at = { clientX: r.x + 4, clientY: r.y + 4 };
+        h.dispatchEvent(new PointerEvent('pointerover', { bubbles: true, ...at }));
+        h.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, ...at }));
+        /* The card is bound to mouseenter, which does not bubble and which a synthetic
+           mouseover does not produce. A sweep that only fires mouseover measures the halo
+           and never opens the popup the scenario says it is measuring. */
+        h.dispatchEvent(new MouseEvent('mouseenter', at));
         await new Promise(r => requestAnimationFrame(r));
-      }`
+      }
+      hits.forEach((h) => h.dispatchEvent(new MouseEvent('mouseleave', { clientX: 0, clientY: 0 })));`
   },
   {
     id: 'ride', name: 'a train moving between stations on a line page', page: '/projects.html', ms: 5200,
@@ -144,8 +150,15 @@ const REAPER = `return (() => {
 (async () => {
   const keep = setInterval(() => {}, 500);
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
-  const target = list.find((t) => t.type === 'page');
-  if (!target) throw new Error('no page target; start Chrome with --remote-debugging-port=' + PORT);
+  /* The rule the suite follows everywhere: a tab of this site or a tab of our own
+     making, never "whichever tab is on top", because this tool navigates the tab it
+     picks. See E40 in docs/ai-workflow.md. */
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE));
+  if (!target) {
+    target = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${BASE}/index.html`, { method: 'PUT' })).json();
+    await sleep(1500);
+  }
+  if (!target || !target.webSocketDebuggerUrl) throw new Error('no page target on ' + BASE + ' and Chrome refused a new one on ' + PORT);
 
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });

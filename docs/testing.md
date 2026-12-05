@@ -21,7 +21,7 @@ node tools/check.cjs --verbose  # same, but prints every problem instead of 17
 node tools/serve.cjs --port=8123 &
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new ^
   --remote-debugging-port=9222 --user-data-dir="%TEMP%\smetro-test" about:blank
-node tools/verify.cjs           # 35 cases, writes docs/evidence/verify.json
+node tools/verify.cjs           # 36 cases, writes docs/evidence/verify.json
 node tools/verify.cjs --only=TC-08   # one case while debugging
 node tools/perf.cjs             # what the animations cost, writes docs/evidence/perf.json
 node tools/perf.cjs --cpu=4     # the same on a machine four times slower
@@ -55,14 +55,13 @@ Environment of the recorded run:
 | | Value |
 |--|-------|
 | Gate | Node v24.15.0, no dependencies |
-| Browser | Chrome/158.0.8127.89, headless, throwaway profile |
+| Browser | Chrome/158.0.8127.108, headless, throwaway profile |
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
-| Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Six throttled passes of the current build are quoted in section 3b: five in one Chrome instance that presented at 4.2 and 8.4 ms, one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop |
-| Recorded | audit 2026-12-04T21:29:17.213Z, appendix re-taken 21:23Z to 21:26Z with `03_well.png` re-taken again at 21:45Z after a stylesheet cleanup, suite 22:24:52.225Z, perf 21:45:02.679Z plain and 21:45:37.482Z throttled, gate 22:27:07.641Z, every one of them against the
-tree that carries the 680 vh descent from section 3g |
-| Result | **35/35 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns |
-| Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 469 KB to upload |
+| Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Ten throttled passes of this build are quoted in section 3b: the six that made the rule, five in one Chrome instance that presented at 4.2 and 8.4 ms and one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop, then one pass recorded after each of sections 3f, 3g, 3h and 3i |
+| Recorded | suite 2026-12-05T10:37:00.584Z, gate 10:37:00.813Z, perf 10:30:35.663Z plain and 10:31:00.683Z throttled, audit 10:37:20.751Z, every one of them against the tree that carries the station card of section 3i. The appendix frames in `docs/evidence/shots/` were re-shot from this same tree between 10:41Z and 10:43Z, so no frame can show a build older than the numbers beside it; none of them catches the card open, because a card exists only while a pointer is on a station |
+| Result | **36/36 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns, four perf scenarios inside their budget on both the plain and the throttled run |
+| Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 485 KB to upload |
 
 One recorded run was wrong for a reason that had nothing to do with the site. To check that
 `build/02_Source.zip` is usable rather than merely present, I extracted it and ran the suite
@@ -101,14 +100,14 @@ has held so far.
 | 7 | Accessibility and metadata | Buttons with no accessible name, images without alt, missing viewport, description, lang | ten icon buttons that were false failures at first, because the old regex tested the opening tag for text that can only appear between the tags. Three real defects survived the fix: `title="theme"`, `title="sound"` and `aria-label="Language"` in the markup |
 | 8 | No secrets, no external requests | API keys, and any runtime request to another host | nothing, on every run. The check stays precisely because NFR-01 is the kind of promise one careless line destroys |
 | 9 | No private data published | Student ID, GPA, phone number, password text | one false positive: "student identifier" in the privacy page matched the `student id` pattern, so the rule now uses a word boundary |
-| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 469 KB to upload |
+| 10 | Size budget | Anything that pushes the folder past the free-hosting limit | 485 KB to upload |
 | 11 | One document per page | A duplicated `</body></html>` tail, duplicate element ids, a missing `<h1>` or `<main>` | added last: 404.html and privacy.html each carried a second ticket strip and a second noscript block after `</html>`, which gave both pages two elements with `id="ticket"` |
 | 12 | Headings say one thing each | Two headings on one page sharing a `data-i18n` key, and Kazakh fallback text that is not the dictionary value | added after it: the privacy page printed `Қысқаша` as the title of both columns because both `<h2>` pointed at `privacy.headings`, and the landing heading borrowed `ui.mapAria`, the accessible name of the map, with a fallback sentence cut in half |
 | 13 | Every page speaks without JavaScript | A page with no `<noscript>` block, one that says less than a sentence, or one whose notice is in the wrong language | added after the review round: NFR-10 had been credited to check 7 for the whole project, and check 7 never looked at a `<noscript>` block. Writing it found one real defect: the landing page told its story in English inside a Kazakh document while the other nine pages were already honest about what scripts off costs |
 | 14 | Every translated element has fallback text | `<h1 data-i18n="404.title"></h1>`: an element whose only words come from a dictionary, so it is blank until one is fetched | added after the same round, because the degraded-release test went red on a page whose heading was empty markup: eight such elements existed on two pages, the missing-page heading and the five privacy paragraphs |
 | 15 | No AI design defaults | `backdrop-filter`, gradient clipped into text, `transition: all`, a gradient filling a surface, a coloured glow with 15 px or more of blur, a pseudo-element accent stripe 8 px wide or less, a display face from the templated list, an uppercase tracked kicker, fewer than three radius steps or none below 5 px, a brand band whose words repeat three times or more, an emoji in the navigation | added because the first version of the landing page was built from defaults rather than decisions: a red band carrying `SMESH METRO` over and over, three centred plates stacked in one column, a grid of soft glowing circles standing in for tunnel lighting, a subtitle in wide-tracked capitals under the heading, an all-caps micro-label under the nameplate. All six were replaced, and the recorded detail line now reads `3 radius steps, display face Unbounded` |
 | 16 | Motion stays on the compositor | Any layout property (`background-position`, `top`, `left`, `right`, `bottom`, `width`, `height`, `margin`, `padding`) inside a `@keyframes` block, a `blur` or `drop-shadow` filter on an element that also animates, a fourth `will-change` declaration | added with the optimization round. The tunnel lamps were driven by `background-position`, which repaints the whole screen sixty times a second, and the rule that replaced it (`transform: translate3d`) is the thing this check now forbids undoing |
-| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and layout and style recalculation must stay under 75 ms and 375 ms per sampled second (the two ceilings were absolute totals, 300 and 1500 ms, until a longer sample proved that a ceiling on a total is a rate in disguise; section 3g). On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1351 over 20ms, 0/1351 over 50ms, layout 100ms of 435, recalc 900ms of 2176 \| perf-cpu4 descent 45.8ms against a 12.5ms idle clock (cap 25ms, cadence reported only), p95 66.6ms, 120/137 over 20ms, 41/137 over 50ms, layout 200ms of 439, recalc 2100ms of 2196` |
+| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and layout and style recalculation must stay under 75 ms and 375 ms per sampled second (the two ceilings were absolute totals, 300 and 1500 ms, until a longer sample proved that a ceiling on a total is a rate in disguise; section 3g). On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 \| perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180` |
 
 Check 11 is the lesson of this table. The browser suite passed 25/25 at that commit, when it
 had 25 cases, while those two pages were still structurally wrong: a rendered page forgives
@@ -121,7 +120,7 @@ check was wrong about its own subject.
 
 ## 3. The browser suite, `tools/verify.cjs`
 
-35 cases driven through the DevTools protocol against the real pages. Each case sets the
+36 cases driven through the DevTools protocol against the real pages. Each case sets the
 viewport and the motion preference, navigates, runs a JavaScript probe inside the page,
 and fails if the page logged any console error. The recorded probe return values are in
 `docs/evidence/verify.json`; the important ones are quoted here.
@@ -163,6 +162,7 @@ and fails if the page logged any console error. The recorded probe return values
 | TC-34 | FR-03, NFR-05 | the shaft lights one stage at a time: at the top only the street layer (`street 1`, `concourse 0`), at −8 m only the escalator (`escalator 1`, marker at `translateY(114px)`), at −24 m only the concourse (`concourse 1`, marker at `translateY(190px)`) |
 | TC-35 | FR-06, NFR-05 | the tunnel is `matrix(1, 0, 0, 1, 0, 0)` while the train stands still, and `--speed 0.5` with `matrix(1.5, 0, 0, 1.5, 0, 0)` while it moves, so the run goes with the direction of travel; the strip label follows it, `8 станцияның 1-сы` → `8 станцияның 2-сы` |
 | TC-32 | FR-13 | a made-up address: HTTP `404`, the body is my own page (`mine`), it carries `href="index.html"` (`back`), and it is not a host error page (`notTheirs`) |
+| TC-36 | FR-08, NFR-03 | all 26 station groups on the home map in turn: the card opens, exactly one of the 26 pre-written bodies is visible and it carries the same `data-st` and `data-line` as the group that was entered, the open box does not contain the point that called it, every one of the 26 dots still hit-tests to its own group while the card is open, leaving hides all of them, the box is one size for every station, and three of the stations open the same card from focus instead of from the pointer |
 
 Two numbers are worth reading twice. TC-07 takes 3002 ms because the probe waits through
 the full sequence: 620 ms doors + 1000 ms travel + 620 ms opening, plus the polling gap.
@@ -174,26 +174,39 @@ content delivered without the trip. That difference is the requirement, measured
 "The site lags a bit" is not something a test can read, so the tool was written to turn it
 into numbers. It opens each page in one Chrome instance, drives one scenario, and records
 every frame the page paints: how long it took, how many frames went over 20 ms and over 50 ms,
-how much layout and style recalculation the browser reported, how many long tasks. Four files
+how much layout and style recalculation the browser reported, how many long tasks. Six files
 hold the recordings this section quotes: the current tree plain (`perf.json`,
-2026-12-04T19:52:40Z) and throttled four times (`perf-cpu4.json`, 19:53:08Z), and both
-again against the commit before the optimization, checked out into a worktree and served on
-another port so that one browser measured both sides (`perf-head.json`, `perf-head-cpu4.json`,
+2026-12-05T10:30:35.663Z) and throttled four times (`perf-cpu4.json`, 10:31:00.683Z), the same tree on an
+instance with no GPU at all (`perf-nogpu-final.json`, 09:22Z, section 3h), the two recordings
+taken immediately before the write gate and the pause rule of section 3h (`perf-before-gate.json`,
+`perf-cpu4-before-gate.json`, 2026-12-04T21:45Z), and both again against the commit before the
+optimization, checked out into a worktree and served on another port so that one browser measured
+both sides (`perf-head.json`, `perf-head-cpu4.json`,
 2026-12-03T16:48Z). Those two are still in the folder and still quoted, because the numbers on
 this laptop move with the display and the only honest comparison is the one that says so. Both
-current-tree files were re-recorded after the descent was lengthened in section 3g, and after the
-descent scenario stopped being timed on a wall clock, so the recordings describe the tree this
-pack is submitted from rather than the one before it. The "before" columns are still four-second
+current-tree files were re-recorded after the descent was lengthened in section 3g, after the
+descent scenario stopped being timed on a wall clock, again after section 3h, and again after the
+station card of section 3i, so the recordings describe the tree this pack is submitted from rather
+than the one before it. The "before" columns
+are still four-second
 samples; the "this tree" descent column is a 5.8 second one, because the scenario is now timed at
 a fixed scroll rate rather than at a fixed clock, and that difference is the reason the work
 ceilings below are stated per sampled second.
 
 | Scenario | This tree, plain | This tree, 4x throttled | Before, plain | Before, throttled |
 |----------|------------------|-------------------------|---------------|-------------------|
-| the descent, street to concourse | p50 4.2, p95 4.4, worst 12.4, 0 of 1351 frames over 20 ms, 0 over 50 ms, layout 1459 calls (100 ms), recalc 4055 (900 ms) in a 5.8 s sample | p50 45.8, p95 66.6, worst 141.4, 120 of 137 over 20 ms, 41 over 50 ms, layout 244 (200 ms), recalc 416 (2100 ms), 9 long tasks, 1610 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
-| landing page, nothing but the sky | p50 4.2, p95 4.3, worst 4.7, 0 of 600 | p50 12.5, p95 24.9, worst 29.2, 46 of 205 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
-| map, cursor over a station | p50 4.1, p95 4.4, worst 4.4, 0 of 10 | p50 20.7, p95 33.3, 6 of 11 over 20 ms, 0 over 50 ms | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
-| one full ride between stations | p50 4.2, p95 4.3, worst 5.2, 0 of 1154 | p50 4.2, p95 12.4, worst 125, 7 of 870 over 20 ms, 2 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| the descent, street to concourse | p50 4.2, p95 4.4, worst 12.5, 0 of 1353 frames over 20 ms, 0 over 50 ms, layout 1460 calls (100 ms), recalc 4057 (600 ms) in a 5.8 s sample | p50 8.4, p95 45.6, worst 91.9, 99 of 382 over 20 ms, 12 over 50 ms, layout 489 (200 ms), recalc 1151 (1500 ms), 7 long tasks, 1657 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
+| landing page, nothing but the sky | p50 4.2, p95 4.4, worst 4.5, 0 of 599 | p50 12.4, p95 16.8, worst 20.9, 10 of 225 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| map, cursor over a station | p50 4.2, p95 4.4, worst 4.4, 0 of 10, layout 23 calls (0 ms), recalc 23 (0 ms) | p50 4.2, p95 8.5, worst 8.5, 0 of 11 over 20 ms, 0 over 50 ms, layout 26 (0 ms), recalc 24 (0 ms) | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
+| one full ride between stations | p50 4.2, p95 4.3, worst 4.6, 0 of 1153 | p50 4.2, p95 8.3, worst 49.8, 4 of 1068 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+
+Read the map row with care, because its meaning changed under it. Until section 3i the drive fired
+`mouseover` at the station dots while the card is bound to `mouseenter`, which a synthetic
+`mouseover` neither bubbles nor produces, so that row and both of its "before" columns had been
+timing a halo and never once opened the card the scenario is named after. The two "this tree"
+columns above are the first honest reading of it, taken after the card stopped rewriting its own
+words, and the reading that made the difference visible, 100 ms of layout in the sampled half
+second, is written up in section 3i rather than here.
 
 Four things are worth knowing about that table before it is believed.
 
@@ -220,10 +233,19 @@ because the depth value is now written onto ten nodes that read it instead of on
 sticky container that a few hundred elements inherit; the run recorded after the spacing pass in
 section 3f reads 1026 calls and the same 0 ms, which is what makes 1055 a property of the page
 rather than of one lucky afternoon. The pass in section 3g made the trip 61 percent longer
-without touching how a frame is produced: the same column now reads 1459 calls and 100 ms of
+without touching how a frame is produced: the same column read 1459 calls and 100 ms of
 layout in a 5.8 second sample, which is 17 ms of layout per sampled second against a ceiling of
 75, and 900 ms of recalculation, which is 155 against 375. The count grew with the distance, as
-it had to, and the work per second did not move.
+it had to, and the work per second did not move. The gate in section 3h is what moved the
+recalculation: the run recorded straight after that gate read 1475 calls, the same 100 ms of
+layout, and 500 ms of recalculation, which is 86 ms per sampled second, and the run this pack
+quotes reads 1460 calls, the same 100 ms of layout again, and 600 ms, which is 103. The durations
+in these files are rounded to 100 ms, so 86 and 103 are one measurement twice rather than a
+regression, and what the plain run says is that 155 fell to somewhere between 86 and 121; the
+throttled run of the same pair agrees with the direction (359 to 258 ms per sampled second),
+and section 3h has the gate tested on its own, one rule switched at one depth, where the same
+drop appears at the street level as 51 ms of style recalculation over 240 frames without the
+pause rule against 16 ms with it, and in the shaft as 32 against 14.
 
 **The throttled run reports a cadence and enforces none, and six passes of it are why.** The
 same build, the same command, the same laptop with the same background programs: 16.7, 24.9,
@@ -248,10 +270,17 @@ quoted: 45.8 ms of median again, 41 of 137 frames past 50 ms, layout 200 ms and 
 2100 ms. That last figure is 356 ms per sampled second against a ceiling of 375, so it passes,
 and it passes with 5 percent of the ceiling left, which is not the same as saying the throttled
 descent is cheap. It is what a four-times-slower CPU asked to scroll 5510 px at 900 px a second
-while presenting at 240 Hz costs. The throttled numbers in the table above are that run
-(21:45:37Z), and the honest reading of it is: on a machine four times slower, on an instance
-presenting at 240 Hz, the descent averages about 23 frames a second and three in ten of its
-frames pass 50 ms.
+while presenting at 240 Hz costs. A ninth pass, recorded after the gate in section 3h, read 24.9 ms
+of median, inside the spread of the eight before it, 17 of 222 frames past 50 ms rather than 41 of
+137, layout 200 ms and recalculation 1800 ms, which is 309 ms per sampled second. A tenth pass is
+the one in the table above (2026-12-05T10:31:00.683Z): 8.4 ms of median, faster than any of the
+nine before it, 12 of 382 frames past 50 ms, layout 200 ms and recalculation 1500 ms, which is
+258 ms per sampled second against the same ceiling of 375. The median is the least informative
+number in that sentence, because a median is the refresh rate an instance happened to get rather
+than a property of the page, and it is the reason the rule reports cadence instead of judging it.
+The work figures carry: 258 inside 375 is a wider margin than the ninth pass reported, and the
+honest reading of the pair is that on a machine four times slower the descent keeps the cadence it
+is given with about one frame in thirty past 50 ms.
 
 **The frame clock is not stable, and it is not a property of the page.** A headless Chrome
 presents at whatever refresh rate the machine happens to report to that instance, so `avgFps`
@@ -264,7 +293,11 @@ the ratios is the figure the sets do share, because it is main-thread work and n
 779 frames on the pre-optimization commit and 1400 ms over 340 throttled frames. The number the
 3g recording gives for the same ratio is 900 ms over 1351 frames, 0.67 ms per frame, which is
 the figure to compare with the 0.54 rather than the totals: the descent got longer, so its total
-went up, and the work inside one frame moved by 0.13 ms.
+went up, and the work inside one frame moved by 0.13 ms. After section 3h the same division gave
+500 ms over 1367 frames, 0.37 ms per frame, and the run this pack quotes gives 600 ms over 1353
+frames, 0.44. The durations are rounded to 100 ms, so 0.44 is a range of 0.37 to 0.52 rather than
+a point, and 0.37 sits at its edge: what the gate demonstrably changed is the total per second,
+and what these two recordings cannot tell apart is one frame's share of it.
 
 **72 of 97 throttled frames over 20 ms is not 72 hitches the page caused.** Twenty ms is
 below this instance's own idle median of 12.5 plus its vsync step, so on a throttled 120 Hz
@@ -591,14 +624,193 @@ of the descent. Its window was `clamp(0, (p-0.90)*8, 1)`, which reaches 0.8 at p
 more: the last ten percent of the scroll was asked to do the whole fade, so the assertion was
 wrong about the design rather than the design being wrong about the frame. The window is
 `clamp(0, (p-0.88)*8.5, 1)` now, which lands on exactly 1 at p 1, and the lift that carries the
-gauge down with it is `min(1, (p-0.88)*9)`. 35 of 35 browser cases pass.
+gauge down with it is `min(1, (p-0.88)*9)`. 35 of 35 browser cases passed on that tree; the suite
+is 36 cases since section 3i and the run this pack quotes is 36 of 36.
 
-The frames say the rest. All 31 were re-taken at 21:23Z on 2026-12-04 and every descent caption
-is the depth the page printed, not the depth the command line asked for: `at 1156 px, p 4, -1 m`,
+The frames say the rest. All 31 were re-taken at 21:23Z on 2026-12-04 for this section, and again
+between 10:41Z and 10:43Z on 2026-12-05 so the appendix cannot show a build older than section
+3i. Every descent caption is the depth the page printed, not the depth the command line asked
+for: `at 1156 px, p 4, -1 m`,
 `at 2304 px, p 25, -6 m`, `at 3222 px, p 42, -10 m`, `at 4370 px, p 63, -15 m`,
-`at 4828 px, p 71, -17 m`, `at 6436 px, p 100, -24 m`. Frame `32_stairs_night.png` is new and is
+`at 4828 px, p 71, -17 m`, `at 6436 px, p 100, -24 m`. Those six readings were probed again, one
+`tools/shots.cjs` call per scroll position, after the frames above were taken, and the page still
+answers the same six. Frame `32_stairs_night.png` is new and is
 the staircase on the night palette, the set the descent is performed in; frame `03_well.png`
 moved from −8 m to −6 m because the pavilion now has a beat of its own before the stairs begin.
+
+## 3h. Why this particular place freezes, and what the freeze is not
+
+The complaint was specific: the site is fine until the metro, and at the metro it stops. That is
+a claim about one section of one page, so it was tested as one. `tools/lag.cjs` drives the
+descent at a fixed 900 px a second, in slices of 600 to 700 px, and prints for each slice the
+depth the page itself reports, the frame median, the p95, the worst frame, and how much layout
+and style recalculation the browser charged for it. Five scratch instruments were written around
+it while the cause was still unknown, and two of them are kept because they are the record of a
+wrong turn: `build/promote.cjs` and `build/nojs.cjs`.
+
+**My first answer was invented, and the instrument killed it.** The theory was that the shaft
+freezes because layers get promoted and demoted while their `will-change` and opacity change, so
+each frame pays a rasterisation burst. `build/promote.cjs` measures frames against the exact
+moment each layer crosses into or out of a promoted state, on the hardware instance, at his
+resolution: nothing happened at those moments. The worst frame anywhere in the run was 16.7 ms.
+The theory is gone and the instrument stays so the claim cannot come back untested.
+
+**What the freeze is, measured.** The same page, the same wheel input, two Chrome instances that
+differ in one setting, whether the compositor rasterises on the GPU:
+
+| Instance | Frame clock | Descent frame median at its worst slice | p95 | worst | layout charged | style charged |
+|----------|-------------|------------------------------------------|-----|-------|----------------|----------------|
+| GPU (`lag-G-panel-final.json`, 1707x1067@1.5) | 4.2 ms | 8.2 ms, escalator at −14 m | 8.5 ms | 12.5 ms | 10.3 ms per s | 115.3 ms per s |
+| CPU, before the gate (`lag-E-nogpu.json`, 1707x1000) | 8.3 ms | 62.5 ms, staircase at −11 m | 166.6 ms | 166.6 ms | 1.4 ms per s | 7.3 ms per s |
+| CPU, after the gate (`lag-H-nogpu-final.json`) | 8.3 ms | 95.9 ms, escalator at −14 m | 225 ms | 225 ms | 1.2 ms per s | 4 ms per s |
+
+The third row is the one that settles the question. A frame taking 96 ms while the browser bills
+1.2 ms a second of layout and 4 ms a second of style is not a page doing too much work in
+JavaScript or in CSS: the counters that measure my code are near zero and the frames are two
+orders of magnitude over budget. What those counters do not include is painting, and the shaft is
+the only part of the site that moves several full-screen gradient layers over each other in one
+frame. `build/ablate.cjs` closes it by taking the paint away and leaving the code in: at one
+depth, with the script running exactly as it ships, hiding the section gives 4.2 ms a frame, and
+blocking every `--p` write while leaving the section painted gives 70.8 ms. Same script,
+seventeen times the frame time, and the difference is what is on screen.
+
+**The gate was written for the battery, not for the freeze, and it found a bug on the way.** The
+shaft is 680 vh of section, so a visitor standing on the escalator cannot see the staircase, the
+street or the sky, and every loop in those scenes was animating surfaces nobody could see. Each
+carrier in `assets/js/home.js` now holds the window in which its own opacity ramp has any ink on
+it, and scenes outside their window also take `.paused`. Two things came out of that which were
+not expected.
+
+The first is that the pause rule had been dead CSS since the day it was written. The original
+form listed twelve selectors; the scene loops are declared with the `animation` shorthand, which
+resets `animation-play-state` to `running`, and those shorthand declarations sit later in the
+file at the same specificity. `document.getAnimations()` reported 19 running animations both
+before and after the class was applied, which is why the bug survived: that call counts animations
+that are paused, so the instrument could not see the difference. Asking each animation for its
+`playState` instead (`build/gatecheck.cjs`, and the probe inside `build/paywall.cjs`) showed the
+clouds and the concourse arrows still running while carrying `.paused`. The rule is now one
+universal form with `!important`, and the probe proves it bites: with this selector the probe
+reports `paused`, with every variant without `!important` it reports `running`.
+
+The second is a visible fault that the gate itself introduced. A carrier whose window a jump skips
+over (an anchor link, a resize, a tab coming back) kept whatever `--p` it had been given last, and
+a layer left mid-ramp stays half visible: `build/gatecheck.cjs` measured the staircase sitting at
+opacity 0.32 over the escalator hall. Each carrier now gets one final write on the way out of its
+window, and the same probe reads 0.00 there.
+
+What the gate is worth is in `assets/css/home.css` and was measured by switching one rule at one
+depth over a fixed 240 frames: style recalculation at street level 51 ms without it against 16 ms
+with it, inside the shaft 32 against 14, with the loops a frame has to advance falling from 19 to
+6. The variants that only looked like they paused were the expensive ones, 57 and 66 ms, because
+they paid for selector matching and animated anyway. What the gate is not worth is a faster
+scroll: `build/flipflop.cjs` alternates the gate at a single depth and the software-rasterised
+shaft holds 83 to 92 ms a frame with it and without it, 0 to 4 ms apart. `contain: paint` on the
+four looping scenes was tried on the same theory and changed nothing either, 74.9 ms against 70.9.
+The rule stays because a page that animates four invisible scenes drains a battery, not because it
+fixed the thing it was written to fix.
+
+**The load hitch is real and is not this place.** The page also stops for a moment once at load,
+which is easy to blame on the section that is hard to watch. `build/boot.cjs` installs a
+long-animation-frame recorder before the document runs and prints each frame with its script and
+its forced style and layout. The descent measured its own geometry during boot, and that read
+dragged the document's whole first layout into the boot script: 88.8, 85.4 and 69.1 ms of
+blocking script, of which 83.5, 82.9 and 66.5 ms was forced layout. Reading it one animation frame
+later changed nothing (165 ms blocked, 79.2 and 73.9 ms still forced) because an animation frame
+runs before the browser's own layout pass. Not reading it at all leaves a frame with 0 to 7 ms of
+script and 76 to 83 ms of the browser's own style and layout, and the same total. A third build,
+with the ticket strip's `scrollHeight` test in `assets/js/chrome.js` also removed, gave 130 to
+273 ms blocked: the work moves between columns, it does not go away. So the read is gone because
+measuring a section nobody can see yet is wrong, not because it was fast, and the remaining
+figure, about 80 ms to lay out and paint the landing page once at 1.5 device pixels, is written up
+in `docs/backlog.md` as an open item rather than here as a fix.
+
+**One instrument could not answer its own question.** `build/nojs.cjs` was meant to prove the
+shaft is slow with the page's JavaScript blocked. Blocking scripts also blocks the injected frame
+counter, so it reported 0.0 fps against 9.9 fps, a number that cannot be told apart from "nothing
+was produced", and Chrome's own `FrameCount` metric never advanced in that build either. The file
+is kept with that written on its top, and the conclusion it was going to support is carried by the
+two ablation cases above instead.
+
+**What a visitor can check on their own machine.** `chrome://gpu`, the "Rasterization" line:
+Hardware-accelerated means the descent runs at the display's own clock on this build, and
+Software only means the paint cost lands on the CPU, where the same section costs 60 to 100 ms a
+frame at this size. The same setting is the "Use hardware acceleration when available" switch in
+Chrome's system settings, and the state is also forced off by some battery savers, remote desktop
+sessions and blocked GPU drivers. Nothing in the site changes that line; the descent is the only
+scenario in `docs/evidence/perf-nogpu-final.json` that goes over budget on a GPU-less instance,
+where the landing page, the map and a full ride all stay inside it.
+
+## 3i. The cursor blinked between the arrow and the hand
+
+Reported by the person who owns the site: sweeping the pointer over a line on the network map
+makes the cursor alternate between the ordinary arrow and the hand it shows over a link. A cursor
+only changes when the thing under it changes, so the question was not "what makes the pointer
+blink" but "what is under the pointer while a mouse moves".
+
+`build/cursorflicker.cjs` answers that with a browser-level pointer: it dispatches
+`Input.dispatchMouseEvent` through the DevTools protocol, then at that exact point reads
+`document.elementFromPoint` and `getComputedStyle(el).cursor`, and jitters the pointer by one
+pixel four times, because a still cursor cannot flicker and a moving one can. Before the fix, at
+8 of the 78 probe points the card was painted directly under the pointer, and at those points the
+computed cursor came back as `[auto|pointer]` with the card's open flag reading `10101`. After it,
+0 of 78 and no alternation.
+
+**The cause was a coordinate space, not an animation.** The card lives in `.map-wrap`, so that is
+the box its `left` and `top` are measured against, and at 1707 x 1067 with a 1.5 device pixel
+ratio the top of that box sits 98 px above the top of the drawing the SVG lays out inside it. The
+placement used the drawing's own box. Every card therefore appeared about 74 px above the dot it
+described, which is on top of the cursor that called it. The card took the hover away from the
+station, `mouseleave` hid the card, a hidden card is transparent to the pointer, so the station
+got the hover back and showed the card again. The blink was that loop, and the hand and the arrow
+were its two states.
+
+**Three changes, each of which is needed.** The hover event now carries the pointer with it:
+`assets/js/map.js` passes the `mouseenter` object to `onHover`, and `cardSpot()` in
+`assets/js/home.js` picks one of four places around the dot that both fits inside the map and
+stays 10 px clear of the pointer. The card became a caption rather than a control: it is
+`pointer-events: none` at every moment now, and the link inside it went away, because the dot
+already is that link and a drawn button nobody can press is worse than no button. That second
+part matters on its own: with the first fix alone the card could still sit on a *neighbouring*
+station and switch its card, which is the same loop one station away. And the card has one size
+for every station, so it stops jumping as the pointer sweeps and measuring it once is enough.
+
+**Making a perf scenario honest found a second defect.** `tools/perf.cjs` drives its map-hover
+case with synthetic events, and it fired `mouseover` while the card is bound to `mouseenter`.
+`mouseenter` does not bubble and a dispatched `mouseover` does not produce one, so the scenario
+had been measuring the halo of a station and had never opened the card at all. With the drive
+corrected, the same scenario went over the layout ceiling NFR-12 sets: 100 ms of layout inside
+the half second it samples, at four times CPU throttle. `build/cardcost.cjs` says where it goes.
+Fading the card in costs 0 layouts. Moving its box costs 12 layouts and 1.6 ms. Putting new words
+into it costs 12 layouts and between 6.7 and 28 ms depending on the run. Flipping `visibility`
+between two boxes that are already laid out costs 0 layouts and 4.4 ms of style. So the 26 cards
+are now written once, when the map is drawn, and stacked in one slot; showing a station only
+changes which of them is visible. `docs/evidence/perf-cpu4.json` reads map-hover at 203 fps, p95
+8.5 ms, 26 layouts totalling 0 ms, and `docs/evidence/perf.json` at 239.8 fps, p95 4.4 ms, 23
+layouts totalling 0 ms. Both runs pass every budget.
+
+**A mistake the fix nearly made.** The stacked bodies were first written with
+`position: absolute; inset: 0`, which makes each body as high as the slot, and the slot's height
+comes from the tallest body. All 26 measured 0 px, their text was clipped away and the card was
+300 x 30. `build/cardchurn.cjs` printed that as `slotHeight "0px"` while looking for something
+else, and the rule now pins `top`, `left` and `width` only. The same probe settled the question it
+had been written for in the negative: about 200 layouts a second are on this page with the card
+closed, with one body open and with the whole stack removed, and they cost no measurable time,
+which is why `hero-idle` in `docs/evidence/perf.json` reports 602 layouts for 0 ms. Which node
+causes them is not something I established, and it is not why they matter here.
+
+**The guard is TC-36, and it asserts the mechanism.** For each of the 26 station groups: the card
+opens, exactly one of the pre-written bodies is visible and it is the one for that station and
+that line, the open box does not contain the point that called it, every one of the 26 dots still
+hit-tests to its own group while the card is open, and leaving hides all of them again. Run
+against the pre-fix code it is red in two ways at once, 26 of 26 boxes over the pointer and 70 of
+676 dot hit-tests landing somewhere else.
+
+**What this does not cover.** The probe moves a pointer the browser itself routes, but it is still
+a pointer a script placed, not a hand. Nothing here covers a touchscreen, where there is no hover
+to get wrong: on a touch device the station is reached by the tap that follows, which navigates,
+and TC-29 covers that route from the keyboard on the projects page. TC-36 drives the focus path on
+the home map as well, three of its 26 stations, so a card that only opens for a mouse would be
+red.
 
 ## 4. Did the gate actually work? A control run
 
@@ -675,9 +887,11 @@ is claimed there until someone has actually done it and I have recorded what the
 - Real touch hardware. TC-23 and TC-24 synthesise `TouchEvent` objects, which exercises
   my handler but not a finger, so the partner test includes the swipe step.
 - Performance measurement. Section 3b records frame timings, layout counts and long tasks
-  for four scenarios in one browser instance. What it is not: a Lighthouse score, a field
+  for four scenarios in one browser instance, and section 3h adds the same page on an
+  instance forced to rasterise without a GPU. What it is not: a Lighthouse score, a field
   measurement from a real visitor, or a number from any device other than this laptop. The
-  throttle is a multiplier on this CPU, not a phone.
+  throttle is a multiplier on this CPU, not a phone, and no phone and no machine with only
+  integrated graphics has been measured at all.
 - Mail delivery. The `mailto:` path ends in the visitor's own client, which is outside
   anything I can test.
 - Kazakh wording quality. A native reader has to judge that; a test can only prove a
@@ -699,7 +913,7 @@ requirement therefore shows up here as a gap instead of as a claim.
 | FR-05 language switch | TC-04, TC-25, TC-30 | partner test step 2 |
 | FR-06 local state | TC-05, TC-12, TC-22, TC-35 | privacy page inventory |
 | FR-07 the ride sequence | TC-07, TC-14 | frames 09 and 20, taken mid-ride |
-| FR-08 clickable map | TC-08, TC-29 | partner test step 3 |
+| FR-08 clickable map | TC-08, TC-29, TC-36 | partner test step 3 |
 | FR-09 station addresses | TC-09 | README link table |
 | FR-10 terminus hands over | TC-10 | partner test step 4 |
 | FR-11 list view | TC-11 | frame 13 |
@@ -710,7 +924,7 @@ requirement therefore shows up here as a gap instead of as a claim.
 | FR-16 station chime | TC-28 | partner test step 6, ears |
 | NFR-01 no dependencies | gate #1, #8, TC-01 | THIRD_PARTY_LICENSES.md |
 | NFR-02 size | gate #10 | deployment.md |
-| NFR-03 small screens | gate #11, TC-13 | phone screenshots |
+| NFR-03 small screens | gate #11, TC-13, TC-36 | phone screenshots |
 | NFR-04 two themes | TC-05 | screenshots of both |
 | NFR-05 reduced motion | TC-02, TC-34, TC-07, TC-14, TC-35 | partner test step 10 |
 | NFR-06 complete translations | gate #2-#5, TC-04, TC-17, TC-21, TC-22 | copy review by a native reader |
@@ -722,7 +936,7 @@ requirement therefore shows up here as a gap instead of as a claim.
 | NFR-12 motion measured, not admired | gate #16, #17 | perf evidence, partner test step 12 |
 | NFR-13 controls and drawn plates have air between them | `tools/audit.cjs` `close`, `overlay` and `plate` columns | frames 30 and 31, partner test step 4, section 3f |
 
-Sixteen functional and thirteen non-functional requirements, thirty-five automated cases,
+Sixteen functional and thirteen non-functional requirements, thirty-six automated cases,
 seventeen static checks, three control runs that turn the guards red on purpose, and one
 manual sheet. Every requirement has at least one line above, NFR-02 and NFR-12 are the two
 no browser case can see because they measure a folder and a machine rather than a page, and

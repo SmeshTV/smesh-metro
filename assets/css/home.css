@@ -78,14 +78,45 @@
   .cloud--d { width: 108px; top: 26%; }
 }
 
-/* Nothing in the sky needs to be painted while the visitor is already in the
-   tunnel or on the map, so an off-screen section pauses its loops. The class is
-   set by an IntersectionObserver in home.js; without JavaScript the animations
-   simply run, which is the same as before. */
-.paused .cloud, .paused .hero__sun, .paused .descent__lights i, .paused .esc__steps i,
-.paused .esc__rail::after, .paused .esc__ceil i, .paused .esc__wall i, .paused .stair__flight i,
-.paused .stair__wall i, .paused .esc__glow, .paused .esc__mouth,
-.paused .arrows, .paused .scrollhint span { animation-play-state: paused; }
+/* Nothing in the sky needs to be painted while the visitor is already in the tunnel or
+   on the map, so an off-screen section pauses its loops, and the same class now also
+   goes onto the individual scenes of the shaft from the visibility windows in home.js,
+   because the shaft is 680 vh of section and a visitor standing in one scene cannot see
+   the other three. Without JavaScript the animations simply run, which is the same as
+   before.
+   The universal form replaces the twelve selectors this rule used to be: whatever loops
+   inside a paused element is paused by this line instead of needing an entry.
+   The !important is not the usual reach-for-it kind. Every loop on this page is declared
+   with the `animation` shorthand, and that shorthand resets animation-play-state to
+   running; the declarations live further down the file at the same specificity, so the
+   rule they had to beat was dead CSS. Proof in build/gatecheck.cjs: before this line existed
+   the clouds were still reported running at the bottom of the shaft, and the same probe on
+   the build that ships lists no `drift@cloud` row once the page is past p 0.02, only the
+   scenes the visitor is actually standing in.
+   What the fix is worth is honesty about power before it is worth anything in frames. The
+   pause now really applies, and only in this form: build/paywall.cjs holds a probe element
+   with a loop declared after this rule with the shorthand, and it reports playState
+   "paused" for this selector and "running" for every variant without !important, including
+   the scoped ones. It also makes the page cheaper rather than dearer, which a universal
+   descendant selector had no right to do: style recalculation over a fixed 240 frames at
+   1707x1067@1.5 is 51 ms with no rule and 16 ms with this one at the street level, 32 ms and
+   14 ms inside the shaft, and the loops a frame has to advance fall from 19 to 6. The same
+   probe on the headed window read 50 against 13 and 39 against 24. The variants that only
+   *look* like they pause are the expensive ones - 57 and 66 ms inside the shaft against the
+   32 ms of having no rule at all - because they pay for the selector matching and animate
+   anyway. What it does not do is fix
+   a shaft that freezes: a page rasterising on the CPU holds 83 to 92 ms a frame with the gate
+   and 83 to 92 ms without it, 0 to 4 ms apart across three depths (build/flipflop.cjs),
+   because a layer at zero opacity was already being skipped when painting. The compositor and
+   the battery stop working, the scroll does not get faster. */
+.paused, .paused::before, .paused::after,
+.paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+
+/* Tried and kept out: `contain: paint` on the four looping scenes, on the theory that a
+   tile which never crosses its own box could repaint a smaller area. Measured on the
+   software-rasterised shaft it changed nothing, 74.9 ms a frame with it and 70.9 ms
+   without, which is the noise of a 37 frame sample. The paint area of this page is the
+   viewport, not the scene box, so the declaration had no work to do. */
 
 /* The skyline is drawn with currentColor, and until now it inherited the text
    colour, so on the night palette the buildings came out the colour of white
@@ -857,7 +888,12 @@
 .map .barrier { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 5; fill: none; }
 .map .dot-move { fill: #fff; stroke: var(--lnc); stroke-width: 3; }
 
-/* station popup on the map */
+/* station caption on the map. It stays transparent to the pointer when it shows:
+   `pointer-events: auto` here used to make the card a target, and a card painted where
+   the cursor is takes the hover off the station that called it, which hides the card,
+   which gives the hover back - the pointer then alternates the hand and the arrow. The
+   placement in home.js keeps the box off the cursor as well; both are needed, because
+   this one also decides whether the card can sit on a neighbouring station. */
 .mapcard {
   position: absolute; z-index: 5; width: min(300px, 78vw);
   padding: 14px 16px; border-radius: var(--r-m);
@@ -866,9 +902,28 @@
   opacity: 0; transform: translateY(6px) scale(0.98); pointer-events: none;
   transition: opacity 0.18s, transform 0.18s;
 }
-.mapcard.on { opacity: 1; transform: none; pointer-events: auto; }
+.mapcard.on { opacity: 1; transform: none; }
 .mapcard h3 { font-size: 16px; margin: 0 0 4px; }
 .mapcard .kicker { margin-bottom: 6px; }
+/* The 26 station cards are written once and stacked in this slot, one visible at a time, and
+   home.js sets the slot to the height of the tallest. That is why it is built this way: new
+   words in a box force the page to be laid out again, twelve hovers of a rewriting card cost
+   100 ms of layout in half a second at four times CPU throttle, and twelve visibility flips
+   cost 0 layouts and 4.4 ms of style (build/cardcost.cjs). The fixed slot also means the card
+   keeps one size for every station instead of jumping as you sweep the map. */
+.mapcard .cardslot { position: relative; }
+/* top/left/width rather than inset: 0 on purpose. With a bottom of 0 these boxes take the
+   height of the slot they are in, and home.js measures the bodies to decide that height, so
+   the slot would be as tall as the shortest possible box: 26 cards 0 px high, the text of
+   them clipped away, and the line clamp relaying itself on every frame. */
+.mapcard .cardbody { position: absolute; top: 0; left: 0; width: 100%; }
+/* Three lines of teaser, always, with the ellipsis where the third line ends. The clamp is
+   paid for at page build here rather than on every hover, which is the only place it is
+   affordable. */
+.mapcard p {
+  margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 /* ---------- departures board ---------- */
 .board { border: 1px solid var(--hair-strong); border-radius: var(--r-l); overflow: hidden; background: #0d1016; box-shadow: var(--shadow-lg); }

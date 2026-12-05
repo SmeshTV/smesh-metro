@@ -1,13 +1,13 @@
 {
-  "ran": "2026-12-04T22:27:07.641Z",
+  "ran": "2026-12-05T10:37:00.813Z",
   "node": "v24.15.0",
   "passed": 17,
   "total": 17,
   "measured": {
     "locale key parity": "317 keys x 3 languages",
-    "release size under 2 MB": "469 KB to upload",
+    "release size under 2 MB": "485 KB to upload",
     "no AI design defaults": "3 radius steps, display face Unbounded",
-    "measured motion obeys its budget": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1351 over 20ms, 0/1351 over 50ms, layout 100ms of 435, recalc 900ms of 2176 | perf-cpu4 descent 45.8ms against a 12.5ms idle clock (cap 25ms, cadence reported only), p95 66.6ms, 120/137 over 20ms, 41/137 over 50ms, layout 200ms of 439, recalc 2100ms of 2196"
+    "measured motion obeys its budget": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180"
   },
   "rows": [
     {
@@ -68,7 +68,7 @@
       "check": "release size under 2 MB",
       "result": "PASS",
       "count": 0,
-      "detail": "469 KB to upload"
+      "detail": "485 KB to upload"
     },
     {
       "check": "one document per page",
@@ -110,7 +110,7 @@
       "check": "measured motion obeys its budget",
       "result": "PASS",
       "count": 0,
-      "detail": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1351 over 20ms, 0/1351 over 50ms, layout 100ms of 435, recalc 900ms of 2176 | perf-cpu4 descent 45.8ms against a 12.5ms idle clock (cap 25ms, cadence reported only), p95 66.6ms, 120/137 over 20ms, 41/137 over 50ms, layout 200ms of 439, recalc 2100ms of 2196"
+      "detail": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180"
     }
   ]
 }

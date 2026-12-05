@@ -64,7 +64,7 @@ requirement behind them, two requirements with no test at all, and one evidence 
 | 7 | TC-06 probes `prevDisabled` but its `pass` predicate ignores it | **Accepted** | The predicate now requires `prevDisabled === true`. Measured in the recorded run: `"prevDisabled":true` |
 | 8 | FR-16, the station chime, has no test anywhere; the case it was credited to reads theme, background and label only | **Accepted.** A requirement I had written and then not proved | TC-28: off by default with nothing stored, on shows `Станция гонгі қосулы` in both the label and the title and writes `smetro.sound`, off again renames itself. The audible part stays in the partner test, where ears are the instrument |
 | 9 | NFR-10 is credited to gate check #7, and check #7 never looks at a `<noscript>` block | **Accepted.** This is the same failure class as row 1: a citation pointing at a tool that cannot see the thing | Gate check #13 written. It found a real defect immediately: the landing page's notice was English inside a Kazakh document while the other nine pages were already honest |
-| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `317 keys x 3 languages` and `469 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
+| 10 | The recorded evidence file contains only browser results, so the gate count, the size and the key count in the report are unrecorded claims | **Accepted** | `tools/check.cjs` writes `docs/evidence/check.json` with its timestamp, its 17 rows and the measured strings `317 keys x 3 languages` and `485 KB to upload`. The 25/25 sentence in section 2 now names the commit it came from |
 
 ## 4. What neither agent found
 
@@ -202,3 +202,33 @@ instruments were repaired as above: `tools/audit.cjs`, `tools/frames.sh`, `tools
 about which tab a browser harness is allowed to drive, and the appendix gained frame 32: the
 staircase on the night palette, at the depth where the walk down actually happens.
 
+
+## 10. The round where the cause was not in the code
+
+The complaint named one place: the metro section freezes. What follows is the part of that
+exchange where the assistant was the defect, kept because it is the clearest example in this
+repository of a confident explanation that had never been observed.
+
+| What happened | Why it matters more than the fix |
+|---|---|
+| The first answer was a mechanism: layers get promoted and demoted as their `will-change` changes, and each crossing costs a rasterisation burst | It fitted the symptom perfectly and nobody had measured it. `build/promote.cjs` was written to look at exactly those frames, and found nothing: worst frame 16.7 ms, on his resolution, in the instance with a working GPU. A cause that has not been observed is a story (E41) |
+| The frame numbers for the two instances differ by twenty times, and the slow one charges 1.2 ms a second of layout and 4 ms of style | That pairing is the finding. A page taking 96 ms a frame while its style and layout counters sit near zero is not doing too much work in code, and no amount of reading the JavaScript would have said so. Hiding the section while the script runs untouched takes the frame from 70.8 ms to 4.2 ms (E41) |
+| The gate's own success metric was blind for two hours | `document.getAnimations()` returns paused animations too, so it read 19 running both with and without the pause rule, which looked like proof that the gate did nothing. The rule really was doing nothing, for a different reason: the `animation` shorthand resets `animation-play-state`, and the shorthand declarations sit below the rule. The number that could see it was `playState` (E42) |
+| The optimization introduced a visible fault that no test covered | A carrier written only inside its own visibility window keeps its last `--p` when a jump skips the window, so the staircase stayed at opacity 0.32 over the escalator hall. `build/gatecheck.cjs` now reads computed opacity per scene at seven depths and asserts the exit write (E43) |
+| A 79 ms forced layout inside the boot script was removed, and the page took exactly as long | Three builds of one line, three runs each: 170, 152 and 127 ms blocked with the read, 135, 158 and 189 ms without it. The money moved from the blocking-script column into the browser's own frame pass. The honest result is a non-result, and it is written up that way rather than as a win (E44) |
+| The decisive experiment could not be run | Blocking the page's scripts also blocks the frame counter that measures the frames, so `build/nojs.cjs` reported 0.0 fps, which is indistinguishable from nothing being painted. The file stays in `build/` with its own refutation on its first lines (E45) |
+
+## 11. The round where the symptom was a cursor
+
+After the submission was mailed, the site got used, and using it reported something no test had
+ever claimed to cover: the pointer blinks between the arrow and the hand while sweeping a line on
+the map. This round is written up because the fix was small and the two things it exposed were
+not.
+
+| What happened | Why it matters more than the fix |
+|---|---|
+| The question was answered by asking the browser, not by reading the code | A cursor changes only when the element under it changes, so the probe had to move a pointer the browser itself routes and read `elementFromPoint` with the computed `cursor` at that point, then jitter it, because a still cursor cannot blink. Eight of 78 probes had the station card painted under the pointer, and there the cursor came back `[auto|pointer]` (E46) |
+| The card was placed in the wrong coordinate space, which is not visible in a screenshot of a still frame | `.map-wrap` is the box the card's `left` and `top` are measured against, and its top sits 98 px above the SVG drawing inside it. Every card therefore appeared about 74 px above its dot, which is exactly where the cursor is. The blink was the loop: the card steals the hover, hides, gives it back |
+| A perf scenario had been reporting on a card it never opened | `tools/perf.cjs` drove the map with `mouseover`, and the card is bound to `mouseenter`, which does not bubble and which a dispatched `mouseover` does not produce. The scenario's numbers were about a halo. The moment the drive was honest the same scenario went over the layout budget it had been passing for two days (E46) |
+| The budget breach was attributed before it was optimized | `build/cardcost.cjs` measured four variants of the same twelve hovers: a fade costs 0 layouts, moving the box 12 layouts and 1.6 ms, writing new words 12 layouts and 6.7 to 28 ms, flipping `visibility` between boxes that are already laid out 0 layouts. That is why the 26 cards are now written at page build and only one of them is ever visible |
+| The fix itself was wrong and a probe built for another question said so | `position: absolute; inset: 0` makes each stacked body as high as the slot, and the slot's height comes from the tallest body, so all 26 measured 0 px and their text was clipped. `build/cardchurn.cjs`, written to find where ~200 layouts a second come from, printed `slotHeight "0px"` and a 300 x 30 card. The same probe settled its own original question without answering it: the ~200 layouts a second it went looking for are on the page whether or not the card exists, and they cost no measurable time, which is why `hero-idle` reports 602 layouts for 0 ms. What produces them is still unknown and is not what the round turned on (E46) |

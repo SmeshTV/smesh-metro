@@ -197,6 +197,99 @@ generated, and the clouds are crooked.
   that never get uploaded, so it disagreed with `tools/package.cjs` by 18 KB. Both now
   report 469 KB for the same 41 files.
 
+| 24 | The landing page costs about 80 ms of first layout and paint once, at 1.5 device pixels | NFR-12 | M | open | `docs/testing.md` section 3h |
+| 25 | The descent costs 60 to 100 ms a frame when Chrome rasterises on the CPU | NFR-12 | M | won't fix, documented | `docs/testing.md` section 3h |
+| 26 | The scene loops still run when JavaScript is off | NFR-05 | S | open, accepted | `assets/css/home.css` |
+| 27 | The station card on the map: where it appears, and what showing it costs | FR-08, NFR-03, NFR-12 | M | done | iteration 6, `docs/testing.md` section 3i |
+
+## Iteration 6, 2026-12-05 14:25 to 15:45 local
+
+The site had already been mailed, so this round came from using it rather than from the brief:
+"when I hover a line on the map the cursor starts blinking between the ordinary state and the
+state that means a button". A symptom reported by the only person who can see it, and the first
+rule again was to measure it before believing an explanation.
+
+- Reproduced with a pointer the browser itself routes. `build/cursorflicker.cjs` dispatches
+  `Input.dispatchMouseEvent`, then at that point reads `document.elementFromPoint` and the
+  computed `cursor`, and jitters the pointer one pixel four times, because a still cursor cannot
+  blink. Before the fix: the card painted directly under the pointer at 8 of 78 probes, and at
+  those points the cursor came back `[auto|pointer]`. The card is positioned against `.map-wrap`
+  and was being placed with coordinates read from the SVG drawing, whose top sits 98 px below it,
+  so every card landed on the cursor and stole the hover from the station that called it.
+- Three changes, all needed: the hover event now carries the pointer and `cardSpot()` in
+  `assets/js/home.js` chooses among four sides that fit the map and keep 10 px clear of the
+  cursor; the card is a caption that is transparent to the pointer at every moment, with its
+  duplicate "Ride view" link removed because the dot already is that link; and the card has one
+  size for every station.
+- Correcting a perf drive found a second defect. `tools/perf.cjs` fired `mouseover` at the map
+  while the card listens for `mouseenter`, which a synthetic `mouseover` does not produce, so the
+  scenario had never opened the thing it reported on. With the drive honest, the same scenario
+  went over the NFR-12 layout ceiling, 100 ms of layout in the half second it samples at four
+  times CPU throttle. `build/cardcost.cjs` attributed it: a fade costs 0 layouts, moving the box
+  12 layouts and 1.6 ms, writing new words into it 12 layouts and 6.7 to 28 ms, and flipping
+  `visibility` between boxes that are already laid out 0 layouts. So all 26 cards are written
+  once when the map is drawn and stacked in one slot, and showing a station changes only which is
+  visible. Map-hover now records 26 layouts totalling 0 ms throttled and 23 totalling 0 ms plain,
+  and both runs pass every budget.
+- One of my own fixes was wrong and an instrument for another question caught it: the stacked
+  bodies were first written `position: absolute; inset: 0`, which makes each as high as the slot
+  whose height is taken from the tallest of them, so all 26 measured 0 px and their text was
+  clipped. `build/cardchurn.cjs` printed `slotHeight "0px"` and a 300 x 30 card while looking for
+  the source of a layout count of about 200 a second that turns out to cost no measurable time and
+  whose source I did not establish.
+- The guard is TC-36, and it asserts the mechanism rather than the blink: for each of the 26
+  station groups the card opens, exactly one pre-written body is visible and it is the one for
+  that station and line, the open box excludes the point that called it, every dot still hit-tests
+  to its own group with a card open, leaving hides all of them, the box is one size, and three
+  stations open the card from focus. Run against the pre-fix tree it is red two ways at once, 26
+  of 26 boxes over the pointer and 70 of 676 hit-tests elsewhere.
+- The suite went from 35 cases to 36. Exchange E46 in `docs/ai-workflow.md`, and the write-up is
+  `docs/testing.md` section 3i.
+- What this did not touch: item 25 above. The section's paint cost is the same as it was, and the
+  freeze reported in iteration 5 is still a rasterisation question rather than a code one.
+- The whole chain was re-run on the final tree: 17 static checks, 36 of 36 browser cases, the
+  audit clean over 104 page/viewport/theme/depth reads, and the four perf scenarios inside every
+  budget on both the plain and the four-times-throttled run, with the evidence files and all 31
+  appendix frames written between 10:30Z and 10:43Z so the numbers quoted in
+  `assets/js/home.js`, `assets/css/home.css` and `docs/testing.md` describe the code that ships.
+
+## Iteration 5, 2026-12-04 22:30 to 2026-12-05 14:25 local
+
+The question was not a complaint about the site in general but about one place: "why does it
+freeze exactly at the metro". Two things had to be separated before anything could be fixed, the
+descent versus the load hitch, and the code versus the paint, and both separations needed a new
+instrument rather than an opinion.
+
+- Measured, not guessed, and corrected once on the way: the first mechanism I offered was a
+  promotion burst as layers change state. `build/promote.cjs` looked for it at the exact frames
+  where a layer crosses into or out of a promoted state and found nothing, worst frame 16.7 ms,
+  so the theory was withdrawn. Exchange E41 in `docs/ai-workflow.md`.
+- The cause is the paint. Same page, same input, two instances: 8.2 ms frame median at the worst
+  slice with the GPU rasterising (`lag-G-panel-final.json`) against 62 to 96 ms with the CPU
+  rasterising (`lag-E-nogpu.json`, `lag-H-nogpu-final.json`), while the browser charges that
+  run 1.2 ms a second of layout and 4 ms a second of style. Hiding the section with the script
+  untouched takes a software-rasterised frame from 70.8 ms to 4.2 ms (`build/ablate.cjs`). This
+  is written up in `docs/testing.md` section 3h and it is item 25 above, not a code defect.
+- Two real bugs came out of writing the visibility gate that was meant to save the battery. The
+  pause rule had been dead CSS since it was added, because the `animation` shorthand resets
+  `animation-play-state` and my rule lost to the declarations below it; and the gate itself
+  froze the staircase at opacity 0.32 over the escalator hall when a scroll jump skipped its
+  window. Both were found by asking the browser the right question (`playState` rather than
+  `getAnimations().length`, and computed opacity per scene in `build/gatecheck.cjs`), and both
+  are guarded by re-reads of that probe rather than by new CSS. E42 and E43.
+- The boot hitch was tested and did not move. Removing the descent's geometry read from the boot
+  task takes 83.5, 82.9 and 66.5 ms of forced layout out of the blocking-script column and
+  changes the total by nothing (170, 152, 127 ms before against 135, 158, 189 after, same
+  window, three runs each). The read is gone because measuring an unseen section is wrong, and
+  what is left is item 24 above. E44.
+- One instrument could not answer its question and is kept with that written on it:
+  `build/nojs.cjs` blocks the page's scripts, which also blocks the frame counter that the
+  measurement runs on, so it reports 0.0 fps instead of a result. E45.
+- The gate and the suite were re-run on the final tree: 17 static checks, 35 of 35 browser cases,
+  four perf scenarios, with `perf.json` and `perf-cpu4.json` re-recorded at 09:14Z so the
+  numbers in `assets/js/home.js`, `assets/css/home.css` and `docs/testing.md` describe the code
+  that ships.
+
 ## Items cut and why
 
 **Printable ticket as an image.** Nice, but generating an image needs canvas work and

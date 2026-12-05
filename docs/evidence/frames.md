@@ -6,11 +6,12 @@ throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
 navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 31 frames
-above were re-taken on 2026-12-04 between 21:23Z and 21:26Z against the tree this pack is
-submitted from, except `03_well.png`, which was re-taken at 21:45Z after a stylesheet
-cleanup touched the same scene, after the descent was lengthened from 460 vh to 680 vh and after the
-staircase and the escalator hall were rebuilt as scenes rather than objects, so no frame in
-the appendix is older than the code it shows. Frame 32 is new: it is the staircase beat on
+above were re-taken on 2026-12-05 between 10:41Z and 10:43Z against the tree this pack is
+submitted from, the same tree the suite, the gate, the audit and the two perf recordings
+describe; the pass before this one was 2026-12-04 at 21:23Z, after the descent was lengthened
+from 460 vh to 680 vh and after the staircase and the escalator hall were rebuilt as scenes
+rather than objects, so no frame in the appendix is older than the code it shows. Frame 32 is
+the staircase beat on
 the night palette, the set the descent is actually performed in. For every descent frame the
 tool printed the depth it actually reached, and the readings are the ones in the
 captions: `at 1156 px, p 4, -1 m`, `at 2304 px, p 25, -6 m`, `at 3222 px, p 42, -10 m`,

@@ -565,6 +565,69 @@ const CASES = [
     /* the browser logs the failed resource by design: this case asks for a
        missing address, so a clean console would mean the test proved nothing */
     clean: false
+  },
+  {
+    id: 'TC-36', req: 'FR-08 NFR-03', page: '/index.html',
+    name: 'the station card sits neither under the pointer nor over another station',
+    /* The card used to be placed from the map's own coordinate box while it lives in
+       .map-wrap, whose top is 98 px above the drawing, so every card landed 74 px higher
+       than the dot it describes, straight under the cursor. The cursor then blinked
+       between the hand and the arrow: the card took the hover off the station, which hid
+       the card, which gave the hover back. This asserts the mechanism and not the
+       symptom. With one card open, every dot on the map must still be the thing a pointer
+       finds there, and the open box must not contain the point that called it.
+       The card is now a stack of 26 pre-written bodies and only one of them is visible, so
+       three more things matter: the visible one is the one that was asked for, leaving a
+       station hides all of them again, and the box is one size for every station, because
+       home.js measures it once and places every card from that one measurement. */
+    probe: `const svg = document.getElementById('network');
+      document.querySelector('#network-section').scrollIntoView({ block: 'center', behavior: 'instant' });
+      await new Promise(r => setTimeout(r, 300));
+      const card = document.getElementById('mapcard');
+      const hits = [...svg.querySelectorAll('g.hit')];
+      const centre = (g) => { const r = g.querySelector('.stg').getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+      const fire = (g, type, p) => g.dispatchEvent(new MouseEvent(type,
+        { bubbles: false, cancelable: true, clientX: p.x, clientY: p.y }));
+      const shownBody = () => [...card.querySelectorAll('.cardbody')]
+        .filter((b) => getComputedStyle(b).visibility !== 'hidden');
+      let notShown = 0, onPointer = 0, blocked = 0, wrong = 0, leaked = 0;
+      const sizes = new Set();
+      for (const g of hits) {
+        const p = centre(g);
+        fire(g, 'mouseenter', p);
+        if (!card.classList.contains('on')) notShown++;
+        const vis = shownBody();
+        if (vis.length !== 1 || vis[0].getAttribute('data-st') !== g.getAttribute('data-st') ||
+            vis[0].getAttribute('data-line') !== g.getAttribute('data-line')) wrong++;
+        const cr = card.getBoundingClientRect();
+        sizes.add(Math.round(cr.width) + 'x' + Math.round(cr.height));
+        if (cr.left <= p.x && cr.right >= p.x && cr.top <= p.y && cr.bottom >= p.y) onPointer++;
+        for (const h of hits) {
+          const q = centre(h);
+          const el = document.elementFromPoint(q.x, q.y);
+          /* the ambient train crawls along the track and passes exactly over a dot once a
+             cycle; it is not a target and must not count as a blocked station */
+          if (!el || (!h.contains(el) && !el.classList.contains('dot-move'))) blocked++;
+        }
+        fire(g, 'mouseleave', p);
+        if (shownBody().length) leaked++;
+      }
+      /* the same card has to open for a visitor who arrives by Tab, and that visitor has no
+         pointer to keep clear of, so the placement is given a point nothing can contain */
+      let focusBad = 0;
+      for (const g of [hits[0], hits[Math.floor(hits.length / 2)], hits[hits.length - 1]]) {
+        g.dispatchEvent(new FocusEvent('focus'));
+        const vis = shownBody();
+        if (!card.classList.contains('on') || vis.length !== 1 ||
+            vis[0].getAttribute('data-st') !== g.getAttribute('data-st')) focusBad++;
+        g.dispatchEvent(new FocusEvent('blur'));
+      }
+      return { stations: hits.length, notShown, onPointer, blocked, wrong, leaked, focusBad,
+        sizes: sizes.size, closed: !card.classList.contains('on') };`,
+    pass: (v) => v.stations === 26 && v.notShown === 0 && v.onPointer === 0 && v.blocked === 0 &&
+      v.wrong === 0 && v.leaked === 0 && v.focusBad === 0 && v.sizes === 1 && v.closed,
+    clean: true
   }
 ];
 

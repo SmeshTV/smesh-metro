@@ -1,5 +1,5 @@
 {
- "ran": "2026-12-04T21:29:17.213Z",
+ "ran": "2026-12-05T10:37:20.751Z",
  "gap": 12,
  "fast": 260,
  "rows": [
@@ -3170,15 +3170,6 @@
     },
     {
      "el": "i.anim",
-     "ms": 4400,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "ceilrun"
-    },
-    {
-     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -3199,7 +3190,7 @@
    "small": [],
    "counts": {
     "controls": 9,
-    "motions": 25
+    "motions": 24
    },
    "page": "index.html",
    "theme": "day",
@@ -3579,6 +3570,15 @@
      "prop": "stairwall"
     },
     {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
      "el": "div.esc__mouth.anim",
      "ms": 7600,
      "delay": 0,
@@ -3586,6 +3586,15 @@
      "name": "animation",
      "fn": "cubic-bezier(0.22",
      "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
     },
     {
      "el": "i.anim",
@@ -3640,30 +3649,12 @@
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
     "controls": 10,
-    "motions": 27
+    "motions": 29
    },
    "page": "index.html",
    "theme": "day",
@@ -4698,15 +4689,6 @@
     },
     {
      "el": "i.anim",
-     "ms": 4400,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "ceilrun"
-    },
-    {
-     "el": "i.anim",
      "ms": 3200,
      "delay": 0,
      "loop": "infinite",
@@ -4727,7 +4709,7 @@
    "small": [],
    "counts": {
     "controls": 9,
-    "motions": 24
+    "motions": 23
    },
    "page": "index.html",
    "theme": "night",
@@ -5018,6 +5000,15 @@
      "prop": "wallrun"
     },
     {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
+    },
+    {
      "el": "div.esc__glow.anim",
      "ms": 6400,
      "delay": 0,
@@ -5061,21 +5052,12 @@
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
     }
    ],
    "small": [],
    "counts": {
     "controls": 10,
-    "motions": 28
+    "motions": 29
    },
    "page": "index.html",
    "theme": "night",
@@ -5107,6 +5089,15 @@
      "prop": "stairwall"
     },
     {
+     "el": "i.anim",
+     "ms": 8600,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "stairwall"
+    },
+    {
      "el": "div.esc__mouth.anim",
      "ms": 7600,
      "delay": 0,
@@ -5114,6 +5105,15 @@
      "name": "animation",
      "fn": "cubic-bezier(0.22",
      "prop": "breathe"
+    },
+    {
+     "el": "i.anim",
+     "ms": 6800,
+     "delay": 0,
+     "loop": "infinite",
+     "name": "animation",
+     "fn": "linear",
+     "prop": "wallrun"
     },
     {
      "el": "i.anim",
@@ -5168,30 +5168,12 @@
      "name": "animation",
      "fn": "linear",
      "prop": "escalator"
-    },
-    {
-     "el": "div.arrows.anim",
-     "ms": 1800,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "cubic-bezier(0.22",
-     "prop": "bob"
-    },
-    {
-     "el": "div.esc__rail.esc__rail--l::after",
-     "ms": 1600,
-     "delay": 0,
-     "loop": "infinite",
-     "name": "animation",
-     "fn": "linear",
-     "prop": "handrail"
     }
    ],
    "small": [],
    "counts": {
     "controls": 10,
-    "motions": 27
+    "motions": 29
    },
    "page": "index.html",
    "theme": "night",

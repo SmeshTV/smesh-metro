@@ -88,7 +88,12 @@ export function buildMap(svg, opts) {
         tabindex: '0',
         role: 'link',
         style: '--lnc:' + line.color,
-        'aria-label': shortName(st.id) + ' - ' + line.id
+        'aria-label': shortName(st.id) + ' - ' + line.id,
+        /* which station and which line this group is, for the page that wants to say
+           something about it: the home card is written from these before the visitor
+           ever arrives, so no hover has to build anything */
+        'data-st': st.id,
+        'data-line': line.id
       }, gStations);
 
       el('circle', { class: 'halo', cx: st.x, cy: st.y, r: hub ? 26 : 20 }, g);
@@ -141,8 +146,10 @@ export function buildMap(svg, opts) {
         }
       });
       if (o.onHover) {
-        g.addEventListener('mouseenter', () => o.onHover(st, line, g));
-        g.addEventListener('focus', () => o.onHover(st, line, g));
+        /* the pointer is handed over with the station: the page that shows a card has to
+           know where the visitor is, or it will put the card under the cursor */
+        g.addEventListener('mouseenter', (e) => o.onHover(st, line, g, e));
+        g.addEventListener('focus', () => o.onHover(st, line, g, null));
         g.addEventListener('mouseleave', () => o.onLeave && o.onLeave());
         g.addEventListener('blur', () => o.onLeave && o.onLeave());
       }
