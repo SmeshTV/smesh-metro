@@ -119,7 +119,7 @@ After the site is verified live:
 
 ```
 git tag -a v1.0-submission -m "TSIS #01 submission build, published at <address>"
-git archive --format=zip -o ../SmeshMetro_v1.0.zip HEAD
+git archive --format=zip -o build/02_Source.zip HEAD
 ```
 
 The archive is checked by using it, not by listing it. Extracted to a scratch folder it holds

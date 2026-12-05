@@ -195,7 +195,7 @@ generated, and the clouds are crooked.
   TC-35 proves the tunnel rushes and slows for the direction of travel) and the gate from 14
   checks to 17. The size gate was also corrected: it had been counting six repository files
   that never get uploaded, so it disagreed with `tools/package.cjs` by 18 KB. Both now
-  report 469 KB for the same 41 files.
+  report 469 KB for the same 41 files on that tree; the release this pack ships is 485 KB.
 
 | 24 | The landing page costs about 80 ms of first layout and paint once, at 1.5 device pixels | NFR-12 | M | open | `docs/testing.md` section 3h |
 | 25 | The descent costs 60 to 100 ms a frame when Chrome rasterises on the CPU | NFR-12 | M | won't fix, documented | `docs/testing.md` section 3h |
@@ -285,7 +285,7 @@ instrument rather than an opinion.
 - One instrument could not answer its question and is kept with that written on it:
   `build/nojs.cjs` blocks the page's scripts, which also blocks the frame counter that the
   measurement runs on, so it reports 0.0 fps instead of a result. E45.
-- The gate and the suite were re-run on the final tree: 17 static checks, 35 of 35 browser cases,
+- The gate and the suite were re-run on that round's tree: 17 static checks, 35 of 35 browser cases,
   four perf scenarios, with `perf.json` and `perf-cpu4.json` re-recorded at 09:14Z so the
   numbers in `assets/js/home.js`, `assets/css/home.css` and `docs/testing.md` describe the code
   that ships.
