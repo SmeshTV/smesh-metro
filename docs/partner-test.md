@@ -28,7 +28,7 @@ words. I have no recording, no screenshot and no second angle on any of it.
 | Participant (initials only, no full name published) | Р. С. А. |
 | Relationship to me | Friend and neighbour |
 | Date and time | 2026-12-06, shortly after 02:00 local (UTC+5), so 2026-12-05T21:00Z |
-| Build under test (commit) | `0b6ecfe`, tag `v1.0`, as served at `https://smesh-metro.infinityfreeapp.com` |
+| Build under test (commit) | `0b6ecfe`, the tree the test was run against, served at `https://smesh-metro.infinityfreeapp.com`. The submitted tag `v1.0` is one documentation commit later and carries this sheet: between the two, nothing under `assets/`, `locales/` or an HTML page differs, so the participant rode the bytes this pack submits |
 | Device and browser | Redmi 13, their own device. The browser was not named |
 | Screen width | Not measured. No capture was taken, so this sheet has no pixels from their phone |
 | Did they see this site before? | Not asked |
