@@ -77,10 +77,13 @@ Checklist, run in a browser:
 | 7 | Phone at 390 px | no sideways scroll, header fits |
 | 8 | `robots.txt` and `.htaccess` reachable as files, not served as text | presence only |
 | 9 | `node tools/check.cjs` against the repository | 17/17 |
-| 10 | `node tools/verify.cjs` against the live base URL | 35/35 |
+| 10 | `node tools/verify.cjs` against the live base URL | 36/36 |
 
 Checks 9 and 10 run against `http://localhost:8123` for the recorded evidence, and check 10
-is repeated against the live domain with `--base=https://<address>` once the site is up.
+is repeated against the live domain with `--base=https://<address>` once the site is up. The
+domain still serves the build from before the station card of `docs/testing.md` section 3i, so
+the live repeat of check 10 belongs to the next upload rather than to this one: TC-36 asserts
+the placement this tree makes, and against the files that are up there it would go red.
 
 ## 4. Hosting limits I accept and write down
 
@@ -120,8 +123,9 @@ git archive --format=zip -o ../SmeshMetro_v1.0.zip HEAD
 ```
 
 The archive is checked by using it, not by listing it. Extracted to a scratch folder it holds
-134 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
-`node tools/verify.cjs` answers 35/35 against a server started from the same extraction. That
+139 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
+`node tools/verify.cjs` answers 36/36 against a server started from the same extraction, TC-36
+among them, which is the case only the card of section 3i can satisfy. That
 is also the run that found the harness defect in `docs/testing.md` section 1: the first time,
 the suite answered 29/35 because it had attached to a PDF tab, and the number was about the
 bench rather than the build.

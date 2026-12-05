@@ -55,7 +55,7 @@ assets/js/            data.js topology, i18n.js dictionaries and switching,
 assets/fonts/         self-hosted woff2 subsets, see THIRD_PARTY_LICENSES.md
 locales/              kk.json, ru.json, en.json, flat keys, same key set in all
 tools/check.cjs       the automated gate, 17 static checks
-tools/verify.cjs      35 browser cases over Chrome DevTools Protocol
+tools/verify.cjs      36 browser cases over Chrome DevTools Protocol
 tools/perf.cjs        measures what the animations cost, writes docs/evidence/perf*.json
 tools/audit.cjs       geometry and motion over every page: 104 reads with its thresholds,
                       including the one that measures a drawn plate against a control
@@ -80,12 +80,14 @@ docs/                 requirements, stories, design, diagrams, tests, AI log
 The two PDF tools print through a running Chrome. `tools/pdf.cjs` asks the browser to
 prefer the document's own `@page` rule, and on the report that call never returns. It was
 re-run against this build and against the one before it: the page reported `complete` with
-all 31 frames decoded and the print was still unanswered after 95 seconds; on earlier drafts
+all 31 frames decoded and the print was still unanswered after 95 seconds; on the build that
+carries the station card the same probe answered `complete 31 0` and was still unanswered
+after 150; on earlier drafts
 it was given 240, 420 and 600
 seconds and answered none of them, and `tools/pdf2.cjs`, which sets A4 explicitly instead of
 asking for the document's page size, also gave up after 240 seconds on this build. The same
-document printed by the headless command line takes about 1.4 seconds and writes 4.45 MB
-into a 75-page PDF on the build this pack is submitted from, so the report is printed that way:
+document printed by the headless command line takes about 1.4 seconds and writes 4.07 MB
+into a 72-page PDF on the build this pack is submitted from, so the report is printed that way:
 
 ```
 chrome --headless=new --no-pdf-header-footer \
