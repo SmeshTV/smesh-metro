@@ -398,7 +398,20 @@ const PROBE = `(() => {
 
 async function main() {
   const list = await (await fetch('http://127.0.0.1:' + PORT + '/json/list')).json();
-  const target = list.find((t) => t.type === 'page');
+  /* A tab of this site or a tab of our own making, never whichever tab the browser
+     happens to have open: this tool navigates whatever it picks, and on 2026-12-04 the
+     suite beside it ran 104 reads inside a PDF of the report and printed numbers about
+     the wrong document. Same rule as E40 in docs/ai-workflow.md, and the /build/ pages
+     are excluded because the same local server happens to serve them. */
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
+  if (!target) {
+    target = await (await fetch('http://127.0.0.1:' + PORT + '/json/new?' + BASE + '/index.html', { method: 'PUT' })).json();
+    await sleep(1500);
+  }
+  if (!target || !target.webSocketDebuggerUrl) {
+    console.log('NO TARGET: no tab on ' + BASE + ' and Chrome refused a new one');
+    process.exit(1);
+  }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0;
@@ -423,6 +436,18 @@ async function main() {
 
   await send('Page.enable');
   await send('Network.setBlockedURLs', { urls: [] });
+  /* Chrome throttles requestAnimationFrame in a tab it considers hidden, and this
+     audit reads opacity and transform at three depths per page. A frozen layer does not
+     look like a failure, it looks like a layer that never moves, so the tab is brought
+     forward and asked whether it is visible. (E47) */
+  await send('Page.bringToFront').catch(() => {});
+  await sleep(400);
+  if (await ev('document.visibilityState') !== 'visible') {
+    console.log('NO FOREGROUND TAB: the attached tab is hidden, so its frames would be ' +
+      'throttled and every motion column would read zero movement. Close the other tabs.');
+    ws.close();
+    process.exit(2);
+  }
   const report = { ran: new Date().toISOString(), gap: GAP, fast: FAST, rows: [] };
 
   for (const [w, h] of VIEWS) {

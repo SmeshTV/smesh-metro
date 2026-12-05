@@ -68,6 +68,13 @@ if it looks better.
   suite then runs inside the PDF viewer, prints a confident number about a document
   about the site, and looks like a regression in the tree. `tools/verify.cjs` opens
   its own tab when there is no site tab; do not soften that into a guess.
+  Choosing the right document is only half of it: Chrome throttles
+  `requestAnimationFrame` to nothing in a tab it considers hidden, so a tab that
+  belongs to the site and is not the foreground tab still answers every text
+  assertion and freezes every motion case. A harness calls `Page.bringToFront`
+  and refuses to run when the page still reports `document.visibilityState`
+  other than `visible`. A page under `/build/` is not the site either, even
+  though the same local server serves it.
 
 ## Before you say a change is done
 

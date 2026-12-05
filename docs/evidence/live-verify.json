@@ -1,0 +1,639 @@
+{
+  "ran": "2026-12-05T14:53:32.907Z",
+  "base": "https://smesh-metro.infinityfreeapp.com",
+  "browser": "Chrome over CDP",
+  "passed": 36,
+  "total": 36,
+  "results": [
+    {
+      "id": "TC-01",
+      "req": "FR-01 FR-02 NFR-01",
+      "name": "home boots, announces itself and logs nothing",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "lang": "ru",
+        "title": "Smesh Metro | Арман Нурмаханбетов",
+        "lines": 7,
+        "stations": 26
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-02",
+      "req": "FR-03 NFR-05",
+      "name": "scrolling drives the descent from 0 m to the concourse",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "top": {
+          "pct": 0,
+          "layer": 0,
+          "depth": "-0 m",
+          "stage": "Уровень улицы"
+        },
+        "bottom": {
+          "pct": 100,
+          "layer": 1,
+          "depth": "-24 m",
+          "stage": "Вестибюль"
+        }
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-34",
+      "req": "FR-03 NFR-05",
+      "name": "the shaft reveals one stage at a time as the depth grows",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "start": {
+          "street": "1",
+          "concourse": "0",
+          "escalator": "0",
+          "pave": "0.96",
+          "mark": "translateY(0px)"
+        },
+        "middle": {
+          "street": "0",
+          "concourse": "0",
+          "escalator": "1",
+          "pave": "0",
+          "mark": "translateY(114px)"
+        },
+        "end": {
+          "street": "0",
+          "concourse": "1",
+          "escalator": "0",
+          "pave": "0",
+          "mark": "translateY(190px)"
+        }
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-03",
+      "req": "FR-04",
+      "name": "departures board offers all six lines with their terminus",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "rows": 6,
+        "stops": [
+          "4 станций",
+          "6 станций",
+          "8 станций",
+          "4 станций",
+          "2 станций",
+          "2 станций"
+        ],
+        "flapCells": 4
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-04",
+      "req": "FR-05 NFR-06",
+      "name": "switching language re-renders the chrome and the board",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "before": "Проекты",
+        "after": "Projects",
+        "lang": "en",
+        "saved": "en",
+        "board": "Education",
+        "theme0": "ru"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-05",
+      "req": "FR-06 NFR-04",
+      "name": "theme toggle changes the palette and is remembered",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "startTheme": "night",
+        "startBg": "rgb(6, 8, 13)",
+        "theme": "day",
+        "bg": "rgb(243, 240, 233)",
+        "saved": "day",
+        "label": "Түнгі нақышқа ауысу"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-06",
+      "req": "FR-01 FR-02",
+      "name": "a line page opens at the first station with the way back disabled",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "no": "1",
+        "name": "Study Planner",
+        "led": "Study Planner",
+        "pos": "8 станцияның 1-сы",
+        "prevDisabled": true,
+        "dots": 8,
+        "viewBox": "0 0 1000 78"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-07",
+      "req": "FR-07 NFR-05 NFR-07",
+      "name": "the right arrow runs the doors and lands on the next station",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "elapsed": 3003,
+        "doorsSeen": "shutting",
+        "no": "2",
+        "hash": "#L3-02",
+        "doorsNow": "idle"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-08",
+      "req": "FR-08",
+      "name": "clicking a station on the strip map travels there",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "no": "7",
+        "hash": "#L3-07",
+        "done": 6
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-09",
+      "req": "FR-09",
+      "name": "a station address opens that station directly",
+      "page": "/projects.html#L3-04",
+      "ok": true,
+      "value": {
+        "no": "4",
+        "name": "BIS Family Budget",
+        "hash": "#L3-04"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-10",
+      "req": "FR-10 NFR-07",
+      "name": "the terminus hands the visitor to the next line",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "no": "8",
+        "label": "Келесі сызық",
+        "disabled": false,
+        "path": "experience.html",
+        "no2": "1",
+        "kicker": "Сызық 4 - Тәжірибе"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-11",
+      "req": "FR-11",
+      "name": "list view shows every station and marks the current one",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "rows": 8,
+        "stageHidden": true,
+        "current": 1,
+        "numbered": 8
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-12",
+      "req": "FR-06",
+      "name": "ridden stations survive a reload and appear on the ticket",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "stored": 3,
+        "ticket": false,
+        "filled": 3
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-13",
+      "req": "NFR-03",
+      "name": "at phone width the header fits and the map keeps real pixels",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "overflow": 0,
+        "viewBox": "0 0 324 78",
+        "dots": 8,
+        "bodyScroll": 0
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-14",
+      "req": "FR-07 NFR-05",
+      "name": "with reduced motion the trip jumps instead of animating",
+      "page": "/education.html",
+      "ok": true,
+      "value": {
+        "elapsed": 261,
+        "no": "2",
+        "doors": "idle",
+        "reduced": true
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-15",
+      "req": "FR-12",
+      "name": "an empty message is refused with readable, translated reasons",
+      "page": "/contact.html",
+      "ok": true,
+      "value": {
+        "texts": [
+          "Атыңызды жазыңыз.",
+          "Жауап қайтаруға болатын пошта мекенжайын жазыңыз.",
+          "Хабарламаны жазыңыз."
+        ],
+        "invalid": 3,
+        "lang": "kk"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-16",
+      "req": "FR-12",
+      "name": "a valid message is composed, a bot field is swallowed silently",
+      "page": "/contact.html",
+      "ok": true,
+      "value": {
+        "botSwallowed": true,
+        "composed": {
+          "to": true,
+          "shown": true,
+          "quoted": true,
+          "leaked": false
+        },
+        "okShown": true,
+        "page": true
+      },
+      "why": "",
+      "errors": [
+        "console: Not allowed to launch 'mailto:smeshtrend@gmail.com?subject=%D0%A2%D0%B0%D2%9B%D1%8B%D1%80%D1%8B%D0%BF%3A%20Test%20Visitor%20(kk)&body=I%20ro"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "req": "FR-15 NFR-06",
+      "name": "the privacy page renders its list and leaks no key names",
+      "page": "/privacy.html",
+      "ok": true,
+      "value": {
+        "bullets": 4,
+        "empty": 0,
+        "leaked": [],
+        "lang": "kk"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-18",
+      "req": "FR-13",
+      "name": "the closed exit still offers the way back to the network",
+      "page": "/404.html",
+      "ok": true,
+      "value": {
+        "links": 10,
+        "text": 364
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-19",
+      "req": "NFR-09 NFR-07",
+      "name": "every icon button and image carries a name in the current language",
+      "page": "/education.html",
+      "ok": true,
+      "value": {
+        "bare": 0,
+        "imgs": 0,
+        "rawLabels": 0,
+        "skip": "#main"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-20",
+      "req": "FR-02 NFR-08",
+      "name": "the unfinished line admits that it is under construction",
+      "page": "/future.html",
+      "ok": true,
+      "value": {
+        "kicker": "Сызық 6 - Болашақ",
+        "stations": 2,
+        "card": "Серверді дамыту",
+        "ghost": 0,
+        "honest": true
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-21",
+      "req": "NFR-06",
+      "name": "no raw dictionary key is visible anywhere on the landing page",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "hits": [],
+        "total": 0
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-22",
+      "req": "FR-06 NFR-06",
+      "name": "the ticket strip shows station names, not key names",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "stops": [
+          "KBTU",
+          "Осы семестр"
+        ],
+        "hidden": false,
+        "bar": "14"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-23",
+      "req": "FR-14",
+      "name": "a swipe along the carriage moves one station",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "before": "1",
+        "after": "2",
+        "back": "1"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-24",
+      "req": "FR-14",
+      "name": "a tiny swipe is ignored so scrolling still works",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "no": "1",
+        "hash": ""
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-25",
+      "req": "NFR-09 FR-05",
+      "name": "the carriage landmark is named in the language being read",
+      "page": "/courses.html",
+      "ok": true,
+      "value": {
+        "before": "2-сызық - Пәндер",
+        "after": "Line 2 - Courses",
+        "ctl": "Ride controls",
+        "changed": true,
+        "raw": false
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-26",
+      "req": "FR-13",
+      "name": "the closed exit is one document with its own title",
+      "page": "/404.html",
+      "ok": true,
+      "value": {
+        "tickets": 1,
+        "noscript": 1,
+        "bodies": 1,
+        "mains": 1,
+        "stray": false,
+        "title": "Станция қате | Smesh Metro",
+        "h1": "Станция қате"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-27",
+      "req": "FR-15",
+      "name": "the privacy page titles its two sections apart and says an AI assistant was used",
+      "page": "/privacy.html",
+      "ok": true,
+      "value": {
+        "h2": [
+          "Не жиналмайды",
+          "Қысқаша"
+        ],
+        "raw": false,
+        "paras": 4,
+        "ai": true
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-28",
+      "req": "FR-16",
+      "name": "the chime is off by default and switches on with a name that changes",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "before": {
+          "pressed": "false",
+          "saved": null
+        },
+        "on": {
+          "pressed": "true",
+          "saved": "on",
+          "label": "Станция гонгі қосулы",
+          "title": "Станция гонгі қосулы"
+        },
+        "off": {
+          "pressed": "false",
+          "saved": "off",
+          "label": "Станция гонгі өшірулі"
+        }
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-29",
+      "req": "FR-08 NFR-07",
+      "name": "a station reached from the keyboard travels like the one clicked",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "attrs": {
+          "role": "button",
+          "tab": "0",
+          "label": "Smart Campus сериясы"
+        },
+        "focused": true,
+        "no": "5",
+        "hash": "#L3-05"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-35",
+      "req": "FR-06 NFR-05",
+      "name": "the tunnel rushes between stations and the carriage slows for the direction",
+      "page": "/projects.html",
+      "ok": true,
+      "value": {
+        "still": "matrix(1, 0, 0, 1, 0, 0)",
+        "moving": {
+          "move": "yes",
+          "speed": "0.5",
+          "transform": "matrix(1.5, 0, 0, 1.5, 0, 0)"
+        },
+        "settled": "idle",
+        "before": "8 станцияның 1-сы",
+        "after": "8 станцияның 2-сы"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-30",
+      "req": "FR-05",
+      "name": "all three languages switch in turn and the board follows",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "cyr": true,
+        "kaz": true,
+        "lat": true,
+        "distinct": 3,
+        "leaked": false,
+        "ru": "Проекты",
+        "kk": "Жобалар",
+        "en": "Projects"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-31",
+      "req": "NFR-11",
+      "name": "a locale that cannot be read degrades instead of printing key names",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "lang": "kk",
+        "nodict": false,
+        "boardShown": true,
+        "nav": "Жобалар",
+        "keys": [],
+        "title": "Smesh Metro | Арман Нұрмаханбетов"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-33",
+      "req": "NFR-11 NFR-10",
+      "name": "with no dictionary at all the page still boots on the text in its markup",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "ready": true,
+        "lang": "kk",
+        "nodict": true,
+        "notice": true,
+        "nav": "Жобалар",
+        "keys": [],
+        "title": "Smesh Metro | Арман Нұрмаханбетов"
+      },
+      "why": "",
+      "errors": []
+    },
+    {
+      "id": "TC-32",
+      "req": "FR-13",
+      "name": "an address that does not exist is answered by my own 404 page",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "status": 404,
+        "mine": true,
+        "back": true,
+        "notTheirs": true
+      },
+      "why": "",
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "id": "TC-36",
+      "req": "FR-08 NFR-03",
+      "name": "the station card sits neither under the pointer nor over another station",
+      "page": "/index.html",
+      "ok": true,
+      "value": {
+        "stations": 26,
+        "notShown": 0,
+        "onPointer": 0,
+        "blocked": 0,
+        "wrong": 0,
+        "leaked": 0,
+        "focusBad": 0,
+        "sizes": 1,
+        "closed": true
+      },
+      "why": "",
+      "errors": []
+    }
+  ]
+}

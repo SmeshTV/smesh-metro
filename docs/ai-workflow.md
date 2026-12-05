@@ -42,6 +42,12 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 
 ## 3. Exchanges
 
+One note on the last column before the table starts. `build/` is gitignored, because it holds
+the assembled deliverables as well as the one-off probes, so a row that names
+`build/something.cjs` names a script I kept locally rather than a file inside `02_Source.zip`.
+The tracked change that row led to, and the JSON or PNG it produced in `docs/evidence/`, are
+both in the archive, so every row is still checkable; the probe is the part that is not.
+
 | # | What was asked or claimed | What the assistant produced | Verdict | Where to check it |
 |---|---------------------------|-----------------------------|---------|-------------------|
 | E1 | "the coolest design, a real metro animation, a whole world instead of a website" | The concept: six lines as six parts of my life, 26 stations, KBTU as the interchange hub, a street-to-concourse descent in place of a hero section, and a ride sequence instead of scrolling cards | **Accepted.** It became the site | `docs/design.md` section 1, commit `23e9188`, commit `8d8cae4` |
@@ -98,13 +104,17 @@ inline SVG, `mailto:` instead of a backend. Recorded as design decision D1 and D
 | E45 | The cleanest possible experiment, "switch the JavaScript off and see if it still lags", produced 0.0 fps | `Emulation.setScriptExecutionDisabled` also stops the injected `requestAnimationFrame` counter from rescheduling itself, and Chrome's own `FrameCount` metric never advanced in that build, so there was no clock left to read. The number could not be told apart from "the compositor produced nothing" | **Kept as a dead end rather than deleted.** `build/nojs.cjs` carries its own refutation on its first lines, and the conclusion it was written to support is carried instead by two cases that leave the page's script untouched and differ only in what gets painted: 4.2 ms with the section hidden, 70.8 ms with no writes at all | `build/nojs.cjs`, `build/ablate.cjs`, `docs/testing.md` section 3h |
 | E46 | "the cursor blinks between the ordinary state and the pressed-button state when I hover a line on the map", with a screenshot of the map | `build/cursorflicker.cjs` moved a browser-level pointer and read `document.elementFromPoint` and the computed `cursor` at that exact point: at 8 of 78 probes the station card was painted under the pointer, and there the cursor came back `[auto|pointer]` over four one-pixel moves. The cause was a coordinate space. The card lives in `.map-wrap`, whose top sits 98 px above the SVG drawing it is placed against, so every card landed on the cursor, and a card that is a pointer target takes the hover off the station that called it, which hides it, which gives the hover back. Fixed by passing the pointer to the placement, choosing among four sides that keep 10 px clear of it, and making the card a caption that is transparent to the pointer. The follow-up matters more than the fix: `tools/perf.cjs` drove its map scenario with `mouseover` while the card is bound to `mouseenter`, which a synthetic `mouseover` neither bubbles nor produces, so that scenario had never opened the card it claimed to measure. With the drive corrected the same scenario went over the layout budget, and the answer was to write all 26 cards once at page build and change which one is visible instead of rewriting words into one | **Corrected.** A person reported a symptom, the measurement named the cause, and the guard (TC-36) asserts the mechanism rather than the blink: red on the pre-fix tree with 26 of 26 boxes over the pointer and 70 of 676 dot hit-tests landing elsewhere, green now. The scenario that had been measuring nothing is the E27 shape again, a tool printing a confident number about something it was not looking at | `assets/js/home.js`, `assets/js/map.js`, `assets/css/home.css`, TC-36, `docs/testing.md` section 3i, `build/cursorflicker.cjs`, `build/cardcost.cjs`, `build/cardchurn.cjs`, `docs/evidence/perf.json`, `docs/evidence/perf-cpu4.json` |
 
-That is forty-six exchanges, and the table's own verdict column is what the count is taken
-from: eleven accepted, twenty-nine corrected after the assistant was wrong or the code proved
+| E47 | "continue", after the site was live: the outstanding task was to re-run the rig on the tree that ships, so the suite went back to the same local server it had passed that morning | It answered **30/36** with the site unchanged, and all six failures were cases that need an animation frame to have happened: the descent read `0 m` at the bottom of the page, the shaft read the street layer at all three depths, a ride took 3739 ms instead of 3002, a station address opened the wrong station, a swipe moved nothing, and the tunnel transform stayed `matrix(1, 0, 0, 1, 0, 0)` while the train was supposed to be moving. The E40 fix had narrowed tab selection to "a tab of this site", so four tabs left open on `build/evidence.html` by the PDF pass no longer qualified, and the runner drove a legitimate site tab that was not the foreground one. Chrome throttles `requestAnimationFrame` to nothing in a tab it considers hidden. That was then measured instead of asserted: `build/visprobe.cjs` runs one frame counter on this page and reads it back twice, **265 frames in 1101 ms** while the tab holds the foreground and **1 frame in 1105 ms** after a second tab of the same site takes it, `visibilityState` going `visible` to `hidden` between the readings. The probe's own first version belongs in the row: it awaited the frame loop inside the page, so on a hidden tab the promise never resolved and the probe hung on the exact thing it was measuring, which is E45 a second time | **Corrected, and the correction is a guard, not a re-run.** Closing the stale tabs restored 36/36 on the same code, which proves the cause and fixes nothing. `tools/verify.cjs`, `tools/perf.cjs`, `tools/audit.cjs` and `tools/shots.cjs` now call `Page.bringToFront` on the tab they attach to, refuse to run at all when the page still reports itself hidden, and no longer count a page under `/build/` as a page of the site. `tools/shots.cjs` additionally refuses to write a depth frame whose descent reports `p` below 1, because a frozen-but-scrolled page does not look broken from the outside: it looks like the street captioned as minus ten metres. `AGENTS.md` now carries the widened rule, and the defect is the E27 family a fourth time with a new twist, a tool looking at the right document and the wrong clock | `tools/verify.cjs`, `tools/perf.cjs`, `tools/audit.cjs`, `tools/shots.cjs`, `build/visprobe.cjs`, `AGENTS.md`, `docs/testing.md` section 1, `docs/backlog.md` iteration 7 |
+
+| E48 | The published address had to be proved rather than admired, so every release file was fetched from the live host and compared with what the repository says it should be | The first sweep called all ten HTML pages missing. Its rule was "an asset answered as `text/html` is not there", which is a sound rule about assets and a nonsense rule about documents: every page on this host answers as `text/html`, so the check reported the ten most important files in the release as absent and would have failed a perfect deployment. The second fault of the same afternoon was smaller and much cheaper: a Git Bash argument beginning with `/` was rewritten into a Windows filesystem path before the tool ever saw it, and one appendix frame came out as 13 KB of nothing | **Corrected twice, and only the corrected version is quoted anywhere.** The sweep compares served bytes against the archive file by file, which is how the **40 of 40 byte-exact** figure in `docs/deployment.md` was produced; the 41st file is `.htaccess`, which the host refuses to hand to a browser at all, so its evidence is the file-manager listing and nothing more. The appendix is taken by `sh tools/frames.sh` rather than by hand, and `tools/shots.cjs` adds the leading slash itself instead of trusting the shell to pass one through | `docs/deployment.md` section 3, `tools/frames.sh`, `tools/shots.cjs`, `docs/backlog.md` iteration 7 |
+
+That is forty-eight exchanges, and the table's own verdict column is what the count is taken
+from: eleven accepted, thirty-one corrected after the assistant was wrong or the code proved
 the assumption wrong, four rejected outright, one withdrawn and replaced by a different guard
 (E41) and one kept as a dead end rather than deleted (E45). Four of them (E16 to
 E19) came from agents I delegated the reading to, and E16 is the round where four of those
 agents returned nothing at all. E21, E24, E25, E27, E29, E31, E32, E34, E35, E36, E37, E38,
-E39, E40, E41, E42, E43, E44, E45 and E46 are the twenty where the assistant's own number, its own
+E39, E40, E41, E42, E43, E44, E45, E46, E47 and E48 are the twenty-two where the assistant's own number, its own
 test, its own caption, its own mechanism or its own tool turned out to
 be the thing that needed fixing: a figure that had never been measured, an optimization that
 was a regression, a guard written against a paraphrase of the defect instead of the defect, a
@@ -118,10 +128,12 @@ resolves to zero on a descendant without telling anybody, a motion test that scr
 page faster than anybody scrolls it, a browser suite that ran in whichever tab happened to
 be on top, a cause invented before it was observed, a counter that cannot see the thing it was
 measuring, a freeze my own gate introduced, a fix that turned out to move money between
-columns, an experiment whose instrument was the thing it blocked, and a perf scenario that had
-never once opened the card it was measuring.
+columns, an experiment whose instrument was the thing it blocked, a perf scenario that had
+never once opened the card it was measuring, a suite that drove a legitimate tab of the site
+after the browser had stopped animating it, and a rule about assets aimed at the ten documents
+and reporting them missing.
 
-Four of those twenty are the same mistake wearing different clothes, and it is worth naming
+Four of those twenty-two are the same mistake wearing different clothes, and it is worth naming
 once instead of four times: **a rule that cannot fail.** A frame budget written as 16.7 ms
 (E29), a crowding floor written as the distance the header happened to use (E32), a brand-band
 guard written against a paraphrase of the markup rather than the markup (E25), and a crowding
@@ -137,7 +149,12 @@ Neither was the page, and both were only visible because the numbers were re-mea
 than retyped. E40 is the same shape a third time and cheaper to fall into than either: a
 browser suite that picks "any tab" when it cannot find its own tab measures whichever document
 Chrome happens to be showing, and it measures it with the same confidence, in the same format,
-on the same line of output as the run that was real.
+on the same line of output as the run that was real. E47 is that shape a fourth time, and it is
+the reason the rule had to be written twice: the fix for E40 made the runner pick a tab of the
+site, a tab of the site is not necessarily a tab the browser is willing to animate, and the
+hardened runner went on printing 30 of 36 about a page that was frozen in the background. Picking
+the right document was half of a fix; the other half was noticing that a hidden tab answers every
+text assertion and no motion case at all.
 
 ## 4. What the AI did badly, in its own defence report
 
@@ -197,6 +214,16 @@ on the same line of output as the run that was real.
   inside a PDF of its own report, in the same format and with the same confidence as the run
   that was looking at the site. The number looked like a regression in the code, and the code
   had not changed (E40).
+- It fixed that bug and fell into the hole the fix left open. The hardened suite insisted on a
+  tab of the site, got one, and drove it in the background, where Chrome runs no animation
+  frames at all: `30/36` on a tree that had passed that morning, with the six failures being
+  exactly the six that need a frame. It took a separate probe to say so with a number rather
+  than a verb, and the probe's first version hung because it asked a frozen page to time
+  itself (E47).
+- It applied a rule about assets to documents and reported the ten HTML pages of its own
+  release as missing, on the day the release had to be proved rather than described. The
+  replacement compares served bytes with the archive, which is a slower rule and a much
+  stronger one (E48).
 - It spent four blank screenshots on a crop that printed `x: null` in its own confirmation
   before admitting the crop was the wrong tool (E31). The measured answer was already
   available and was what the fix actually used.
@@ -214,8 +241,8 @@ on the same line of output as the run that was real.
 | HTML, CSS, JavaScript | Wrote all of it | Reviewed in a browser at 1440 px and 390 px, ran every page |
 | Quality gate and browser suite | Wrote both, ran both | Read the failures, judged which ones were real |
 | Review of the finished source | Four agents returned nothing, two returned findings with file and line | Verified each one myself, accepted fourteen, rejected the two listener leaks and the inferred contact bug, then broke the code on purpose to check the new guards could actually fail |
-| Kazakh and Russian copy | Drafted from the dictionaries | Has to be proofread by a native reader before submission, still open |
-| Deployment to free hosting | Scripted the upload order | Logs into the panel and solves the captcha, because that is mine to do |
+| Kazakh and Russian copy | Drafted from the dictionaries | Decided the staircase wording, `Баспалдақ` and `Баспалдақпен түсеміз`, over two candidates the assistant offered; a full native proofread before submission is still open |
+| Deployment to free hosting | Built the archive, added the third subdomain and drove the file manager upload in the browser after the login, then fetched all 41 release files back from the live host and compared them byte for byte | Logs into the panel and solves the captcha, chooses the name of the subdomain, and decides that the address is public enough to put on the submission |
 | The manual partner test | Wrote the sheet | Must actually run it with a person |
 | These documents | Wrote them | Owns them, and the reflection in the report |
 

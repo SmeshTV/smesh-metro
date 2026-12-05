@@ -58,8 +58,8 @@ Environment of the recorded run:
 | Browser | Chrome/158.0.8127.108, headless, throwaway profile |
 | Transport | Chrome DevTools Protocol over WebSocket |
 | Base URL | `http://localhost:8123` |
-| Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Ten throttled passes of this build are quoted in section 3b: the six that made the rule, five in one Chrome instance that presented at 4.2 and 8.4 ms and one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop, then one pass recorded after each of sections 3f, 3g, 3h and 3i |
-| Recorded | suite 2026-12-05T10:37:00.584Z, gate 10:37:00.813Z, perf 10:30:35.663Z plain and 10:31:00.683Z throttled, audit 10:37:20.751Z, every one of them against the tree that carries the station card of section 3i. The appendix frames in `docs/evidence/shots/` were re-shot from this same tree between 10:41Z and 10:43Z, so no frame can show a build older than the numbers beside it; none of them catches the card open, because a card exists only while a pointer is on a station |
+| Perf runs | same four scenarios, plain and with `Emulation.setCPUThrottlingRate` at 4, current tree and the previous commit in a worktree on `http://localhost:8124`. Twelve throttled passes of this build are quoted in section 3b: the six that made the rule, five in one Chrome instance that presented at 4.2 and 8.4 ms and one in a second instance launched for the comparison on port 9333, which also presented at 4.2 ms and also failed, which is what proved the spread was structural rather than a busy laptop, then one pass recorded after each of sections 3f, 3g, 3h and 3i, then two more for the tree this pack ships from, taken eleven minutes apart in the same Chrome instance, which is the widest the cadence has ever moved between two runs of one command |
+| Recorded | suite 2026-12-05T15:28:12.144Z, gate 15:32:35.410Z, perf 15:32:08.154Z plain and 15:32:34.900Z throttled, audit 15:28:12.775Z, every one of them against the tree that carries both the station card of section 3i and the Kazakh stage label of the last commit. The appendix frames in `docs/evidence/shots/` were re-shot from this same tree between 15:23Z and 15:26Z, so no frame can show a build older than the numbers beside it; none of them catches the card open, because a card exists only while a pointer is on a station. The four commands were run a second time against the deployed site at 14:53Z, and those recordings are `live-verify.json`, `live-audit.json` and `perf-live.json`, written up in `docs/deployment.md` section 3 |
 | Result | **36/36 cases passed**, 17/17 static checks passed, audit clean on all eight failing columns, four perf scenarios inside their budget on both the plain and the throttled run |
 | Content size at that commit | 317 flattened keys in each of 3 dictionaries (273 top-level entries), 485 KB to upload |
 
@@ -82,6 +82,30 @@ runner opened its own tab and reported 35/35 at 22:24:52Z, the run quoted above,
 previous version of the same line reported 29/35. Exchange E40 in `docs/ai-workflow.md`, and
 the rule is written into `AGENTS.md` because the failure was invisible in exactly the way the
 E27 caption was: the tool printed a confident number about something it was not looking at.
+
+The same class of defect came back the afternoon the site went live, wearing a different hat.
+The suite was run against the same local server and answered **30/36**, and the six failures were
+exactly the cases that need a frame to have happened: the descent read `0 m` at the bottom of the
+page, the shaft read the street layer at all three depths, a ride took 3739 ms instead of 3002,
+a station address opened the wrong station, a swipe moved nothing, and the tunnel transform stayed
+`matrix(1, 0, 0, 1, 0, 0)` while the train was supposed to be moving. The site had not changed.
+Chrome throttles `requestAnimationFrame` in a tab it considers hidden, and the browser the rig
+uses still held four tabs on `build/evidence.html` from the PDF pass, stacked in front of the site
+tab. The runner had navigated a background tab and measured a frozen one.
+Closing those tabs and re-running gave 36/36 with the same code, and the fix is not the closing:
+`tools/verify.cjs`, `tools/perf.cjs`, `tools/audit.cjs` and `tools/shots.cjs` now call
+`Page.bringToFront` on the tab they attach to, refuse to run if the tab still reports
+`visibilityState` other than `visible`, and no longer accept a tab under `/build/` as a tab of the
+site. `tools/shots.cjs` additionally refuses to write a depth frame whose page reports `p` below
+1, because a throttled frame does not look broken, it looks like the street captioned as minus ten
+metres. Exchange E47 in `docs/ai-workflow.md`. The mechanism was then measured rather than
+asserted: `build/visprobe.cjs` runs one `requestAnimationFrame` counter on this very page and
+reads it back twice, and the same document counted **265 frames in 1101 ms** while its tab held
+the foreground and **1 frame in 1105 ms** after a second tab of the same site took it, with
+`visibilityState` flipping from `visible` to `hidden` between the two readings. The rule in
+`AGENTS.md` was written to cover the document and has been rewritten to cover the foreground too,
+because attaching to the right page is not enough: the tool also has to attach to a page the
+browser is willing to animate.
 
 ## 2. The static gate, `tools/check.cjs`
 
@@ -107,7 +131,7 @@ has held so far.
 | 14 | Every translated element has fallback text | `<h1 data-i18n="404.title"></h1>`: an element whose only words come from a dictionary, so it is blank until one is fetched | added after the same round, because the degraded-release test went red on a page whose heading was empty markup: eight such elements existed on two pages, the missing-page heading and the five privacy paragraphs |
 | 15 | No AI design defaults | `backdrop-filter`, gradient clipped into text, `transition: all`, a gradient filling a surface, a coloured glow with 15 px or more of blur, a pseudo-element accent stripe 8 px wide or less, a display face from the templated list, an uppercase tracked kicker, fewer than three radius steps or none below 5 px, a brand band whose words repeat three times or more, an emoji in the navigation | added because the first version of the landing page was built from defaults rather than decisions: a red band carrying `SMESH METRO` over and over, three centred plates stacked in one column, a grid of soft glowing circles standing in for tunnel lighting, a subtitle in wide-tracked capitals under the heading, an all-caps micro-label under the nameplate. All six were replaced, and the recorded detail line now reads `3 radius steps, display face Unbounded` |
 | 16 | Motion stays on the compositor | Any layout property (`background-position`, `top`, `left`, `right`, `bottom`, `width`, `height`, `margin`, `padding`) inside a `@keyframes` block, a `blur` or `drop-shadow` filter on an element that also animates, a fourth `will-change` declaration | added with the optimization round. The tunnel lamps were driven by `background-position`, which repaints the whole screen sixty times a second, and the rule that replaced it (`transform: translate3d`) is the thing this check now forbids undoing |
-| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and layout and style recalculation must stay under 75 ms and 375 ms per sampled second (the two ceilings were absolute totals, 300 and 1500 ms, until a longer sample proved that a ceiling on a total is a rate in disguise; section 3g). On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 \| perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180` |
+| 17 | Measured motion obeys its budget | Reads `docs/evidence/perf.json` and `perf-cpu4.json`. The frame clock is taken from the run's own idle scenario, the one where nothing moves but the clouds. On the unthrottled run that clock governs: the 95th percentile frame must sit within a quarter of it, no frame may pass 50 ms, and layout and style recalculation must stay under 75 ms and 375 ms per sampled second (the two ceilings were absolute totals, 300 and 1500 ms, until a longer sample proved that a ceiling on a total is a rate in disguise; section 3g). On the run throttled four times the two ceilings stay, the cadence is recorded and not judged, because seven passes of identical code read 16.7 to 45.8 ms of median descent frame depending on the refresh rate the instance happened to get, one of them held exactly one 60 Hz frame with zero hitches, and the seventh repeated the worst figure on a page whose work had not moved. Also fails if a recording does not name its browser or has no idle scenario to read a clock from | added so that "the site lags a bit" becomes a number that can fail, and rewritten three times. The first version asked for p95 under 16.7 ms, which is one frame at 60 Hz, and failed all four scenarios on a run where the page had missed nothing at all: a rule about my monitor (E29). The second version judged the throttled cadence too, which is what the six passes retired (E34). The teeth are in the unthrottled run and they are real: against `perf-head.json`, the commit before the optimization, the current rule is red on its own measurement, p95 8.4 ms against a 4.2 ms idle clock and a 5.3 ms cap, while that run's layout of 100 ms passes the work ceiling. Recorded detail: `perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 1/1352 over 20ms, 0/1352 over 50ms, layout 100ms of 435, recalc 600ms of 2175 \| perf-cpu4 descent 29.1ms against a 4.2ms idle clock (cap 8.4ms, cadence reported only), p95 66.6ms, 125/204 over 20ms, 33/204 over 50ms, layout 200ms of 437, recalc 1500ms of 2187` |
 
 Check 11 is the lesson of this table. The browser suite passed 25/25 at that commit, when it
 had 25 cases, while those two pages were still structurally wrong: a rendered page forgives
@@ -164,9 +188,9 @@ and fails if the page logged any console error. The recorded probe return values
 | TC-32 | FR-13 | a made-up address: HTTP `404`, the body is my own page (`mine`), it carries `href="index.html"` (`back`), and it is not a host error page (`notTheirs`) |
 | TC-36 | FR-08, NFR-03 | all 26 station groups on the home map in turn: the card opens, exactly one of the 26 pre-written bodies is visible and it carries the same `data-st` and `data-line` as the group that was entered, the open box does not contain the point that called it, every one of the 26 dots still hit-tests to its own group while the card is open, leaving hides all of them, the box is one size for every station, and three of the stations open the same card from focus instead of from the pointer |
 
-Two numbers are worth reading twice. TC-07 takes 3002 ms because the probe waits through
+Two numbers are worth reading twice. TC-07 takes 3001 ms because the probe waits through
 the full sequence: 620 ms doors + 1000 ms travel + 620 ms opening, plus the polling gap.
-TC-14 takes 263 ms on the same interaction with reduced motion on, which is the same
+TC-14 takes 252 ms on the same interaction with reduced motion on, which is the same
 content delivered without the trip. That difference is the requirement, measured.
 
 ## 3b. What the motion costs, `tools/perf.cjs`
@@ -174,19 +198,23 @@ content delivered without the trip. That difference is the requirement, measured
 "The site lags a bit" is not something a test can read, so the tool was written to turn it
 into numbers. It opens each page in one Chrome instance, drives one scenario, and records
 every frame the page paints: how long it took, how many frames went over 20 ms and over 50 ms,
-how much layout and style recalculation the browser reported, how many long tasks. Six files
+how much layout and style recalculation the browser reported, how many long tasks. Eight files
 hold the recordings this section quotes: the current tree plain (`perf.json`,
-2026-12-05T10:30:35.663Z) and throttled four times (`perf-cpu4.json`, 10:31:00.683Z), the same tree on an
+2026-12-05T15:32:08.154Z) and throttled four times (`perf-cpu4.json`, 15:32:34.900Z), the same tree on an
 instance with no GPU at all (`perf-nogpu-final.json`, 09:22Z, section 3h), the two recordings
 taken immediately before the write gate and the pause rule of section 3h (`perf-before-gate.json`,
-`perf-cpu4-before-gate.json`, 2026-12-04T21:45Z), and both again against the commit before the
+`perf-cpu4-before-gate.json`, 2026-12-04T21:45Z), both again against the commit before the
 optimization, checked out into a worktree and served on another port so that one browser measured
 both sides (`perf-head.json`, `perf-head-cpu4.json`,
 2026-12-03T16:48Z). Those two are still in the folder and still quoted, because the numbers on
-this laptop move with the display and the only honest comparison is the one that says so. Both
+this laptop move with the display and the only honest comparison is the one that says so. The
+eighth recording is the same four scenarios driven against the deployed address
+(`perf-live.json`, 2026-12-05T14:57:59.171Z), and it is written up in `docs/deployment.md` section 3
+rather than here because it measures the host and not the code. Both
 current-tree files were re-recorded after the descent was lengthened in section 3g, after the
-descent scenario stopped being timed on a wall clock, again after section 3h, and again after the
-station card of section 3i, so the recordings describe the tree this pack is submitted from rather
+descent scenario stopped being timed on a wall clock, again after section 3h, again after the
+station card of section 3i, and again after the Kazakh stage label in the last commit, so the
+recordings describe the tree this pack is submitted from rather
 than the one before it. The "before" columns
 are still four-second
 samples; the "this tree" descent column is a 5.8 second one, because the scenario is now timed at
@@ -195,10 +223,10 @@ ceilings below are stated per sampled second.
 
 | Scenario | This tree, plain | This tree, 4x throttled | Before, plain | Before, throttled |
 |----------|------------------|-------------------------|---------------|-------------------|
-| the descent, street to concourse | p50 4.2, p95 4.4, worst 12.5, 0 of 1353 frames over 20 ms, 0 over 50 ms, layout 1460 calls (100 ms), recalc 4057 (600 ms) in a 5.8 s sample | p50 8.4, p95 45.6, worst 91.9, 99 of 382 over 20 ms, 12 over 50 ms, layout 489 (200 ms), recalc 1151 (1500 ms), 7 long tasks, 1657 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
-| landing page, nothing but the sky | p50 4.2, p95 4.4, worst 4.5, 0 of 599 | p50 12.4, p95 16.8, worst 20.9, 10 of 225 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
-| map, cursor over a station | p50 4.2, p95 4.4, worst 4.4, 0 of 10, layout 23 calls (0 ms), recalc 23 (0 ms) | p50 4.2, p95 8.5, worst 8.5, 0 of 11 over 20 ms, 0 over 50 ms, layout 26 (0 ms), recalc 24 (0 ms) | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
-| one full ride between stations | p50 4.2, p95 4.3, worst 4.6, 0 of 1153 | p50 4.2, p95 8.3, worst 49.8, 4 of 1068 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| the descent, street to concourse | p50 4.2, p95 4.4, worst 20.8, 1 of 1352 frames over 20 ms, 0 over 50 ms, layout 1459 calls (100 ms), recalc 4060 (600 ms) in a 5.8 s sample | p50 29.1, p95 66.6, worst 116.5, 125 of 204 over 20 ms, 33 over 50 ms, layout 311 (200 ms), recalc 616 (1500 ms), 5 long tasks, 1036 ms blocking | p50 4.2, p95 **8.4**, 0 of 779, layout 1561 (100 ms), recalc 1561 (600 ms) | p50 12.5, p95 16.7, worst 37.6, 7 of 340 over 20 ms, layout 683 (300 ms), recalc 683 (1400 ms) |
+| landing page, nothing but the sky | p50 4.2, p95 4.5, worst 4.9, 0 of 599 | p50 4.2, p95 16.7, worst 29.2, 9 of 363 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
+| map, cursor over a station | p50 4.2, p95 4.4, worst 4.4, 0 of 10, layout 23 calls (0 ms), recalc 22 (0 ms) | p50 12.6, p95 25.2, worst 25.2, 3 of 11 over 20 ms, 0 over 50 ms, layout 26 (0 ms), recalc 24 (0 ms) | p50 4.1, p95 4.3 | p50 4.2, p95 4.3 |
+| one full ride between stations | p50 4.2, p95 4.3, worst 8.2, 0 of 1154 | p50 4.2, p95 8.4, worst 37.6, 8 of 959 over 20 ms, 0 over 50 ms | p50 4.2, p95 4.3 | p50 4.2, p95 4.3 |
 
 Read the map row with care, because its meaning changed under it. Until section 3i the drive fired
 `mouseover` at the station dots while the card is bound to `mouseenter`, which a synthetic
@@ -239,7 +267,7 @@ layout in a 5.8 second sample, which is 17 ms of layout per sampled second again
 it had to, and the work per second did not move. The gate in section 3h is what moved the
 recalculation: the run recorded straight after that gate read 1475 calls, the same 100 ms of
 layout, and 500 ms of recalculation, which is 86 ms per sampled second, and the run this pack
-quotes reads 1460 calls, the same 100 ms of layout again, and 600 ms, which is 103. The durations
+quotes reads 1459 calls, the same 100 ms of layout again, and 600 ms, which is 103. The durations
 in these files are rounded to 100 ms, so 86 and 103 are one measurement twice rather than a
 regression, and what the plain run says is that 155 fell to somewhere between 86 and 121; the
 throttled run of the same pair agrees with the direction (359 to 258 ms per sampled second),
@@ -272,15 +300,28 @@ and it passes with 5 percent of the ceiling left, which is not the same as sayin
 descent is cheap. It is what a four-times-slower CPU asked to scroll 5510 px at 900 px a second
 while presenting at 240 Hz costs. A ninth pass, recorded after the gate in section 3h, read 24.9 ms
 of median, inside the spread of the eight before it, 17 of 222 frames past 50 ms rather than 41 of
-137, layout 200 ms and recalculation 1800 ms, which is 309 ms per sampled second. A tenth pass is
-the one in the table above (2026-12-05T10:31:00.683Z): 8.4 ms of median, faster than any of the
-nine before it, 12 of 382 frames past 50 ms, layout 200 ms and recalculation 1500 ms, which is
-258 ms per sampled second against the same ceiling of 375. The median is the least informative
+137, layout 200 ms and recalculation 1800 ms, which is 309 ms per sampled second. A tenth pass
+was recorded after the station card (2026-12-05T10:31:00.683Z): 8.4 ms of median, faster than any
+of the nine before it, 12 of 382 frames past 50 ms, layout 200 ms and recalculation 1500 ms, which
+is 258 ms per sampled second against the same ceiling of 375.
+The median is the least informative
 number in that sentence, because a median is the refresh rate an instance happened to get rather
 than a property of the page, and it is the reason the rule reports cadence instead of judging it.
 The work figures carry: 258 inside 375 is a wider margin than the ninth pass reported, and the
 honest reading of the pair is that on a machine four times slower the descent keeps the cadence it
 is given with about one frame in thirty past 50 ms.
+
+**The eleventh and twelfth passes settled the cadence question without meaning to.** The tree this
+pack ships from was measured twice on the afternoon it went live, eleven minutes apart, in the same
+Chrome instance, on the same laptop, with nothing else touched: 8.3 ms of median descent frame over
+503 frames with 4 past 50 ms, then 29.1 ms over 204 frames with 33 past 50 ms. A factor of three
+and a half between two runs of one command, which is not a page that got slower and not a page that
+got faster. The second of the two is the recording in the table above, because it is the later one
+and the honest thing is to quote the run that the submitted tree was finished with rather than the
+prettier number that preceded it. What carried across both was work, not cadence: 200 ms of layout
+and 1500 ms of recalculation in each, 258 and 257 ms per sampled second against a ceiling of 375.
+That is the whole argument of this section in one pair of runs, and it is why NFR-12 is judged on
+the unthrottled columns.
 
 **The frame clock is not stable, and it is not a property of the page.** A headless Chrome
 presents at whatever refresh rate the machine happens to report to that instance, so `avgFps`
@@ -294,7 +335,7 @@ the ratios is the figure the sets do share, because it is main-thread work and n
 3g recording gives for the same ratio is 900 ms over 1351 frames, 0.67 ms per frame, which is
 the figure to compare with the 0.54 rather than the totals: the descent got longer, so its total
 went up, and the work inside one frame moved by 0.13 ms. After section 3h the same division gave
-500 ms over 1367 frames, 0.37 ms per frame, and the run this pack quotes gives 600 ms over 1353
+500 ms over 1367 frames, 0.37 ms per frame, and the run this pack quotes gives 600 ms over 1352
 frames, 0.44. The durations are rounded to 100 ms, so 0.44 is a range of 0.37 to 0.52 rather than
 a point, and 0.37 sits at its edge: what the gate demonstrably changed is the total per second,
 and what these two recordings cannot tell apart is one frame's share of it.
@@ -305,8 +346,8 @@ instance a frame is "late" for being one clock tick behind. The count that means
 frames past 50 ms: 34 of 97 on that run, and it reports 12 long tasks. The pass in section 3g
 re-measured the same claim on the longer descent, 120 of 137 over 20 ms and 41 of 137 past 50 ms
 with 9 long tasks, which is the same proportion of a sample that is half again as long; on the
-plain run the same scenario reports two long tasks, 100 ms of layout, not one frame over 20 ms
-and none over 50.
+plain run the same scenario reports one long task, 100 ms of layout, one frame over 20 ms out of
+1352, at 20.8 ms, and none over 50.
 
 The optimization round itself produced one regression, and the tool caught it. Making the
 depth gauge readable on a black wall in the day palette was first solved by writing the depth

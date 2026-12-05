@@ -3,7 +3,9 @@
 My student life drawn as a metro system, and built so that you can actually ride
 it. Six lines, twenty-six stations, three languages, no framework.
 
-Live site: not published yet; the address is filled in by the deployment commit.
+Live site: **<https://smesh-metro.infinityfreeapp.com>**, published 2026-12-05 from the commit
+tagged `v1.0`. Source: <https://github.com/SmeshTV/smesh-metro>. What the free host does to a
+first visit, and every check that was run against the deployed files, is in `docs/deployment.md`.
 
 This is a coursework project for *Software Engineering* at KBTU, but it is not a
 PDF portfolio with extra steps. The home page lowers you from street level down

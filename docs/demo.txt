@@ -2,10 +2,10 @@ SMESH METRO - demo notes
 Software Engineering, TSIS #01. Arman Nurmakhanbetov, KBTU.
 
 LIVE SITE
-  URL:      (filled in after the upload; see README.md, same address)
+  URL:      https://smesh-metro.infinityfreeapp.com   (published 2026-12-05)
   Hosting:  free InfinityFree shared hosting, HTTPS with an automatic certificate
   Source:   https://github.com/SmeshTV/smesh-metro
-  Tag:      v1.0 on the commit that was uploaded
+  Tag:      v1.0, on the commit whose release tree is what the host serves
   No login, no account, nothing to install.
 
 SIXTY SECONDS

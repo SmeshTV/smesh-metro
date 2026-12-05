@@ -1,5 +1,5 @@
 {
-  "ran": "2026-12-05T10:37:00.813Z",
+  "ran": "2026-12-05T15:32:35.410Z",
   "node": "v24.15.0",
   "passed": 17,
   "total": 17,
@@ -7,7 +7,7 @@
     "locale key parity": "317 keys x 3 languages",
     "release size under 2 MB": "485 KB to upload",
     "no AI design defaults": "3 radius steps, display face Unbounded",
-    "measured motion obeys its budget": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180"
+    "measured motion obeys its budget": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 1/1352 over 20ms, 0/1352 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 29.1ms against a 4.2ms idle clock (cap 8.4ms, cadence reported only), p95 66.6ms, 125/204 over 20ms, 33/204 over 50ms, layout 200ms of 437, recalc 1500ms of 2187"
   },
   "rows": [
     {
@@ -110,7 +110,7 @@
       "check": "measured motion obeys its budget",
       "result": "PASS",
       "count": 0,
-      "detail": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 0/1353 over 20ms, 0/1353 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 8.4ms against a 12.4ms idle clock (cap 24.8ms, cadence reported only), p95 45.6ms, 99/382 over 20ms, 12/382 over 50ms, layout 200ms of 436, recalc 1500ms of 2180"
+      "detail": "perf descent 4.4ms against a 4.2ms idle clock (cap 5.3ms), p95 4.4ms, 1/1352 over 20ms, 0/1352 over 50ms, layout 100ms of 435, recalc 600ms of 2175 | perf-cpu4 descent 29.1ms against a 4.2ms idle clock (cap 8.4ms, cadence reported only), p95 66.6ms, 125/204 over 20ms, 33/204 over 50ms, layout 200ms of 437, recalc 1500ms of 2187"
     }
   ]
 }

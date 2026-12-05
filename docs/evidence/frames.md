@@ -5,10 +5,11 @@ Every frame in this folder was taken from the site itself, served locally at
 throwaway browser profile, so nothing of mine is in the background of any image.
 The tool is `tools/shots.cjs` and the commands are `tools/frames.sh`, both part of
 the repository: one line per frame, one viewport, one scroll position, one
-navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 31 frames
-above were re-taken on 2026-12-05 between 10:41Z and 10:43Z against the tree this pack is
+navigation. Running `sh tools/frames.sh` re-takes the whole appendix. The 32 frames
+above were re-taken on 2026-12-05 between 15:23Z and 15:26Z against the tree this pack is
 submitted from, the same tree the suite, the gate, the audit and the two perf recordings
-describe; the pass before this one was 2026-12-04 at 21:23Z, after the descent was lengthened
+describe; the pass before this one was the same afternoon at 10:41Z, and the one before that
+2026-12-04 at 21:23Z, after the descent was lengthened
 from 460 vh to 680 vh and after the staircase and the escalator hall were rebuilt as scenes
 rather than objects, so no frame in the appendix is older than the code it shows. Frame 32 is
 the staircase beat on
@@ -46,7 +47,7 @@ in this folder, and every file in this folder has a row.
 | `19_en_line.png` | education.html | 1500×950 | day | The same line after one click on `EN`: heading, nav, card and controls all in English. |
 | `20_ride_moving.png` | education.html | 1500×950 | day | Mid-travel: doors shut, tunnel ribs past the windows, strip announcing the next station. |
 | `21_entrance_day.png` | index.html | 1500×950 | day | −3 m: the pavilion on the day palette, nameplate and stair mouth both readable. |
-| `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: the staircase on the day palette, the flight laid down in its own perspective, the two stairwell walls hinged away from the visitor with a lit cornice at their head, and the lower landing carrying the light at the far edge of the last tread. |
+| `22_stairs_day.png` | index.html | 1500×950 | day | −10 m: the staircase on the day palette, the flight laid down in its own perspective, the two stairwell walls hinged away from the visitor with a lit cornice at their head, the lower landing carrying the light at the far edge of the last tread, and the gauge naming the stage `БАСПАЛДАҚ`. |
 | `23_escalator_day.png` | index.html | 1500×950 | day | −17 m: the escalator hall on the day palette, the treads wide enough to read as steps rather than as a grate, the ceiling fittings receding over the flight, gauge labels light enough to read on the black wall, and the caption board clear of the handbelt it used to sit on. |
 | `24_concourse_day.png` | index.html | 1500×950 | day | −24 m: the concourse on the day palette, the network section beginning under it. |
 | `25_map_day.png` | index.html | 1500×950 | day | The network schema on the day palette with the ridden counter `Жүрілген: 5 / 26`. |
@@ -56,7 +57,7 @@ in this folder, and every file in this folder has a row.
 | `29_phone_form.png` | contact.html | 390×844 | day | The contact form at the top of the page on a phone: the ticket strip is not there, because it arrives with the scroll. Before this frame the pill covered the `АТЫҢЫЗ` label and 11.5 px of the name field, and the page was already at the top, so nothing uncovered it. |
 | `30_header_air.png` | index.html | 1500×250 | day | The header row alone, cropped by giving the browser a 250 px tall window instead of cutting the image afterwards. Seven destination pills, then the language tray, then the gong and the theme switch, each with 14 px of clear air. Before this pass the pills stood 8 px apart, which is the exact number the spacing rule accepted, so the audit was green on a row that reads as one button. |
 | `31_header_phone.png` | index.html | 390×250 | day | The same row on a phone, where the seven pills become one menu button: the roundel, the menu, the tray and two round switches at 12 px. This is the frame that shows what the 9 px the phone rule used to set looks like under a thumb. |
-| `32_stairs_night.png` | index.html | 1500×950 | night | −10 m on the night palette, the set the descent is actually performed in: the flight at full ink, which it holds from p 0.29 to p 0.46, that is 916 px of scroll, so the walk down is a beat a visitor sits in rather than a frame they pass through. |
+| `32_stairs_night.png` | index.html | 1500×950 | night | −10 m on the night palette, the set the descent is actually performed in: the flight at full ink, which it holds from p 0.29 to p 0.46, that is 916 px of scroll, so the walk down is a beat a visitor sits in rather than a frame they pass through. The gauge reads `БАСПАЛДАҚ` and the caption board under the flight reads `Баспалдақпен түсеміз`, which is the Kazakh this pack ships with. |
 
 ## How each frame is taken
 
@@ -154,8 +155,24 @@ descent under it simply is not in the picture.
 ## What these frames are not
 
 They are frames from my machine, not from the published site. The brief asks for
-screenshots of the hosted pages too, and those come after the upload; when they exist
-they go in `docs/evidence/live/` with the URL and the date in the caption.
+screenshots of the hosted pages too, and those exist now: eight frames in
+`docs/evidence/live/`, taken on 2026-12-05 between 14:59Z and 15:01Z against
+`https://smesh-metro.infinityfreeapp.com` in a real browser tab, which is the only way to
+get a picture of this site from this host, because a command-line client is answered with the
+plan's JavaScript challenge instead of with my files. They are not in the appendix above and
+they are not re-taken by `tools/frames.sh`: that tool drives the local server, and these prove
+the same states on the deployed bytes.
+
+| Frame | Address | Viewport | Palette | What it shows |
+|-------|---------|----------|---------|---------------|
+| `01_live_street.png` | `/` | 1500×950 | night | The street level as the host serves it: nameplate, tagline, the two buttons, the entrance sign, the skyline, Kazakh as the default. |
+| `02_live_stair_kk.png` | `/` scrolled to −10 m | 1500×950 | night | The staircase beat on the live page with the gauge reading `БАСПАЛДАҚ` and the board under the flight reading `Баспалдақпен түсеміз`, which is the proof that the deployed dictionary is the one from the last commit and not the one before it. |
+| `03_live_concourse.png` | `/` at the bottom of the descent | 1500×950 | night | The concourse beat, `Вестибюль`, with the six-colour line ribbon beginning under it, painted by the host rather than by my laptop. |
+| `04_live_map_card.png` | `/` | 1500×950 | night | The station card open beside the KBTU dot that called it, on the deployed build, with the ridden counter at `Жүрілген: 16 / 26`. This is the state the live suite's TC-36 asserts. |
+| `05_live_ride.png` | `/education.html` | 1500×950 | day | Line 1 arrived at station 2, `Еуразия лицейі`: the tunnel behind the carriage glass, the strip map with the train at 2 of 4, and the station card carrying its own sentence. |
+| `06_live_english.png` | `/` with EN selected | 1500×950 | day | The landing page in English on the deployed build, nav, tagline, the two buttons and the `STREET LEVEL` sign, which is the dictionary fetch working over the host's HTTPS rather than over localhost. |
+| `07_live_phone.png` | `/` | 390×844 | night | The phone layout from the checklist: the header collapsed into one menu button, no sideways scroll, the whole street inside 390 px. |
+| `08_live_404.png` | `/no-such-station.html` | 1500×950 | night | My `404.html`, `Станция қате` with one way back, rather than the hosting default page, which is the `.htaccess ErrorDocument` working on the real server. |
 
 A screenshot proves what a page looked like at one scroll position and one viewport.
 It does not prove the ride works: that is what `docs/evidence/verify.json` records,

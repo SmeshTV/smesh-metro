@@ -53,7 +53,20 @@ const PAGE = '/' + String(argv.page || 'index.html').replace(/^\/+/, '');
 
 async function main() {
   const list = await (await fetch('http://127.0.0.1:' + PORT + '/json/list')).json();
-  const target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE)) || list.find((t) => t.type === 'page');
+  /* No "any page tab" fallback. On 2026-12-05 the frame tool attached to a tab left
+     open from an earlier pass, scrolled it to a depth that page does not have, and
+     reported "asked for 1200 px, reached 0" while writing a picture of something else.
+     Same rule as E40: a tab of this site, or a tab this tool makes, never whatever is
+     on top. A frame is evidence, so it may not come from a page the tool did not choose. */
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
+  if (!target) {
+    target = await (await fetch('http://127.0.0.1:' + PORT + '/json/new?' + BASE + PAGE, { method: 'PUT' })).json();
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  if (!target || !target.webSocketDebuggerUrl) {
+    console.log('NO TARGET: no tab on ' + BASE + ' and Chrome refused a new one');
+    process.exit(1);
+  }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
 
@@ -78,6 +91,12 @@ async function main() {
   };
 
   await send('Page.enable');
+  /* The tab has to be the front tab before a scroll-driven frame is taken. Chrome
+     throttles requestAnimationFrame in a tab it considers hidden, and the descent
+     updates its depth inside a frame, so a background tab would paint the street at
+     minus ten metres and the tool would still print the depth it asked for. Found the
+     same afternoon the suite hit it from the other side (E47 in docs/ai-workflow.md). */
+  await send('Page.bringToFront').catch(() => {});
   await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false });
   const boot = ["localStorage.setItem('smetro.lang','" + LANG + "')"];
   if (argv.theme) boot.push("localStorage.setItem('smetro.theme','" + argv.theme + "')");
@@ -130,6 +149,15 @@ async function main() {
     const [got, max, pct, depth] = await readBack();
     if (got < want - 2) {
       console.error(OUT + ': asked for ' + want + ' px, reached ' + got + ' (the page scrolls to ' + max + ')');
+      process.exit(1);
+    }
+    /* The other way a depth frame can lie: the page scrolled, but the descent never
+       repainted, so the picture is the street captioned minus ten metres. p is published
+       inside a frame handler, so a tab Chrome throttles keeps it at zero. */
+    if (pct !== null && want > 200 && Number(pct) < 1) {
+      console.error(OUT + ': scrolled to ' + got + ' px but the descent reports p ' + pct +
+        ', so the animation frame that paints the depth did not run. The tab is backgrounded; ' +
+        'this frame would show the street and be captioned as something else.');
       process.exit(1);
     }
     landed = 'at ' + got + ' px' + (pct !== null ? ', p ' + pct + ', ' + depth : '');

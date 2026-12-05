@@ -6,10 +6,17 @@ database, no paid service. Nothing here was bought.
 | Field | Value |
 |-------|-------|
 | Host | InfinityFree, free tier |
-| Account | mine, panel at `dash.infinityfree.com` |
-| Address | filled in by the deployment commit below |
-| Release | git tag + archive of the same commit |
-| Status | **not published yet** |
+| Account | mine, panel at `dash.infinityfree.com`, account `if0_43449038` |
+| Address | **https://smesh-metro.infinityfreeapp.com** |
+| Release | git tag `v1.0` + `git archive` of the same commit |
+| Status | **published 2026-12-05**, archive built 14:33Z, extracted 14:47Z, first live check 14:53Z |
+
+The subdomain is the third one on that account, next to `family-budget.infinityfreeapp.com`
+and `safe-campus.infinityfreeapp.com`. Adding a domain to an existing account was the plan
+because the free plan caps how many accounts one e-mail may hold, and it turned out to also
+give each domain its own directory: the panel reports the directory of this site as
+`smesh-metro.infinityfreeapp.com/htdocs`, and the two older sites still answer with their own
+content, checked before anything was uploaded.
 
 ## 1. What gets uploaded
 
@@ -48,6 +55,16 @@ exists, the first visitor gets a page that loads but has no behaviour. So:
 3. Upload `assets/` first, as one archive, extracted inside `htdocs/assets` so the folder
    structure survives. Then `locales/`. Then the HTML files, then `.htaccess` and
    `robots.txt`.
+
+What actually happened is one step shorter and safer than that list. The whole release went up
+as `build/smesh-metro-htdocs.zip`, 47 entries, 41 files, built by `tools/package.cjs` from the
+repository and checked byte-for-byte by `tools/package.cjs --check` before it left the machine.
+The file manager extracted it into an empty `htdocs` of a domain that no visitor had reached yet,
+answered `Extraction complete! 41 files extracted`, and only then was the address opened. The
+ordering rule stays in this document because it is the rule for the case that matters, a rebuild
+uploaded onto a live site file by file, and the next upload will follow it. For this one it was
+satisfied by construction: there was no half-built state for anyone to land in, and the byte
+comparison in section 3 is what proves the finished state.
 4. Nothing is edited in the hosting editor afterwards. If a file needs a change, the change
    goes into the repository and the file is re-uploaded from there, so the deployed bytes
    always match a commit.
@@ -79,11 +96,37 @@ Checklist, run in a browser:
 | 9 | `node tools/check.cjs` against the repository | 17/17 |
 | 10 | `node tools/verify.cjs` against the live base URL | 36/36 |
 
-Checks 9 and 10 run against `http://localhost:8123` for the recorded evidence, and check 10
-is repeated against the live domain with `--base=https://<address>` once the site is up. The
-domain still serves the build from before the station card of `docs/testing.md` section 3i, so
-the live repeat of check 10 belongs to the next upload rather than to this one: TC-36 asserts
-the placement this tree makes, and against the files that are up there it would go red.
+Checks 9 and 10 run against `http://localhost:8123` for the recorded evidence, and check 10 is
+repeated against the live domain with `--base=https://smesh-metro.infinityfreeapp.com`. Both
+runs are kept, not one over the other: `docs/evidence/verify.json` is the local build at
+15:28:12Z and `docs/evidence/live-verify.json` is the same 36 cases against the deployed files
+at 14:53:32Z, and the live run answers **36/36**, TC-36 among them, so the card placement of
+`docs/testing.md` section 3i is what the host actually serves. `docs/evidence/live-audit.json`
+is the 104 geometry and motion reads against the same URL at 14:53:39Z with every failing
+column at zero, and `docs/evidence/perf-live.json` is the descent, map-hover and ride scenarios
+on the live page at 14:57:59Z. The local pair was recorded again after the upload, at 15:28Z and
+15:32Z, so that the numbers in `docs/testing.md` name a run on the tree that was actually put on
+the host rather than on the one immediately before it.
+
+The byte comparison was done inside a real tab rather than from a command line, because of the
+challenge page above. Each of the 41 release files was fetched with `cache: 'no-store'` and its
+`arrayBuffer` byte length compared with the file in `build/htdocs`: **40 of 40 byte-exact**,
+495174 bytes served, zero mismatches. The 41st is `.htaccess`, which the server refuses to hand
+out to a browser at all; it is present in the file manager listing at 1.39 KB, which is the
+presence check the checklist asks for and nothing more.
+
+### What the live numbers do and do not say
+
+`perf-live.json` records the descent at p95 8.2 ms with **0 of 1312 frames past 20 ms**, against
+a local p95 of 4.4 ms. The budget line in that file calls the run `OVER BUDGET`, and the reason
+is the shape of the cap: it is 5.3 ms, derived from the 4.2 ms frame clock the tool measured on
+this machine while idle, so a live page that paints a quarter slower than my own monitor trips it
+without dropping a single frame. What NFR-12 binds the unthrottled run to is a p95 within a quarter
+of that machine's own idle clock and no frame past 50 ms, and the live page satisfies the second
+clause with all 1312 of its frames, none over 50 ms and none over 20 ms either; it is the first
+clause, measured against my monitor rather than against the visitor's, that reads red. The cadence
+difference is written here rather than smoothed over, because the local recordings in
+`docs/testing.md` section 3b are the ones the requirement is judged against.
 
 ## 4. Hosting limits I accept and write down
 
@@ -115,12 +158,18 @@ file called `assets\css\base.css` instead of a folder called `assets`. Verified 
 building: the packager's own reader, and a fresh extraction with `Expand-Archive`, which
 returned 41 files whose bytes match the repository, `.htaccess` included.
 
-After the site is verified live:
+After the site is verified live, the release is named:
 
 ```
-git tag -a v1.0 -m "TSIS #01 submission build, published at <address>"
+git tag -a v1.0 -m "TSIS #01 submission build, published at https://smesh-metro.infinityfreeapp.com"
 git archive --format=zip -o build/02_Source.zip HEAD
 ```
+
+The tag points at the commit whose release tree is the set of bytes the host serves, which is the
+claim the byte comparison in section 3 is the evidence for. The repository is public at
+`https://github.com/SmeshTV/smesh-metro`, pushed on 2026-12-05 because I said to push it, and
+`README.md` carries the same address and names the same tag so the report, the tag, the archive
+and the live site name one version.
 
 The archive is checked by using it, not by listing it. Extracted to a scratch folder it holds
 139 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
@@ -130,14 +179,21 @@ is also the run that found the harness defect in `docs/testing.md` section 1: th
 the suite answered 29/35 because it had attached to a PDF tab, and the number was about the
 bench rather than the build.
 
-The archive goes into the submission folder together with the report. The repository is
-pushed to GitHub only after I approve it, and the commit hash of the published build is
-written into `README.md` here so the report, the tag and the live site name the same
-version.
+The archive goes into the submission folder together with the report. Nothing in this section is
+reconstructed after the fact: the tag, the archive, the four attachments and the live address all
+come from the same afternoon, and the tag is what `README.md`, the demo notes and the mail all
+point at.
 
-## 6. What remains for me to do
+## 6. Who did what in the panel
 
-Logging into the hosting panel, choosing the subdomain name, and solving the captcha are
-mine; the assistant does not touch the account. After that the table at the top of this
-file gets its address and date, the tag is created, and the screenshots are taken from the
-live site rather than from my laptop.
+The panel login is mine and nobody else's: the session had expired, and the assistant was told
+to stop at the login screen rather than handle credentials. Once I was in, the assistant worked
+the account through a browser tab I had opened: it created the subdomain on the existing account,
+chose the name `smesh-metro` after I told it to put a third domain next to the two I already had
+and left the naming to it, uploaded and extracted the archive, and then ran every check in
+section 3 from inside that same browser. I did not click through the file manager by hand, and
+this document says so rather than implying I did.
+
+What is still mine, and cannot be delegated to a tool: opening the live address as a visitor and
+deciding whether it feels right, the partner test in `docs/partner-test.md`, and the mail with the
+four attachments.

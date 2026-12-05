@@ -33,7 +33,7 @@ file, which is described in `docs/ai-workflow.md`.
 | 14 | Touch swipe with a threshold | FR-14 | S | done | iteration 2 |
 | 15 | Reduced-motion behaviour | NFR-05 | M | done | iteration 2 |
 | 16 | `.htaccess`, robots.txt, licence and repository documentation | NFR-01 | M | done | iteration 2 |
-| 17 | Publish to free hosting over HTTPS and take screenshots | FR (deployment) | M | doing | iteration 3 |
+| 17 | Publish to free hosting over HTTPS and take screenshots | FR (deployment) | M | done | iterations 3 and 7, `docs/deployment.md` |
 | 18 | Partner test with one real visitor | NFR-04, NFR-07 | M | planned | iteration 3 |
 | 19 | Copy review of the Kazakh and Russian station texts by me | NFR-06 | M | planned | iteration 3 |
 | 20 | Reflection of 400-600 words | report | M | done | iteration 4, `docs/reflection.md`, 735 words |
@@ -201,6 +201,60 @@ generated, and the clouds are crooked.
 | 25 | The descent costs 60 to 100 ms a frame when Chrome rasterises on the CPU | NFR-12 | M | won't fix, documented | `docs/testing.md` section 3h |
 | 26 | The scene loops still run when JavaScript is off | NFR-05 | S | open, accepted | `assets/css/home.css` |
 | 27 | The station card on the map: where it appears, and what showing it costs | FR-08, NFR-03, NFR-12 | M | done | iteration 6, `docs/testing.md` section 3i |
+
+## Iteration 7, 2026-12-05 19:00 to 20:40 local
+
+The instruction for this round was not a feature request: "сделай практически все сам, открой и
+приготовь все что бы я просто из папки выгрузил и сообщение вставил и отправил". Everything that a
+tool is allowed to do got done by the tool, and the two steps that are not delegatable, the panel
+login with its captcha and the mail itself, stayed with me.
+
+- Before touching the account, the thing that had to be proved was that a third domain would not
+  damage the two sites already living there. The panel reports a separate directory per domain,
+  `smesh-metro.infinityfreeapp.com/htdocs`, and both `family-budget` and `safe-campus` were
+  fetched and confirmed to still answer their own content before anything was uploaded.
+- The release went up as one archive rather than file by file: `tools/package.cjs` built
+  `build/smesh-metro-htdocs.zip` from the repository, `--check` compared every byte of it against
+  the tree, the file manager extracted 41 files into an empty `htdocs`, and only then was the
+  address opened. That ordering satisfies the rule in `docs/deployment.md` section 2 by
+  construction, because there was no half-built state for a visitor to land in.
+- Verification happened inside a real browser tab, not with a command-line client, because the
+  first visit to a cold domain on this plan is answered with a JavaScript challenge at status 200.
+  All 41 release files were fetched with `cache: 'no-store'` and compared by byte length:
+  **40 of 40 byte-exact**, 495174 bytes served. The 41st is `.htaccess`, which the server refuses
+  to hand to a browser at all; its presence is the file-manager listing at 1.39 KB and nothing
+  more. Console clean, my own 404 on a made-up address, the station hash kept on a warm deep link,
+  no sideways scroll at 390 px.
+- The same four commands were then pointed at the live base URL: 36 of 36 browser cases, 104
+  geometry and motion reads with every failing column at zero, and the four perf scenarios on the
+  deployed page. The live descent paints p95 8.2 ms with 0 of 1312 frames past 20 ms and none
+  past 50 ms, and the tool still calls that run `OVER BUDGET`, because the cap is 5.3 ms derived
+  from my own idle frame clock. `docs/deployment.md` says so instead of explaining it away.
+- The afternoon's real defect was in the bench, not the site, and it is E47. The suite answered
+  **30/36** against the local server with the site unchanged: six failures, and all six were cases
+  that need an animation frame to have happened. Chrome throttles `requestAnimationFrame` in a tab
+  it considers hidden, and the rig's browser still held four tabs on the evidence HTML from the PDF
+  pass in front of the site tab. `tools/verify.cjs`, `tools/perf.cjs`, `tools/audit.cjs` and
+  `tools/shots.cjs` now bring their tab forward, refuse to run on a tab that reports itself hidden,
+  and no longer count a page under `/build/` as the site. The frame tool additionally refuses to
+  write a depth frame whose descent reports `p` below 1, which is what a frozen-but-scrolled page
+  looks like from the outside.
+- One of my own checks was wrong first: the asset sweep called all ten HTML pages missing, because
+  the rule it used, "an asset answered as `text/html` is not there", is a rule about assets. It was
+  replaced by the byte comparison above. A Git Bash argument also became a filesystem path and
+  produced a 13 KB frame of nothing, which is why the appendix is taken by `sh tools/frames.sh`
+  rather than by hand.
+- The open wording call from iteration 6 is closed: the staircase stage is `Баспалдақ`, the
+  sentence is `Баспалдақпен түсеміз`, and the instrumental ending was checked against the shape of
+  the word rather than guessed.
+- The chain was re-run on the tree that ships: 17 static checks, 36 of 36 browser cases, the audit
+  clean over 104 reads, four scenarios inside every budget plain and throttled, and all 32
+  appendix frames re-taken between 15:23Z and 15:26Z, so the Kazakh in the pictures matches the
+  Kazakh on the host.
+- What this round did not do and cannot: the partner test with a second person, my own look at the
+  live site as a visitor rather than as a test harness, and the mail with the four attachments.
+
+| 28 | Any change to a release file means the byte sweep and the live rig have to be re-run | FR-13, NFR-12 | S | open, documented | `docs/deployment.md` section 3 |
 
 ## Iteration 6, 2026-12-05 14:25 to 15:45 local
 

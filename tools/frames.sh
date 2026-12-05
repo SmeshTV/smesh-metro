@@ -22,9 +22,9 @@
 # remember whatever the last frame clicked. --script is for the frames that are
 # only true after a click, and --after gives that click time to settle.
 #
-# --lang is what keeps the appendix in Kazakh: the profile would otherwise
-# remember whatever the last frame clicked. --script is for the frames that are
-# only true after a click, and --after gives that click time to settle.
+# Each frame is taken with the tab in the foreground, and the tool refuses to write a
+# depth frame whose descent never repainted, so a throttled run stops rather than
+# exporting a picture of the street under a minus-ten-metre caption.
 cd "$(dirname "$0")/.." || exit 1
 
 S="node tools/shots.cjs"

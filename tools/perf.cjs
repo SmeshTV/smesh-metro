@@ -153,7 +153,7 @@ const REAPER = `return (() => {
   /* The rule the suite follows everywhere: a tab of this site or a tab of our own
      making, never "whichever tab is on top", because this tool navigates the tab it
      picks. See E40 in docs/ai-workflow.md. */
-  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE));
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
   if (!target) {
     target = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${BASE}/index.html`, { method: 'PUT' })).json();
     await sleep(1500);
@@ -188,6 +188,23 @@ const REAPER = `return (() => {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Performance.enable');
+  /* Chrome throttles requestAnimationFrame in a tab it considers hidden, and every
+     number this tool prints is a frame count or a frame interval, so a background
+     tab does not measure a slower site, it measures nothing. On 2026-12-05 the suite
+     beside this one answered 30/36 for that reason alone (E47 in docs/ai-workflow.md),
+     which is why the tab is brought forward and asked whether it is visible before a
+     scenario runs. Hidden is an error here, not a result. */
+  await send('Page.bringToFront').catch(() => {});
+  await sleep(400);
+  const visible = await evalIn('return document.visibilityState;').catch(() => 'unknown');
+  if (visible !== 'visible') {
+    console.log('NO FOREGROUND TAB: the attached tab reports visibilityState "' + visible +
+      '". Its frames would be throttled, so the p95 in the output would describe the ' +
+      'browser window, not the site. Close the other tabs or start a clean Chrome.');
+    ws.close();
+    clearInterval(keep);
+    process.exit(2);
+  }
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   if (CPU > 1) await send('Emulation.setCPUThrottlingRate', { rate: CPU });
 

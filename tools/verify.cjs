@@ -640,8 +640,10 @@ async function main() {
      reported 29/35, and every one of the six failures was a case that needs a
      real page. A green run and a red run from the same tree, decided by which
      tab happened to be open, is not a result, so there is no fallback any more:
-     if no tab holds the site, the runner opens one. */
-  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE));
+     if no tab holds the site, the runner opens one. A tab under /build/ is the
+     report or the evidence HTML that the same local server happens to serve, so it
+     does not count as the site either. */
+  let target = list.find((t) => t.type === 'page' && t.url.startsWith(BASE) && !t.url.includes('/build/'));
   if (!target) {
     const opened = await (await fetch(`http://127.0.0.1:${PORT}/json/new?${BASE}/index.html`,
       { method: 'PUT' })).json();
@@ -684,6 +686,26 @@ async function main() {
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Network.enable');
+
+  /* The tab has to be the front tab. Chrome throttles requestAnimationFrame to
+     roughly one frame a second in a tab it considers hidden, and most of this
+     suite measures things that only exist inside a frame: the scroll-driven
+     descent, the door timing, the tunnel transform. On 2026-12-05 the suite
+     answered 30/36 against a browser that still held four evidence tabs from an
+     earlier print, stacked in front of the site tab. The site was fine, the run
+     was not, and a score that depends on which tab happens to be on top is not a
+     result, so the tab is brought forward and its visibility is asserted before
+     any case runs. A hidden tab stops the harness instead of failing the site. */
+  await send('Page.bringToFront').catch(() => {});
+  await sleep(400);
+  const visible = await evalIn('return document.visibilityState;').catch(() => 'unknown');
+  if (visible !== 'visible') {
+    console.log('NO FOREGROUND TAB: the attached tab reports visibilityState "' + visible +
+      '". Chrome would throttle its animation frames, so every timing number would describe ' +
+      'the bench rather than the site. Close the other tabs or start a clean Chrome and run again.');
+    ws.close();
+    process.exit(2);
+  }
 
   const results = [];
   const chosen = ONLY ? CASES.filter((c) => ONLY.some((o) => c.id.toLowerCase().includes(o.toLowerCase()))) : CASES;
