@@ -6,7 +6,7 @@ database, no paid service. Nothing here was bought.
 | Field | Value |
 |-------|-------|
 | Host | InfinityFree, free tier |
-| Account | mine, panel at `dash.infinityfree.com`, account `if0_43449038` |
+| Account | mine, panel at `dash.infinityfree.com`, the same account that holds the two sites below. Its `if0_` username is deliberately not written here: this repository is public, and the account id is the half of a login that a stranger can use |
 | Address | **https://smesh-metro.infinityfreeapp.com** |
 | Release | git tag `v1.0` + `git archive` of the same commit |
 | Status | **published 2026-12-05**, archive built 14:33Z, extracted 14:47Z, first live check 14:53Z |
@@ -172,7 +172,7 @@ claim the byte comparison in section 3 is the evidence for. The repository is pu
 and the live site name one version.
 
 The archive is checked by using it, not by listing it. Extracted to a scratch folder it holds
-139 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
+150 files, and from inside that folder `node tools/check.cjs` answers `ALL CHECKS PASSED` and
 `node tools/verify.cjs` answers 36/36 against a server started from the same extraction, TC-36
 among them, which is the case only the card of section 3i can satisfy. That
 is also the run that found the harness defect in `docs/testing.md` section 1: the first time,
