@@ -118,7 +118,7 @@ returned 41 files whose bytes match the repository, `.htaccess` included.
 After the site is verified live:
 
 ```
-git tag -a v1.0-submission -m "TSIS #01 submission build, published at <address>"
+git tag -a v1.0 -m "TSIS #01 submission build, published at <address>"
 git archive --format=zip -o build/02_Source.zip HEAD
 ```
 

@@ -28,6 +28,8 @@ IF YOU HAVE FOUR MINUTES
   - At the last station the forward control is not dead: it says "next line" and moves
     you onto the following line.
   - Click a station dot on the strip map to travel straight there.
+  - Hover a station on the map: its card opens next to it and never under the cursor.
+    The card is a caption, not a button, so the pointer stays on the station it called.
   - Open projects.html#L3-04 in a new tab. That address is a station, not a page: it
     opens the line at station 4, "BIS Family Budget".
   - Click "Тізім түрінде" / "List view" on any line page. The same twenty-six stations
